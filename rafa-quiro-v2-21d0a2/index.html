@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rafael Saidel · Quiropraxia e Fisioterapia em Pirassununga</title>
+<meta name="description" content="Quiropraxia e fisioterapia em Pirassununga, com avaliação pelo scanner da coluna. Atendimento particular com hora marcada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root {
+    --fundo: #F1F1EF; --tinta: #2A0F17; --tinta-2: #6E5E63; --linha: #D6D2D2; --acento: #7B1E32; --noite: #1B0A10;
+    --fonte-titulo: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --fonte-texto: "Gambetta", Georgia, "Times New Roman", serif;
+    --corpo: 1.1rem; --grao: .05; --largura: 1480px;
+  }
+  body { font-variant-numeric: oldstyle-nums; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
+  .pag { font-family: var(--fonte-titulo); font-weight: 500; font-size: .9rem; color: var(--acento); font-variant-numeric: lining-nums; letter-spacing: 0; }
+  .leg { font-style: italic; font-size: .95rem; color: var(--tinta-2); margin-top: .6rem; }
+  .botao { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.5rem; background: var(--acento); color: #fff;
+    font-family: var(--fonte-titulo); font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: 3px; }
+  .botao:hover { background: var(--tinta); }
+  .botao.claro { background: var(--fundo); color: var(--tinta); }
+  .botao.claro:hover { background: #fff; }
+
+  /* NAV */
+  header[data-nav] { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 14px max(20px, 4vw);
+    font-family: var(--fonte-titulo); font-size: .95rem; }
+  header[data-nav].nav-solida { background: rgb(241 241 239 / .94); border-bottom: 1px solid var(--linha); }
+  .marca { font-weight: 900; font-size: 1.35rem; letter-spacing: -0.04em; text-decoration: none; }
+  header nav { display: flex; gap: 1.8rem; }
+  header nav a { text-decoration: none; color: var(--tinta-2); }
+  header nav a:hover { color: var(--tinta); }
+  header .botao { min-height: 44px; font-size: .92rem; padding: 0 1.1rem; }
+
+  /* HERO: capa de revista */
+  .capa { padding-top: 74px; min-height: 100svh; }
+  .logotipo-box { padding-inline: max(20px, 4vw); }
+  .logotipo { font-family: var(--fonte-titulo); font-weight: 900; letter-spacing: -0.055em; color: var(--tinta); }
+  .expediente { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 max(20px, 4vw);
+    padding: .6rem 0; border-bottom: 2px solid var(--tinta); font-family: var(--fonte-titulo); font-size: .95rem; }
+  .expediente h1 { font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; }
+  .logotipo-box { position: relative; z-index: 1; margin-top: .4rem; }
+  .capa-grade { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 30vw 1fr; gap: clamp(20px, 3vw, 56px);
+    margin-top: -15vw; padding: 0 max(20px, 4vw) 40px; }
+  .capa-foto { aspect-ratio: 3 / 4; width: 100%; box-shadow: 0 30px 60px -30px rgb(42 15 23 / .45); }
+  .chamadas { display: flex; flex-direction: column; justify-content: flex-end; gap: 2.4rem; padding-bottom: .5rem; }
+  .chamada h2 { font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 1.02; margin: .35rem 0 .5rem; }
+  .chamada p { color: var(--tinta-2); max-width: 30ch; }
+  .chamadas.dir { text-align: left; }
+  .chamada.grande h2 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); }
+
+  /* MANIFESTO */
+  .manifesto { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 96px); align-items: end; padding-block: clamp(110px, 14vw, 220px) clamp(90px, 10vw, 150px); }
+  .manifesto .moldura { aspect-ratio: 3 / 4; }
+  .manifesto p { font-size: clamp(1.7rem, 3.4vw, 3.3rem); line-height: 1.14; letter-spacing: -0.01em; }
+
+  /* SUMÁRIO */
+  .sumario { padding-block: clamp(80px, 9vw, 140px); border-top: 1px solid var(--linha); }
+  .sumario-cab { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.4rem; }
+  .sumario h2 { font-size: clamp(3rem, 8vw, 7.5rem); }
+  .sumario-grade { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 4vw, 72px); align-items: start; }
+  .sumario-foto { position: sticky; top: 90px; aspect-ratio: 2 / 3; }
+  .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
+  .indice li { border-bottom: 1px solid var(--linha); }
+  .indice .item { display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1.15rem 0; }
+  .indice h3 { font-size: clamp(1.5rem, 2.8vw, 2.6rem); font-weight: 700; }
+  .indice .nota { font-style: italic; color: var(--tinta-2); font-size: 1rem; text-align: right; }
+  .fluir-faixa { background: var(--acento); color: #fff; }
+  .fluir-faixa > div { display: grid; grid-template-columns: 4.2rem 1fr 8rem; align-items: center; gap: 1rem; padding: 0; }
+  .fluir-faixa h3 { color: #fff; }
+  .fluir-faixa img { height: 100%; width: 8rem; object-fit: cover; }
+  .fluir-faixa .pag { color: #fff; padding-left: 0; }
+
+  /* CONSULTA */
+  .consulta { padding-block: clamp(100px, 12vw, 200px) clamp(80px, 8vw, 120px); background: #E6E4E3; }
+  .consulta-cab { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem; align-items: end; margin-bottom: clamp(40px, 5vw, 80px); }
+  .consulta h2 { font-size: clamp(2.8rem, 7vw, 6.6rem); }
+  .consulta-cab p { font-size: 1.3rem; font-style: italic; color: var(--tinta-2); }
+  .passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
+  .passos li:nth-child(2) { margin-top: 9vw; } .passos li:nth-child(3) { margin-top: 3vw; } .passos li:nth-child(4) { margin-top: 12vw; }
+  .passos .moldura { margin-bottom: 1rem; }
+  .passos li:nth-child(1) .moldura { aspect-ratio: 3/4; } .passos li:nth-child(2) .moldura { aspect-ratio: 4/5; }
+  .passos li:nth-child(3) .moldura { aspect-ratio: 2/3; } .passos li:nth-child(4) .moldura { aspect-ratio: 1/1; }
+  .passos .num { font-family: var(--fonte-titulo); font-weight: 900; font-size: 3rem; line-height: 1; color: var(--acento); font-variant-numeric: lining-nums; }
+  .passos h3 { font-size: 1.5rem; margin: .3rem 0 .4rem; }
+  .passos p { color: var(--tinta-2); }
+
+  /* QUEM ATENDE */
+  .quem { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(24px, 5vw, 96px); padding-block: clamp(120px, 13vw, 240px) clamp(80px, 8vw, 140px); align-items: center; }
+  .quem .moldura { aspect-ratio: 4 / 5; }
+  .quem h2 { font-size: clamp(3rem, 7.5vw, 7rem); line-height: .95; }
+  .quem .sub { font-size: 1.3rem; margin: 1.2rem 0 2.4rem; max-width: 34ch; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--tinta); }
+  .numeros div { padding: 1rem 1rem 0 0; }
+  .numeros b { display: block; font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+  .numeros span { font-style: italic; color: var(--tinta-2); font-size: .98rem; }
+
+  /* MOSAICO */
+  .clinica { padding-block: clamp(60px, 7vw, 110px) clamp(100px, 10vw, 180px); }
+  .clinica h2 { font-size: clamp(2.6rem, 6vw, 5.6rem); margin-bottom: 2rem; }
+  [data-mosaico] { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 7vw; --mosaico-gap: 14px; }
+  [data-mosaico] figure { position: relative; }
+  .m1 { grid-column: 1 / 5; grid-row: span 5; } .m2 { grid-column: 5 / 9; grid-row: span 3; } .m3 { grid-column: 9 / 13; grid-row: span 4; }
+  .m4 { grid-column: 5 / 9; grid-row: span 4; } .m5 { grid-column: 9 / 13; grid-row: span 3; } .m6 { grid-column: 1 / 4; grid-row: span 3; }
+  .m7 { grid-column: 4 / 8; grid-row: span 3; } .m8 { grid-column: 8 / 13; grid-row: span 3; }
+  [data-mosaico] figcaption { position: absolute; left: 12px; bottom: 10px; color: #fff; font-style: italic; font-size: .95rem; text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+
+  /* CIDADE (assinatura) */
+  [data-expandir] { background: var(--noite); }
+  .expandir-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(27 10 16 / .7), rgb(27 10 16 / 0) 55%); }
+  .expandir-titulo { font-size: clamp(2.6rem, 7vw, 7rem); max-width: 13ch; line-height: .98; }
+  .expandir-credito { position: absolute; right: max(20px, 4vw); bottom: 3vh; z-index: 2; color: rgb(255 255 255 / .75); font-style: italic; font-size: .85rem; }
+
+  /* PERGUNTAS */
+  .perguntas { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 5vw, 96px); padding-block: clamp(110px, 12vw, 200px); }
+  .perguntas h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); margin-bottom: 2rem; }
+  .perguntas .moldura { aspect-ratio: 3 / 4; }
+  details.pergunta { border-top: 1px solid var(--tinta); }
+  details.pergunta:last-child { border-bottom: 1px solid var(--tinta); }
+  details.pergunta summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; font-family: var(--fonte-titulo); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 2rem); letter-spacing: -0.02em; }
+  details.pergunta summary::after { content: "+"; font-weight: 400; color: var(--acento); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform: rotate(45deg); }
+  details.pergunta .resposta p { padding-bottom: 1.5rem; max-width: 52ch; color: var(--tinta-2); font-size: 1.15rem; }
+
+  /* CONTATO */
+  .contato { background: var(--noite); color: #F1ECEC; --luz: rgb(123 30 50 / .45); }
+  .contato-grade { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 96px); padding-block: clamp(110px, 12vw, 200px) clamp(80px, 8vw, 120px); align-items: end; }
+  .contato h2 { font-size: clamp(3rem, 8vw, 8rem); line-height: .94; color: #fff; }
+  .contato .moldura { aspect-ratio: 4 / 5; }
+  .contato-acoes { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 2.4rem; font-family: var(--fonte-titulo); }
+  .contato-acoes a:not(.botao) { text-decoration: none; border-bottom: 1px solid rgb(241 236 236 / .4); padding-block: .6rem; }
+  .contato dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.4rem; margin: 2.6rem 0 0; font-size: 1.02rem; }
+  .contato dt { font-family: var(--fonte-titulo); font-weight: 600; color: #C9B5BA; }
+  .contato dd { margin: 0; }
+  .contato .leg { color: #BBA9AE; }
+
+  /* RODAPÉ */
+  footer { background: var(--noite); color: #CDBFC3; padding: 40px 0 28px; border-top: 1px solid rgb(255 255 255 / .12); }
+  .rodape-nome { color: #F1ECEC; font-family: var(--fonte-titulo); font-weight: 900; letter-spacing: -0.05em; }
+  .rodape-linhas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; font-size: .95rem; margin-top: 1rem; }
+  .rodape-linhas a { color: #F1ECEC; }
+
+  .zap-fixo { display: none; }
+  .is-estatico body::after { display: none; }
+
+  @media (max-width: 900px) {
+    header nav { display: none; }
+    header .botao { display: none; }
+    .capa { min-height: auto; }
+    .expediente { flex-direction: column; gap: .2rem; }
+    .capa-grade { grid-template-columns: 1fr; margin-top: -10vw; }
+    .capa-foto { order: -1; width: 82%; margin-left: auto !important; }
+    .chamadas { gap: 1.4rem; }
+    .chamada.grande h2 { font-size: 2.6rem; }
+    .manifesto, .sumario-grade, .consulta-cab, .quem, .perguntas, .contato-grade { grid-template-columns: 1fr; }
+    .manifesto .moldura { aspect-ratio: 4 / 5; }
+    .sumario-foto { position: relative; top: 0; aspect-ratio: 16 / 10; }
+    .indice .item { grid-template-columns: 3rem 1fr; }
+    .indice .nota { grid-column: 2; text-align: left; font-size: .95rem; }
+    .passos { grid-template-columns: 1fr 1fr; }
+    .passos li:nth-child(n) { margin-top: 0; } .passos li:nth-child(2n) { margin-top: 14vw; }
+    .passos .num { font-size: 2.2rem; } .passos h3 { font-size: 1.2rem; } .passos p { font-size: 1rem; }
+    .numeros div { padding-right: .4rem; }
+    .numeros b { font-size: 1.6rem; }
+    [data-mosaico] { grid-auto-rows: 22vw; --mosaico-gap: 8px; }
+    .m1 { grid-column: 1 / 8; grid-row: span 4; } .m2 { grid-column: 8 / 13; grid-row: span 2; } .m3 { grid-column: 8 / 13; grid-row: span 2; }
+    .m4 { grid-column: 1 / 13; grid-row: span 3; } .m5 { grid-column: 1 / 7; grid-row: span 2; } .m6 { grid-column: 7 / 13; grid-row: span 2; }
+    .m7 { grid-column: 1 / 13; grid-row: span 3; } .m8 { display: none; }
+    .zap-fixo { display: inline-flex; box-shadow: 0 6px 24px rgb(42 15 23 / .3); }
+    .contato .moldura { aspect-ratio: 16 / 11; }
+  }
+</style>
+</head>
+<body>
+<header data-nav>
+  <a class="marca" href="#topo" aria-label="Rafael Saidel, início">saidel</a>
+  <nav aria-label="Seções">
+    <a href="#trato" data-rolar>O que trato</a>
+    <a href="#consulta" data-rolar>A consulta</a>
+    <a href="#clinica" data-rolar>A clínica</a>
+    <a href="avaliacao/" data-rolar>Avaliação</a>
+  </nav>
+  <a class="botao" href="https://wa.me/5519984244626?text=Ol%C3%A1%2C%20Rafael!%20Vi%20o%20site%20e%20queria%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+</header>
+
+<main id="topo">
+  <!-- HERO K: capa de revista -->
+  <section class="capa" data-hero>
+    <div class="expediente">
+      <h1>Quiropraxia e fisioterapia em Pirassununga.</h1>
+      <span class="pag">Dezembro de 2026</span>
+    </div>
+    <div class="logotipo-box"><div class="logotipo" data-encaixar aria-hidden="true">saidel</div></div>
+    <div class="capa-grade">
+      <div class="chamadas">
+        <div class="chamada">
+          <span class="pag">p. 04</span>
+          <h2>Scanner da coluna,<br>vértebra por vértebra.</h2>
+          <p data-palavras>O resultado aparece na tela, e eu explico.</p>
+        </div>
+        <div class="chamada">
+          <span class="pag">p. 06</span>
+          <h2>Lombar, pescoço,<br>joelho e ombro.</h2>
+        </div>
+      </div>
+      <figure class="capa-foto moldura" data-fatias="6" style="margin:0">
+        <img src="img/capa-rafa.webp" alt="Rafael Saidel segurando um modelo de coluna no consultório" fetchpriority="high" width="900" height="1125">
+      </figure>
+      <div class="chamadas dir">
+        <div class="chamada grande">
+          <span class="pag">p. 08</span>
+          <h2>Uma hora<br>só com você.</h2>
+          <p>A primeira avaliação, sem pressa.</p>
+        </div>
+        <div><a class="botao" data-magnetico href="https://wa.me/5519984244626?text=Ol%C3%A1%2C%20Rafael!%20Vi%20o%20site%20e%20queria%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação pelo WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto wrap">
+    <figure class="moldura parallax" data-parallax="8" data-revelar="cima" style="margin:0">
+      <img src="img/manifesto-maos.webp" alt="Mãos do Rafael apontando uma vértebra no modelo de coluna" loading="lazy">
+    </figure>
+    <div>
+      <span class="pag">p. 02</span>
+      <p data-acender>Primeiro eu escuto. Depois o scanner lê a sua coluna e eu mostro na tela o que encontrei. Só então a gente decide o ajuste.</p>
+    </div>
+  </section>
+
+  <!-- SUMÁRIO: o que trato -->
+  <section class="sumario wrap" id="trato">
+    <div class="sumario-cab">
+      <h2 data-linhas>O que trato</h2>
+      <span class="pag">sumário</span>
+    </div>
+    <div class="sumario-grade">
+      <figure class="sumario-foto moldura" data-revelar="esquerda" style="margin:0">
+        <img src="img/trato-maca.webp" alt="Rafael ao lado da maca de atendimento" loading="lazy">
+      </figure>
+      <ul class="indice">
+        <li data-fluir><div class="item"><span class="pag">06</span><h3>Dor lombar</h3><span class="nota">a queixa mais comum</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">06</span><h3>Dor lombar</h3><img src="img/f-lombar.webp" alt="" loading="lazy"></div></div></li>
+        <li data-fluir><div class="item"><span class="pag">07</span><h3>Pescoço e tensão</h3><span class="nota">quem passa o dia sentado</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">07</span><h3>Pescoço e tensão</h3><img src="img/f-pescoco.webp" alt="" loading="lazy"></div></div></li>
+        <li data-fluir><div class="item"><span class="pag">08</span><h3>Joelho, ombro e cotovelo</h3><span class="nota">articulações</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">08</span><h3>Joelho, ombro e cotovelo</h3><img src="img/f-articulacoes.webp" alt="" loading="lazy"></div></div></li>
+        <li data-fluir><div class="item"><span class="pag">09</span><h3>Liberação miofascial</h3><span class="nota">manual e instrumental</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">09</span><h3>Liberação miofascial</h3><img src="img/f-miofascial.webp" alt="" loading="lazy"></div></div></li>
+        <li data-fluir><div class="item"><span class="pag">10</span><h3>Artrose de joelho</h3><span class="nota">protocolo de acompanhamento</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">10</span><h3>Artrose de joelho</h3><img src="img/f-joelho.webp" alt="" loading="lazy"></div></div></li>
+        <li data-fluir><div class="item"><span class="pag">11</span><h3>Fisioterapia</h3><span class="nota">quando o caso pede</span></div>
+          <div class="fluir-faixa" aria-hidden="true"><div><span class="pag">11</span><h3>Fisioterapia</h3><img src="img/f-fisio.webp" alt="" loading="lazy"></div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- A CONSULTA -->
+  <section class="consulta" id="consulta">
+    <div class="wrap">
+      <div class="consulta-cab">
+        <h2 data-linhas>A primeira<br>consulta.</h2>
+        <p>Uma hora, em quatro partes.</p>
+      </div>
+      <ol class="passos">
+        <li><figure class="moldura" data-revelar="baixo" data-inclinar style="margin:0 0 1rem"><img src="img/p1-conversa.webp" alt="Rafael conversando com o paciente no consultório" loading="lazy"></figure>
+          <span class="num">1</span><h3>Conversa</h3><p>O que dói, desde quando e o que você já tentou.</p></li>
+        <li><figure class="moldura" data-revelar="cima" data-inclinar style="margin:0 0 1rem"><img src="img/p2-scanner.webp" alt="Scanner passando pela coluna do paciente" loading="lazy"></figure>
+          <span class="num">2</span><h3>Scanner da coluna</h3><p>O aparelho desliza pelas costas. Não dói.</p></li>
+        <li><figure class="moldura" data-revelar="esquerda" data-inclinar style="margin:0 0 1rem"><img src="img/p3-tela.webp" alt="Leitura do scanner da coluna na tela do computador" loading="lazy"></figure>
+          <span class="num">3</span><h3>Explicação na tela</h3><p>Você vê a leitura e entende o porquê.</p></li>
+        <li><figure class="moldura" data-revelar="direita" data-inclinar style="margin:0 0 1rem"><img src="img/p4-plano.webp" alt="Rafael mostrando a coluna no modelo para explicar o plano" loading="lazy"></figure>
+          <span class="num">4</span><h3>Plano</h3><p>Sessão avulsa ou protocolo de tratamento, conforme a avaliação.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- QUEM ATENDE -->
+  <section class="quem wrap">
+    <figure class="moldura parallax" data-parallax="7" data-revelar="baixo" style="margin:0">
+      <img src="img/rafa-retrato.webp" alt="Retrato de Rafael Saidel no consultório" loading="lazy">
+    </figure>
+    <div>
+      <span class="pag">p. 12</span>
+      <h2 data-linhas>Rafael<br>Saidel</h2>
+      <p class="sub">Fisioterapeuta e quiropraxista. Quase 10 anos atendendo em Pirassununga.</p>
+      <div class="numeros">
+        <div><b>45 a 50</b><span>sessões por semana</span></div>
+        <div><b>1 hora</b><span>de avaliação</span></div>
+        <div><b>Gracielle</b><span>recebe você na recepção</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A CLÍNICA: mosaico -->
+  <section class="clinica wrap" id="clinica">
+    <h2 data-linhas>A clínica</h2>
+    <div data-mosaico>
+      <figure class="moldura m1" data-velocidade="-5"><img src="img/m-sala.webp" alt="Sala de atendimento com a maca" loading="lazy"><figcaption>A sala</figcaption></figure>
+      <figure class="moldura m2" data-velocidade="4"><img src="img/m-scanner.webp" alt="Aparelho do scanner ao lado do computador" loading="lazy"><figcaption>O scanner</figcaption></figure>
+      <figure class="moldura m3" data-velocidade="-3"><img src="img/m-coluna.webp" alt="Detalhe das vértebras do modelo de coluna" loading="lazy"></figure>
+      <figure class="moldura m4" data-velocidade="6"><img src="img/m-ajuste.webp" alt="Ajuste quiroprático na maca" loading="lazy"><figcaption>O ajuste</figcaption></figure>
+      <figure class="moldura m5" data-velocidade="-6"><img src="img/m-explica.webp" alt="Rafael explicando com o modelo de coluna" loading="lazy"></figure>
+      <figure class="moldura m6" data-velocidade="3"><img src="img/m-recepcao.webp" alt="Rafael observando a postura do paciente, de costas" loading="lazy"></figure>
+      <figure class="moldura m7" data-velocidade="-4"><img src="img/m-certificados.webp" alt="Parede de certificados do consultório" loading="lazy"></figure>
+      <figure class="moldura m8" data-velocidade="5"><img src="img/cidade-passarela.webp" alt="Passarela do Lago Municipal de Pirassununga" loading="lazy"><figcaption>Lago Municipal</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- CIDADE: momento-assinatura -->
+  <section data-expandir aria-label="Pirassununga">
+    <div class="expandir-foto moldura"><img src="img/cidade-lago.webp" alt="Lago Municipal de Pirassununga com palmeiras ao fim da tarde" loading="lazy"></div>
+    <h2 class="expandir-titulo">Pirassununga, com hora marcada.</h2>
+    <span class="expandir-credito">Lago Municipal. Foto: Capmo, CC BY-SA 4.0</span>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="perguntas wrap">
+    <div>
+      <h2 data-linhas>Perguntas</h2>
+      <figure class="moldura" data-revelar="baixo" style="margin:0"><img src="img/perguntas-coluna.webp" alt="Rafael segurando o modelo de coluna" loading="lazy"></figure>
+    </div>
+    <div>
+      <details class="pergunta"><summary>O estalo é osso quebrando?</summary><div class="resposta"><div><p>Não. É o gás saindo da articulação quando ela se move. Eu explico antes de cada ajuste.</p></div></div></details>
+      <details class="pergunta"><summary>Quantas sessões vou precisar?</summary><div class="resposta"><div><p>Depende da avaliação. Há sessões avulsas e protocolos de tratamento; o plano sai na primeira consulta.</p></div></div></details>
+      <details class="pergunta"><summary>Atende convênio?</summary><div class="resposta"><div><p>Não. O atendimento é particular, com hora marcada.</p></div></div></details>
+      <details class="pergunta"><summary>O scanner dói?</summary><div class="resposta"><div><p>Não. O aparelho desliza pelas costas e a leitura aparece na tela na hora.</p></div></div></details>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato" data-cortina="baixo" data-luz>
+    <div class="wrap contato-grade">
+      <div>
+        <h2 data-linhas>Vamos olhar<br>a sua coluna?</h2>
+        <div class="contato-acoes">
+          <a class="botao claro" href="https://wa.me/5519984244626?text=Ol%C3%A1%2C%20Rafael!%20Vi%20o%20site%20e%20queria%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação pelo WhatsApp</a>
+          <a href="tel:+5519984244626" data-rolar>Ligar: (19) 98424-4626</a>
+          <a href="https://www.instagram.com/fisiorafasaidel/" target="_blank" rel="noopener" data-rolar>Ver no Instagram</a>
+        </div>
+        <dl>
+          <dt>Horário</dt><dd>Segunda a sexta, das 8h às 10h e das 14h às 19h</dd>
+          <dt>Onde</dt><dd>Pirassununga, SP. Endereço completo pelo WhatsApp. <!-- confirmar endereço --></dd>
+          <dt>Atendimento</dt><dd>Particular, com hora marcada</dd>
+        </dl>
+      </div>
+      <figure class="moldura" data-revelar="baixo" style="margin:0"><img src="img/contato-scanner.webp" alt="Scanner da coluna em uso no consultório" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-nome" data-encaixar>Rafael Saidel</div>
+    <div class="rodape-linhas">
+      <span>Rafael Saidel Fisioterapia e Quiropraxia. Fisioterapeuta, CREFITO-3 nº a confirmar. <!-- confirmar CREFITO --></span>
+      <span>Pirassununga, SP. Segunda a sexta, 8h às 10h e 14h às 19h.</span>
+    </div>
+    <div class="rodape-linhas">
+      <span>Conteúdo informativo. Não substitui a avaliação individual.</span>
+      <span>Fotos: gravações na clínica. Lago Municipal: Capmo, CC BY-SA 4.0, Wikimedia Commons. <a href="avaliacao/">Avaliação com scanner</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="botao zap-fixo" href="https://wa.me/5519984244626?text=Ol%C3%A1%2C%20Rafael!%20Vi%20o%20site%20e%20queria%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+</body>
+</html>
