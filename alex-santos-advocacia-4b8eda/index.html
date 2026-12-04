@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Santos Advocacia · Empresarial e crimes digitais em Alphaville, Barueri</title>
+<meta name="description" content="Advocacia empresarial e em crimes e golpes digitais em Alphaville, Barueri/SP.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,500;0,700;1,400&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#F2F2F0; --tinta:#111111; --tinta-2:#6B6B6B; --linha:#D2D2CE; --grafite:#111111; --acento:#111111;
+  --fonte-titulo:"Brygada 1918", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06;
+  --ameias:polygon(0 0,20% 0,20% 22px,36% 22px,36% 0,64% 0,64% 22px,80% 22px,80% 0,100% 0,100% 100%,0 100%);
+}
+body{font-variant-numeric:oldstyle-nums}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{letter-spacing:-.02em}
+.ameias{clip-path:var(--ameias)}
+.escuro{background:var(--grafite);color:#EDEDEA}
+.escuro :focus-visible{outline-color:#fff}
+
+/* faixa da prévia */
+.previa{background:#000;color:#BDBDB8;font-size:.8125rem;text-align:center;padding:8px 16px}
+
+/* nav */
+[data-nav]{top:0;color:#EDEDEA}
+[data-nav].nav-solida{background:rgb(17 17 17 / .92);backdrop-filter:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--fonte-titulo);font-size:1.15rem}
+.marca img{width:26px;height:26px;filter:brightness(0) invert(1)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.8}
+.nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid currentColor;text-decoration:none;font-weight:500;border-radius:2px;transition:background .4s,color .4s}
+.btn:hover{background:currentColor}
+.btn:hover span{color:var(--grafite)}
+.btn-cheio{background:#EDEDEA;color:var(--grafite);border-color:#EDEDEA}
+.btn-cheio:hover{background:transparent;color:#EDEDEA}
+.btn-cheio:hover span{color:#EDEDEA}
+.claro-btn{border-color:var(--tinta);color:var(--tinta)}
+.claro-btn:hover{background:var(--tinta)}
+.claro-btn:hover span{color:var(--fundo)}
+
+/* hero (esqueleto E) */
+.hero{position:relative;min-height:100svh;padding-top:120px;padding-bottom:clamp(40px,6vh,72px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr minmax(280px,34%);gap:4vw;align-items:end;min-height:calc(100svh - 190px);position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,8.2vw,9.4rem);font-weight:400;line-height:.94}
+.hero h1 b{font-weight:700}
+.hero-apoio{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(28px,4vh,48px);max-width:640px}
+.hero-apoio p{color:#A9A9A4;max-width:34ch}
+.retrato{aspect-ratio:4/5;align-self:end}
+.retrato .moldura{height:100%}
+.retrato figcaption{font-size:.8125rem;color:#8C8C87;margin-top:10px}
+.torre-sangra{position:absolute;right:-12vw;top:150px;width:50vw;max-width:860px;opacity:.06;filter:brightness(0) invert(1);z-index:1;pointer-events:none}
+
+/* faixas de fotos */
+.faixa{padding-block:clamp(56px,8vw,112px)}
+.faixa .faixa-trilho figure{width:clamp(220px,24vw,380px);aspect-ratio:3/4}
+.faixa .faixa-trilho figure:nth-child(even){aspect-ratio:4/3;align-self:end;width:clamp(260px,30vw,460px)}
+.faixa .faixa-trilho{align-items:end}
+.faixa img{width:100%;height:100%;object-fit:cover}
+
+/* manifesto */
+.manifesto{padding-block:clamp(96px,14vw,200px) clamp(64px,8vw,120px)}
+.manifesto .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.manifesto p{grid-column:1/9;font-family:var(--fonte-titulo);font-size:clamp(1.9rem,3.8vw,3.9rem);line-height:1.1;letter-spacing:-.015em}
+.manifesto .moldura{grid-column:10/13;aspect-ratio:2/3}
+
+/* áreas */
+.areas{padding-block:clamp(72px,9vw,140px)}
+.areas .wrap{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:start}
+.areas h2,.sec-titulo{font-size:clamp(2.4rem,5.2vw,5.4rem)}
+.areas .lado{position:sticky;top:100px}
+.areas .lado .moldura{aspect-ratio:3/4;margin-top:40px;max-width:420px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a,.fluir-faixa>div{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;padding:26px 8px;text-decoration:none}
+.lista strong{font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.1}
+.lista span{color:var(--tinta-2);font-size:.95rem;grid-column:1/-1}
+.fluir-faixa span{color:#B9B9B4}
+
+/* para quem */
+.perfis{padding-block:clamp(64px,7vw,112px) clamp(96px,12vw,180px)}
+.perfis-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.perfis figure{margin:0}
+.perfis figure:nth-child(2){margin-top:64px}.perfis figure:nth-child(4){margin-top:32px}
+.perfis .moldura{aspect-ratio:3/4}
+.perfis figcaption{margin-top:14px;font-family:var(--fonte-titulo);font-size:1.3rem;line-height:1.2}
+
+/* como funciona (assinatura) */
+.passos{padding-block:clamp(96px,12vw,200px)}
+.passos .wrap{display:grid;grid-template-columns:6fr 6fr;gap:6vw}
+.passos .troca-fotos{clip-path:var(--ameias)}
+.passos-col{position:relative;padding-left:44px}
+.trilho-linha{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--linha)}
+.trilho-linha i{position:absolute;inset:0;background:var(--tinta);display:block}
+.passos ol{list-style:none;margin:56px 0 0;padding:0}
+.passos li{min-height:52vh;padding-top:8px;opacity:.35;transition:opacity .6s}
+.passos li.ativo,.is-estatico .passos li{opacity:1}
+.passos li .num{font-family:var(--fonte-titulo);font-size:clamp(1.6rem,2.2vw,2.2rem);color:var(--tinta-2);font-variant-numeric:lining-nums}
+.passos h3{font-size:clamp(2rem,3.6vw,3.6rem);margin:10px 0 16px}
+.passos li p{max-width:34ch;color:var(--tinta-2)}
+.passos li:last-child{min-height:40vh}
+.foto-celular{display:none}
+
+/* antigolpe */
+.golpe{padding-block:clamp(96px,12vw,180px) clamp(24px,3vw,40px)}
+.golpe .wrap{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:center}
+.golpe h2{font-size:clamp(2.4rem,5vw,5.2rem)}
+.golpe p{color:#ABABA6;margin-top:28px;max-width:40ch;font-size:1.125rem}
+.golpe .moldura{aspect-ratio:4/5}
+
+/* escritório */
+.escritorio{padding-block:clamp(80px,10vw,160px) clamp(96px,12vw,200px)}
+.cidade-letras{font-family:var(--fonte-titulo);font-weight:700;font-size:clamp(4rem,17.5vw,19rem);line-height:.95;letter-spacing:-.04em;margin-left:-.04em}
+.sede{display:grid;grid-template-columns:7fr 5fr;gap:5vw;align-items:end;margin-top:32px}
+.sede .moldura{aspect-ratio:16/10}
+.sede address{font-style:normal;font-size:1.125rem;line-height:1.5}
+.sede address strong{display:block;font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;margin-bottom:16px}
+.sede address .btn{margin-top:28px}
+.mosaico{grid-template-columns:repeat(6,1fr);margin-top:clamp(72px,8vw,120px);align-items:start}
+.mosaico figure:nth-child(1){grid-column:1/3;aspect-ratio:3/4}
+.mosaico figure:nth-child(2){grid-column:3/5;aspect-ratio:1/1;margin-top:18%}
+.mosaico figure:nth-child(3){grid-column:5/7;aspect-ratio:3/4}
+.mosaico figure:nth-child(4){grid-column:1/4;aspect-ratio:16/10}
+.mosaico figure:nth-child(5){grid-column:4/7;aspect-ratio:16/10;margin-top:-12%}
+
+/* perguntas */
+.faq{padding-block:clamp(64px,8vw,120px) clamp(120px,14vw,220px)}
+.faq .wrap{display:grid;grid-template-columns:4fr 8fr;gap:6vw}
+.faq .moldura{aspect-ratio:2/3;margin-top:40px;max-width:320px}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta:last-child{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:24px;padding:26px 0;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.2}
+.pergunta summary::after{content:"+";font-family:var(--fonte-texto);transition:transform .5s}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding:0 0 28px;color:var(--tinta-2);max-width:52ch}
+
+/* contato */
+.contato{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-block:140px 72px}
+.contato>.moldura{position:absolute;inset:0}
+.contato>.moldura img{filter:brightness(.42)}
+.contato .wrap{position:relative;z-index:2}
+.contato h2{font-size:clamp(3rem,9vw,10rem);line-height:.95}
+.contato-linhas{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 56px;margin-top:48px;font-size:1.125rem}
+.contato-linhas a{text-decoration:none}
+.contato-linhas small{display:block;color:#A9A9A4;font-size:.875rem}
+.contato .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+/* rodapé */
+footer{padding-block:72px 40px;background:var(--grafite);color:#C9C9C4;font-size:.875rem}
+footer .nome{font-family:var(--fonte-titulo);color:#EDEDEA}
+.rodape-grade{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid #2A2A2A}
+.rodape-grade p+p{margin-top:8px}
+.rodape-fim{margin-top:40px;color:#8C8C87;display:flex;flex-wrap:wrap;gap:8px 28px}
+.zap-fixo{display:none}
+
+@media (max-width:900px){
+  .nav ul,.nav-zap{display:none}
+  .marca{font-size:1rem;white-space:nowrap}
+  .previa{font-size:.75rem;padding:6px 12px}
+  .torre-sangra{top:auto;right:-30vw;bottom:-30vw;width:100vw}
+  .hero{padding-top:104px}
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;gap:40px}
+  .hero h1{font-size:13vw}
+  .retrato{max-width:78%;margin-left:auto}
+  .manifesto .wrap,.areas .wrap,.passos .wrap,.golpe .wrap,.sede,.faq .wrap{grid-template-columns:1fr}
+  .manifesto p{grid-column:1/-1}
+  .manifesto .moldura{grid-column:1/-1;max-width:62%;margin-left:auto}
+  .areas .lado{position:static}
+  .areas .lado .moldura{max-width:70%}
+  .perfis-grade{grid-template-columns:1fr 1fr}
+  .perfis figure:nth-child(n){margin-top:0}
+  .perfis figure:nth-child(even){margin-top:40px}
+  .passos .troca-fotos{display:none}
+  .foto-celular{display:block;aspect-ratio:4/3;margin-bottom:20px}
+  .passos li{min-height:auto;padding-bottom:56px;opacity:1}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .mosaico figure:nth-child(n){grid-column:auto;margin-top:0;aspect-ratio:3/4}
+  .mosaico figure:nth-child(5){grid-column:1/-1;aspect-ratio:16/10}
+  .faq .moldura{display:none}
+  .contato-linhas{grid-template-columns:1fr}
+  .rodape-grade{grid-template-columns:1fr}
+  .zap-fixo{display:inline-flex;background:#111;color:#fff;border:1px solid #444;box-shadow:0 6px 24px rgb(0 0 0 / .25)}
+  footer{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="previa">Prévia de site feita pela AlgUp Digital para Alex Santos Advocacia.</div>
+  <div class="wrap nav">
+    <a class="marca" href="#topo"><img src="img/simbolo.png" alt="" width="26" height="26">Alex Santos Advocacia</a>
+    <ul>
+      <li><a href="#atuacao" data-rolar>Atuação</a></li>
+      <li><a href="#atendimento" data-rolar>Atendimento</a></li>
+      <li><a href="#escritorio" data-rolar>Escritório</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <a class="btn nav-zap" href="https://wa.me/5511952133756?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener"><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero escuro" data-hero data-luz>
+    <img class="torre-sangra" src="img/simbolo.png" alt="" aria-hidden="true">
+    <div class="wrap">
+      <div>
+        <h1 data-linhas>Advocacia <b>empresarial</b><br>e crimes<br>digitais<br>em Alphaville.</h1>
+        <div class="hero-apoio">
+          <p data-palavras>Para proteger o seu negócio, a sua marca e o seu nome na internet.</p>
+          <a class="btn btn-cheio" href="https://wa.me/5511952133756?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener" data-magnetico><span>Falar pelo WhatsApp</span></a>
+        </div>
+      </div>
+      <figure class="retrato ameias" style="margin:0">
+        <div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/alex.webp" alt="Alex Santos, advogado, em retrato preto e branco" fetchpriority="high" width="1008" height="1260"></div>
+        <figcaption>Alex Santos, advogado</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="-28" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure><img src="img/torre-quina.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/fachada-vidro.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/passarela.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/concreto.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/fachada-grade.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/skyline-noite.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p data-acender>Atendimento rápido, integrado e sob medida. Para empresas de qualquer porte e para as suas questões pessoais. O que importa para você guia o trabalho.</p>
+      <div class="moldura" data-fatias="6"><img src="img/escada.webp" alt="Escada de pedra em luz lateral" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="areas" id="atuacao">
+    <div class="wrap">
+      <div class="lado">
+        <h2 data-linhas>Como o<br>escritório atua</h2>
+        <div class="moldura parallax" data-revelar="esquerda" data-parallax="8"><img src="img/torres.webp" alt="Prédios de escritórios espelhados vistos de baixo" loading="lazy"></div>
+      </div>
+      <ul class="lista">
+        <li data-fluir><a href="#contato"><strong>Consultoria jurídica estratégica</strong><span>Cenários e riscos antes da decisão.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Consultoria jurídica estratégica</strong><span>Cenários e riscos antes da decisão.</span></div></div></li>
+        <li data-fluir><a href="#contato"><strong>Contratos, políticas e termos</strong><span>Documentos claros para operar com segurança.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Contratos, políticas e termos</strong><span>Documentos claros para operar com segurança.</span></div></div></li>
+        <li data-fluir><a href="#contato"><strong>Compliance e governança digital</strong><span>Adequação às exigências regulatórias e de mercado.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Compliance e governança digital</strong><span>Adequação às exigências regulatórias e de mercado.</span></div></div></li>
+        <li data-fluir><a href="#contato"><strong>Resolução de disputas</strong><span>Negociação, processo ou meios alternativos.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Resolução de disputas</strong><span>Negociação, processo ou meios alternativos.</span></div></div></li>
+        <li data-fluir><a href="#contato"><strong>Investigação em crimes digitais</strong><span>Rastros, provas e medidas cabíveis.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Investigação em crimes digitais</strong><span>Rastros, provas e medidas cabíveis.</span></div></div></li>
+        <li data-fluir><a href="#contato"><strong>Combate a golpes digitais</strong><span>Marca, reputação e patrimônio na internet.</span></a><div class="fluir-faixa" aria-hidden="true"><div><strong>Combate a golpes digitais</strong><span>Marca, reputação e patrimônio na internet.</span></div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="perfis">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Para quem</h2>
+      <div class="perfis-grade">
+        <figure data-inclinar><div class="moldura" data-revelar="baixo"><img src="img/sala-reuniao.webp" alt="Sala de reunião vazia" loading="lazy"></div><figcaption>Departamento jurídico</figcaption></figure>
+        <figure data-inclinar><div class="moldura" data-revelar="cima"><img src="img/corredor-escritorio.webp" alt="Corredor de escritório com portas de vidro" loading="lazy"></div><figcaption>Empresário <span class="sc">MEI, ME e EPP</span></figcaption></figure>
+        <figure data-inclinar><div class="moldura" data-revelar="baixo"><img src="img/cafe-caderno.webp" alt="Mãos escrevendo num caderno ao lado de um café" loading="lazy"></div><figcaption>Creator</figcaption></figure>
+        <figure data-inclinar><div class="moldura" data-revelar="cima"><img src="img/caneta.webp" alt="Mão escrevendo com caneta" loading="lazy"></div><figcaption>Empreendedor digital</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos" id="atendimento" data-troca>
+    <div class="wrap">
+      <div class="troca-fotos">
+        <img data-passo="0" src="img/notebook.webp" alt="" loading="lazy">
+        <img data-passo="1" src="img/escada-luz.webp" alt="" loading="lazy">
+        <img data-passo="2" src="img/assinatura.webp" alt="" loading="lazy">
+        <img data-passo="3" src="img/corredor-luz.webp" alt="" loading="lazy">
+      </div>
+      <div class="passos-col">
+        <div class="trilho-linha"><i data-linha-tempo></i></div>
+        <h2 class="sec-titulo" data-linhas>Como funciona<br>o atendimento</h2>
+        <ol>
+          <li data-passo="0"><div class="moldura foto-celular"><img src="img/notebook.webp" alt="Caderno e notebook" loading="lazy"></div><span class="num">1</span><h3>Primeiro contato</h3><p>Pelo WhatsApp, telefone ou e-mail. Conte o caso em poucas linhas.</p></li>
+          <li data-passo="1"><div class="moldura foto-celular"><img src="img/escada-luz.webp" alt="Escada com luz e sombra" loading="lazy"></div><span class="num">2</span><h3>Análise</h3><p>Cenários e riscos avaliados antes de qualquer passo.</p></li>
+          <li data-passo="2"><div class="moldura foto-celular"><img src="img/assinatura.webp" alt="Documento sendo assinado" loading="lazy"></div><span class="num">3</span><h3>Plano por escrito</h3><p>O caminho proposto, para você decidir com clareza.</p></li>
+          <li data-passo="3"><div class="moldura foto-celular"><img src="img/corredor-luz.webp" alt="Corredor iluminado por janelas" loading="lazy"></div><span class="num">4</span><h3>Acompanhamento</h3><p>Suporte no dia a dia ou nas questões mais complexas.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="golpe escuro" data-luz>
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>O escritório não pede pagamento por número desconhecido.</h2>
+        <p>Golpistas usam nome e foto de advogados. Na dúvida, ligue para o telefone deste site antes de pagar qualquer coisa.</p>
+      </div>
+      <div class="moldura parallax" data-revelar="direita" data-parallax="8"><img src="img/torre-noite.webp" alt="Torre de escritórios iluminada à noite" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="faixa escuro" data-faixa-fotos="28" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure><img src="img/muro.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/sala-reuniao.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/torre-quina.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/escada-luz.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/passarela.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/assinatura.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="escritorio" id="escritorio">
+    <div class="wrap">
+      <h2 class="cidade-letras" data-texto-foto style="--foto:url(img/torre-noite.webp)">Alphaville</h2>
+      <div class="sede">
+        <div class="ameias"><div class="moldura" data-revelar="baixo"><img src="img/sede.webp" alt="Recepção do edifício do escritório na Alameda Rio Negro" loading="lazy"></div></div>
+        <address>
+          <strong>Alameda Rio Negro, 503, sala 2020</strong>
+          Alphaville Centro Industrial e Empresarial<br>Barueri/SP · <span class="num">06454-000</span><br>
+          <a class="btn claro-btn" href="https://www.google.com/maps/search/?api=1&query=Alameda+Rio+Negro+503+Barueri+SP" target="_blank" rel="noopener"><span>Ver como chegar</span></a>
+        </address>
+      </div>
+      <div class="mosaico" data-mosaico>
+        <figure class="moldura" data-velocidade="-6"><img src="img/passarela.webp" alt="Passarela coberta entre prédios" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="8"><img src="img/concreto.webp" alt="Parede de concreto em relevo" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-4"><img src="img/torre-quina.webp" alt="Quina de prédio envidraçado" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="5"><img src="img/fachada-vidro.webp" alt="Fachada de vidro em faixas" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-7"><img src="img/skyline-noite.webp" alt="Prédios de escritórios refletidos no rio à noite" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <div>
+        <h2 class="sec-titulo" data-linhas>Perguntas</h2>
+        <div class="moldura parallax" data-revelar="cima" data-parallax="8"><img src="img/muro.webp" alt="Muro de concreto alto com luz do dia" loading="lazy"></div>
+      </div>
+      <div>
+        <details class="pergunta"><summary>Caí num golpe. O que faço primeiro?</summary><div class="resposta"><div><p>Não apague nada. Guarde prints, links, perfis e comprovantes e fale com o escritório o quanto antes.</p></div></div></details>
+        <details class="pergunta"><summary>Atendem pessoa física?</summary><div class="resposta"><div><p>Sim. Além das empresas, o escritório dá apoio jurídico em questões pessoais.</p></div></div></details>
+        <details class="pergunta"><summary>Como confiro se estou falando com o escritório?</summary><div class="resposta"><div><p>Use só os contatos deste site. Por segurança, confirme qualquer pedido pelo telefone oficial antes de agir.</p></div></div></details>
+        <details class="pergunta"><summary>Como é o primeiro contato?</summary><div class="resposta"><div><p>Pelo WhatsApp, telefone ou e-mail. Você conta o caso e o escritório retorna com os próximos passos.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato escuro" id="contato" data-cortina>
+    <div class="moldura"><img src="img/skyline-noite.webp" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <h2 data-linhas>Fale com<br>o escritório.</h2>
+      <div class="contato-linhas">
+        <a href="https://wa.me/5511952133756?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener"><small>WhatsApp e telefone</small><span class="num">(11) 95213-3756</span></a>
+        <a href="mailto:atendimento@alexsantos.adv.br"><small>E-mail</small>atendimento@alexsantos.adv.br</a>
+        <p><small>Endereço</small>Alameda Rio Negro, 503, sala 2020, Barueri/SP</p>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-cheio" href="https://wa.me/5511952133756?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener"><span>Falar pelo WhatsApp</span></a>
+        <a class="btn" href="tel:+5511952133756"><span>Ligar para o escritório</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="nome" data-encaixar>Alex Santos Advocacia</div>
+    <div class="rodape-grade">
+      <div>
+        <p>Alameda Rio Negro, 503, sala 2020, Alphaville Centro Industrial e Empresarial, Barueri/SP, <span class="num">06454-000</span>.</p>
+        <p><span class="num">(11) 95213-3756</span> · atendimento@alexsantos.adv.br</p>
+        <!-- confirmar: nº de inscrição na OAB/SP do Dr. Alex Santos e registro da sociedade (o escritório prefere não expor, por causa dos golpes) -->
+      </div>
+      <div>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      </div>
+      <div>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+        <p><a href="#topo">Política de privacidade</a></p>
+      </div>
+    </div>
+    <div class="rodape-fim"><span>Fotos: Pexels e arquivo do escritório</span><span>Prévia de site feita pela AlgUp Digital</span></div>
+  </div>
+</footer>
+
+<a class="btn zap-fixo" href="https://wa.me/5511952133756?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><span>WhatsApp</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
