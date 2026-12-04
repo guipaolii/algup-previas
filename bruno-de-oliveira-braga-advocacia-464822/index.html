@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bruno de Oliveira Braga Advocacia | Direito do trabalho em Nova Odessa</title>
+<meta name="description" content="Advocacia trabalhista em Nova Odessa/SP. Dr. Bruno de Oliveira Braga, OAB/SP 446.619.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#12161D; --tinta:#E4E8EE; --tinta-2:#8591A3; --linha:#262C36; --acento:#6E8FD6; --noite:#0C0F14;
+  --fonte-titulo:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --fonte-texto:"Gambetta",Georgia,"Times New Roman",serif;
+  --corpo:1.125rem; --grao:.06; --mosaico-gap:10px;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}
+.sans{font-family:var(--fonte-titulo)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.sig{font-variant-caps:all-small-caps;letter-spacing:.02em}
+
+/* faixa da prévia */
+.previa{position:relative;z-index:70;background:#0A0D12;color:var(--tinta-2);font:500 .8rem/1.3 var(--fonte-titulo);text-align:center;padding:.55rem 1rem}
+
+/* nav */
+[data-nav]{top:2.1rem;color:var(--tinta)}
+[data-nav].nav-solida{top:0;background:rgb(18 22 29 / .92);backdrop-filter:none}
+.nav{display:flex;align-items:center;gap:2rem;padding-block:1rem}
+.marca{display:inline-grid;font:800 1.15rem/1 var(--fonte-titulo);letter-spacing:-.02em;text-decoration:none;padding:.35rem .6rem;position:relative}
+.marca small{font:500 .62rem/1.4 var(--fonte-titulo);letter-spacing:.32em;color:var(--tinta-2);margin-top:.2rem}
+.marca::before,.marca::after{content:"";position:absolute;top:0;bottom:0;width:.5rem;border:1.5px solid var(--tinta-2)}
+.marca::before{left:0;border-right:0}.marca::after{right:0;border-left:0}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 0 0 auto;padding:0;font:500 .95rem var(--fonte-titulo)}
+.nav ul a{text-decoration:none;color:var(--tinta-2)} .nav ul a:hover{color:var(--tinta)}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.85rem 1.4rem;background:var(--tinta);color:var(--fundo);font:700 .98rem var(--fonte-titulo);text-decoration:none;border-radius:2px}
+.cta:hover{background:#fff}
+.cta i{width:.55rem;height:.55rem;border-radius:50%;background:var(--acento);display:block}
+.cta.fino{background:transparent;color:var(--tinta);border:1px solid #3a4250}
+
+/* hero mosaico */
+.hero{position:relative;padding-top:7.5rem;padding-bottom:3rem}
+.lotes{grid-template-columns:1.2fr .7fr .75fr 1.15fr;grid-template-rows:31vh 25vh}
+.lotes figure{position:relative}
+.lotes figure img{width:100%;height:100%;object-fit:cover}
+.lotes figcaption{position:absolute;left:.7rem;bottom:.55rem;font:500 .74rem var(--fonte-titulo);color:#d5dbe3;text-shadow:0 1px 6px #000a}
+.lote-a{grid-row:1 / 3}
+.lote-d{grid-column:4;grid-row:1 / 3}
+.lote-e{grid-column:2 / 4;grid-row:2}
+.hero-texto{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:3rem;margin-top:-19vh;position:relative;z-index:2;pointer-events:none}
+.hero-texto > *{pointer-events:auto}
+.hero h1{font-size:clamp(3rem,7.1vw,8.2rem);line-height:.92;padding:1.4rem 1.6rem 1rem 0;background:linear-gradient(90deg,var(--fundo) 0 88%,transparent);width:fit-content;padding-right:5vw}
+.hero-lado{padding-bottom:1.2rem;display:grid;gap:1.4rem;padding-top:21vh}
+.hero-lado p{color:var(--tinta-2);max-width:30ch}
+.hero-lado p b{color:var(--tinta);font-weight:500}
+
+/* manifesto */
+.manifesto{position:relative;min-height:115vh;display:grid;align-items:center;margin-top:7rem;overflow:hidden}
+.manifesto video,.manifesto .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.manifesto::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--fundo),transparent 25%,transparent 75%,var(--fundo))}
+.manifesto p{position:relative;z-index:2;font:300 clamp(1.9rem,3.9vw,4.1rem)/1.14 var(--fonte-texto);max-width:22ch;letter-spacing:-.01em}
+
+/* faixas */
+.faixa{padding-block:4rem}
+.faixa figure{width:clamp(240px,31vw,520px);aspect-ratio:4/3}
+.faixa figure:nth-child(2n){aspect-ratio:3/4;width:clamp(180px,20vw,340px)}
+.faixa img{width:100%;height:100%;object-fit:cover}
+.faixa .faixa-trilho{align-items:center;padding-left:4vw}
+
+/* áreas */
+.areas{padding-block:9rem 7rem;display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;align-items:start}
+.areas h2{font-size:clamp(2.2rem,4.6vw,5rem);line-height:.95;margin-bottom:2.5rem}
+.areas .foto{aspect-ratio:3/4;position:sticky;top:12vh}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1rem;padding:1.5rem .2rem;text-decoration:none}
+.lista strong{font:800 clamp(1.5rem,2.7vw,2.7rem)/1.05 var(--fonte-titulo);letter-spacing:-.025em}
+.lista span{color:var(--tinta-2);font-size:1rem;text-align:right}
+.fluir-faixa{background:var(--acento);color:var(--noite)}
+.fluir-faixa > div{display:flex;align-items:center;padding-inline:.2rem;font:800 clamp(1.5rem,2.7vw,2.7rem)/1 var(--fonte-titulo);letter-spacing:-.025em}
+
+/* quem atende */
+.quem{padding-block:6rem 10rem;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+.retrato{position:relative;aspect-ratio:4/5;background:#1a2029 var(--planta) center/cover;overflow:hidden;border-radius:3px}
+.retrato::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgb(18 22 29 / .72),rgb(18 22 29 / .9))}
+.retrato::after{content:"";position:absolute;inset:0;z-index:1;background:rgb(110 143 214 / .10);mix-blend-mode:screen}
+.retrato img{position:absolute;left:50%;bottom:0;width:66%;transform:translateX(-50%);z-index:2;filter:saturate(.85) contrast(1.04)}
+.quem figure{margin:0}
+.retrato-leg{margin-top:.7rem;font:500 .8rem var(--fonte-titulo);color:var(--tinta-2)}
+.quem h2{font-size:clamp(2.4rem,5vw,5.4rem);line-height:.95}
+.quem .oab{font:700 1.05rem var(--fonte-titulo);color:var(--acento);margin:1.2rem 0 1.6rem}
+.quem p{max-width:34ch;color:var(--tinta-2)}
+
+/* expandir */
+.expandir-titulo{font-size:clamp(2.2rem,5.6vw,6rem);line-height:.95;max-width:13ch;text-shadow:0 2px 30px #0008}
+.expandir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgb(12 15 20 / .7))}
+.credito-foto{position:absolute;right:1rem;bottom:1rem;z-index:3;font:500 .72rem var(--fonte-titulo);color:#c9d0da}
+
+/* passos */
+.passos{padding-block:11rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.passos .foto{aspect-ratio:4/5}
+.passos h2{font-size:clamp(2.2rem,4.6vw,5rem);line-height:.95;margin-bottom:2.6rem}
+.passos ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:3.2rem 1fr;padding:1.15rem 0;border-top:1px solid var(--linha);font-size:1.2rem}
+.passos li::before{content:counter(p,decimal-leading-zero);font:700 .95rem var(--fonte-titulo);color:var(--acento);padding-top:.3rem}
+.docs{margin-top:2.6rem;padding:1.4rem 1.5rem;background:#181D26;border-radius:3px}
+.docs h3{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.7rem}
+.docs p{color:var(--tinta-2);font-size:1.02rem}
+
+/* cidade */
+.cidade{padding-block:5rem 3rem;overflow:hidden}
+.cidade h2{line-height:.95;letter-spacing:-.045em;background-size:120% auto;filter:contrast(1.1)}
+.cidade .encaixe{padding-inline:max(12px,1.5vw)}
+.so-cel{display:none!important}
+.retrato{background-position:35% 75%!important;background-size:170% auto!important}
+.cidade p{display:flex;justify-content:space-between;gap:1rem;color:var(--tinta-2);font:500 .95rem var(--fonte-titulo);margin-top:.6rem}
+
+/* perguntas */
+.faq{padding-block:8rem;display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:start}
+.faq h2{font-size:clamp(2.2rem,4.6vw,5rem);line-height:.95;margin-bottom:2rem}
+.pergunta{border-top:1px solid var(--linha)} .pergunta:last-of-type{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1rem;padding:1.4rem 0;font:700 clamp(1.15rem,1.7vw,1.5rem)/1.2 var(--fonte-titulo);letter-spacing:-.015em}
+.pergunta summary::after{content:"+";font-weight:500;color:var(--acento);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding-bottom:1.4rem;color:var(--tinta-2);max-width:52ch}
+.faq .foto{aspect-ratio:3/4;margin-top:5rem}
+
+/* contato */
+.contato{position:relative;background:#E4E8EE;color:#12161D;--luz:rgb(110 143 214 / .25)}
+.contato .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;padding-block:8rem;align-items:center}
+.contato h2{font-size:clamp(2.6rem,6.2vw,6.8rem);line-height:.92}
+.contato .linhas{margin-top:2rem;display:grid;gap:.4rem;font:500 1.1rem var(--fonte-titulo)}
+.contato .linhas a{text-decoration:none}
+.contato .botoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.contato .cta{background:#12161D;color:#E4E8EE}
+.contato .cta.fino{background:transparent;color:#12161D;border-color:#9aa3b1}
+.contato .foto{aspect-ratio:4/5}
+
+/* rodapé */
+footer{padding-block:5rem 2rem;color:var(--tinta-2);font-size:.95rem}
+.rodape-nome{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.035em;color:var(--tinta)}
+.rodape-grade{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:3rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--linha)}
+.rodape-grade b{display:block;color:var(--tinta);font:700 1rem var(--fonte-titulo);margin-bottom:.4rem}
+.rodape-grade a{text-decoration:none}
+.legal{margin-top:3rem;font-size:.85rem;line-height:1.55;max-width:90ch}
+.legal p+p{margin-top:.5rem}
+
+.zap-fixo{display:none}
+.toast{visibility:hidden;opacity:0;position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);z-index:80;background:var(--tinta);color:var(--fundo);padding:.8rem 1.2rem;font:500 .9rem var(--fonte-titulo);border-radius:3px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.toast.ver{transform:translate(-50%,0);visibility:visible;opacity:1}
+
+@media (max-width:860px){
+  :root{--corpo:1.06rem}
+  .nav ul,.nav .cta{display:none}
+  [data-nav]{top:2.6rem}
+  .hero{padding-top:6.4rem}
+  .lotes{grid-template-columns:1fr 1fr;grid-template-rows:26vh 16vh 20vh}
+  .lote-a{grid-row:1;grid-column:1/3}
+  .lote-d{grid-column:2;grid-row:3}
+  .lote-e{grid-column:1;grid-row:3}
+  .hero-texto{grid-template-columns:1fr;margin-top:-12vh;gap:1rem}
+  .hero h1{font-size:13.2vw;padding:1rem 1rem .6rem 0}
+  .manifesto{min-height:90vh;margin-top:3rem}
+  .areas,.quem,.passos,.faq,.contato .wrap{grid-template-columns:1fr;padding-block:5rem}
+  .areas .foto{position:relative;top:0;aspect-ratio:4/3}
+  .lista a{grid-template-columns:1fr;gap:.2rem}
+  .lista span{text-align:left}
+  .quem{padding-block:3rem 6rem}
+  .faq .foto{margin-top:0;aspect-ratio:4/3}
+  .passos .foto,.contato .foto{aspect-ratio:4/3}
+  .cidade p{flex-direction:column}
+  .so-desk{display:none!important}.so-cel{display:block!important}
+  .hero-lado{padding-top:0}
+  .retrato img{width:80%}
+  .rodape-grade{grid-template-columns:1fr;gap:1.6rem}
+  .zap-fixo{display:inline-flex;box-shadow:0 8px 30px #0008}
+  footer{padding-bottom:6rem}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de site feita pela AlgUp Digital para Bruno de Oliveira Braga Advocacia.</div>
+
+<header data-nav>
+  <nav class="nav wrap" aria-label="Principal">
+    <a class="marca" href="#topo" aria-label="Bruno Braga Advogado, início">Bruno Braga<small>ADVOGADO</small></a>
+    <ul>
+      <li><a href="#areas" data-rolar>Áreas</a></li>
+      <li><a href="#atendimento" data-rolar>Atendimento</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <a class="cta" href="https://wa.me/5519992193012?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener"><i></i>Falar pelo WhatsApp</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <section class="hero wrap" data-hero>
+    <div class="lotes" data-mosaico>
+      <figure class="moldura lote-a" data-velocidade="-3"><img src="img/m-galpao.webp" alt="Galpão industrial com corredores de estoque" fetchpriority="high"></figure>
+      <figure class="moldura" data-velocidade="4"><img src="img/m-escada.webp" alt="Escada de concreto com corrimão em luz baixa"></figure>
+      <figure class="moldura" data-velocidade="-5"><img src="img/m-pastas.webp" alt="Pastas de arquivo empilhadas"></figure>
+      <figure class="moldura lote-d" data-velocidade="-2"><img src="img/m-predio.webp" alt="Prédio histórico de Nova Odessa sob céu azul"><figcaption>Nova Odessa, SP</figcaption></figure>
+      <figure class="moldura lote-e" data-velocidade="3"><img src="img/m-fabrica.webp" alt="Corredor de chão de fábrica com faixa amarela"></figure>
+    </div>
+    <div class="hero-texto">
+      <h1 data-linhas>Direito do<br>trabalho em<br>Nova&nbsp;Odessa.</h1>
+      <div class="hero-lado">
+        <p data-palavras><b>Dr. Bruno de Oliveira Braga</b>, <span class="sig num">OAB/SP</span> 446.619. Empresas, bancários, varejo, vigilantes, saúde e imprensa.</p>
+        <div><a class="cta" href="https://wa.me/5519992193012?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico><i></i>Falar pelo WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Sobre o escritório">
+    <video class="poster" src="img/manifesto.mp4" poster="img/manifesto-poster.webp" muted loop autoplay playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="wrap"><p data-acender>Mais de 18 anos no direito do trabalho. Negociação coletiva, conflitos e o clima dentro da empresa, em juízo ou fora dele.</p></div>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="-30" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura"><img src="img/f1-escritorio.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f1-motor.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f1-maos.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f1-concreto.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="areas wrap" id="areas">
+    <div>
+      <h2 data-linhas>Áreas de<br>atuação</h2>
+      <figure class="moldura parallax foto" data-revelar="baixo" data-parallax="8"><img src="img/areas-estoque.webp" alt="Corredor de estoque de varejo com prateleiras" loading="lazy"></figure>
+    </div>
+    <ul class="lista">
+      <li data-fluir><a href="#contato"><strong>Empresas</strong><span>Rotina trabalhista e defesa</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista empresarial</div></div></li>
+      <li data-fluir><a href="#contato"><strong>Bancários</strong><span>Jornada, cargo e verbas</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista bancário</div></div></li>
+      <li data-fluir><a href="#contato"><strong>Varejo</strong><span>Lojas, redes e comerciários</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista no varejo</div></div></li>
+      <li data-fluir><a href="#contato"><strong>Vigilantes</strong><span>Escalas, adicionais e convenção</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista de vigilantes</div></div></li>
+      <li data-fluir><a href="#contato"><strong>Profissionais da saúde</strong><span>Plantões e insalubridade</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista na saúde</div></div></li>
+      <li data-fluir><a href="#contato"><strong>Jornalistas</strong><span>Jornada e regras da profissão</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista de jornalistas</div></div></li>
+    </ul>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="30" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura"><img src="img/f2-capacete.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f2-papel.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f2-degraus.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/f2-janelas.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="quem wrap" aria-labelledby="quem-t">
+    <div>
+      <figure class="retrato" style="--planta:url(img/planta-1906.webp)" data-inclinar>
+        <img src="img/bruno.webp" alt="Retrato do Dr. Bruno de Oliveira Braga" loading="lazy">
+      </figure>
+      <p class="retrato-leg">Ao fundo, a planta do Núcleo Colonial Nova Odessa, 1906.</p>
+    </div>
+    <div>
+      <h2 id="quem-t" data-linhas>Bruno de<br>Oliveira Braga</h2>
+      <p class="oab num"><span class="sig">OAB/SP</span> nº 446.619</p>
+      <p data-palavras>Advogado na área trabalhista e previdenciária há mais de 18 anos, em demandas judiciais e extrajudiciais.</p>
+    </div>
+  </section>
+
+  <section data-expandir aria-label="Nova Odessa">
+    <div class="expandir-foto moldura"><img src="img/cidade-lago.webp" alt="Lago do parque de Nova Odessa refletindo nuvens" loading="lazy"></div>
+    <h2 class="expandir-titulo">Atendimento daqui, de Nova Odessa.</h2>
+    <span class="credito-foto">Parque de Nova Odessa</span>
+  </section>
+
+  <section class="passos wrap" id="atendimento">
+    <figure class="moldura foto" data-fatias="6"><img src="img/passos-assinatura.webp" alt="Caneta assinando uma folha em branco" loading="lazy"></figure>
+    <div>
+      <h2 data-linhas>Como funciona<br>o atendimento</h2>
+      <ol>
+        <li>Você manda uma mensagem pelo WhatsApp.</li>
+        <li>Marcamos a primeira conversa.</li>
+        <li>Analisamos os documentos e combinamos o próximo passo.</li>
+      </ol>
+      <div class="docs">
+        <h3>Para a primeira conversa</h3>
+        <p>Contrato de trabalho, holerites, convenção coletiva e qualquer notificação ou processo recebido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cidade" aria-label="Nova Odessa">
+    <div class="encaixe"><h2 data-texto-foto style="--foto:url(img/m-predio.webp)"><span class="so-desk" data-encaixar>Nova Odessa</span><span class="so-cel" data-encaixar>Nova</span><span class="so-cel" data-encaixar>Odessa</span></h2></div>
+    <div class="wrap"><p><span>Escritório em Nova Odessa, SP</span><span>Núcleo colonial desde 1905</span></p></div>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="faq-t">
+    <div>
+      <h2 id="faq-t" data-linhas>Perguntas<br>frequentes</h2>
+      <details class="pergunta"><summary>O escritório atende empresas?</summary><div class="resposta"><div><p>Sim. Atendemos empresas em rotinas trabalhistas, negociações coletivas e processos.</p></div></div></details>
+      <details class="pergunta"><summary>Atende quem trabalha nessas categorias?</summary><div class="resposta"><div><p>Sim. Bancários, vigilantes, comerciários, profissionais da saúde e jornalistas.</p></div></div></details>
+      <details class="pergunta"><summary>Como marco a primeira conversa?</summary><div class="resposta"><div><p>Pelo WhatsApp (19) 99219-3012 ou pelo e-mail do escritório.</p></div></div></details>
+      <details class="pergunta"><summary>Atende fora de Nova Odessa?</summary><div class="resposta"><div><p>Fale com o escritório pelo WhatsApp e explique o seu caso.</p></div></div></details>
+    </div>
+    <figure class="moldura parallax foto" data-revelar="direita" data-parallax="10"><img src="img/docs-pastas.webp" alt="Pilha de pastas de documentos antigos" loading="lazy"></figure>
+  </section>
+
+  <section class="contato" id="contato" data-cortina="baixo" data-luz>
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>Fale com<br>o escritório.</h2>
+        <div class="linhas">
+          <a href="https://wa.me/5519992193012?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" class="num">(19) 99219-3012</a>
+          <a href="mailto:bobraga@adv.oabsp.org.br">bobraga@adv.oabsp.org.br</a>
+          <span>Nova Odessa, SP</span>
+        </div>
+        <div class="botoes">
+          <a class="cta" href="https://wa.me/5519992193012?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener"><i></i>Falar pelo WhatsApp</a>
+          <a class="cta fino" href="tel:+5519992193012">Ligar para o escritório</a>
+        </div>
+      </div>
+      <figure class="moldura parallax foto" data-revelar="baixo" data-parallax="8"><img src="img/contato-parede.webp" alt="Parede de concreto com luz natural" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-nome" data-encaixar>Bruno Braga Advocacia</div>
+    <div class="rodape-grade">
+      <div><b>Bruno de Oliveira Braga</b><span class="sig">OAB/SP</span> <span class="num">nº 446.619</span><br>Nova Odessa, SP</div>
+      <div><b>Contato</b><a href="tel:+5519992193012" class="num">(19) 99219-3012</a><br><a href="mailto:bobraga@adv.oabsp.org.br">bobraga@adv.oabsp.org.br</a></div>
+      <div><b>Avisos</b>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.<br><a href="#" class="travado" data-rolar>Política de privacidade</a></div>
+    </div>
+    <div class="legal">
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>Fotos: Pexels; Nova Odessa por Max Wittmann (CC BY-SA 4.0) e Fabiane Secomandi (CC BY-SA 2.0), via Wikimedia Commons; planta do Núcleo Colonial (1906), domínio público.</p>
+      <p>Prévia feita pela AlgUp Digital. Alguns botões estão travados por não ser o site oficial.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5519992193012?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><i></i>WhatsApp</a>
+<div class="toast" role="status" aria-live="polite">Botão travado nesta prévia.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+  document.querySelectorAll('.travado').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const t = document.querySelector('.toast'); t.classList.add('ver'); setTimeout(() => t.classList.remove('ver'), 2200);
+  }));
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
