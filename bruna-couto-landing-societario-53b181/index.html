@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bruna Couto, direito societário em Indaiatuba e Campinas</title>
+<meta name="description" content="Contrato social, acordo de sócios, saída de sócio, holding e contratos empresariais para empresas de Indaiatuba, Campinas e região.">
+<link rel="stylesheet" href="lib/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* Fontes Erode e Synonym (Fontshare, licença ITF FFL: uso em site permitido; sem subsetar, sem converter, sem repassar o arquivo) */
+  @font-face { font-family: "Erode"; font-weight: 300; font-display: swap; src: url("fonts/erode-300.woff2") format("woff2"); }
+  @font-face { font-family: "Erode"; font-weight: 400; font-display: swap; src: url("fonts/erode-400.woff2") format("woff2"); }
+  @font-face { font-family: "Erode"; font-weight: 500; font-display: swap; src: url("fonts/erode-500.woff2") format("woff2"); }
+  @font-face { font-family: "Synonym"; font-weight: 400; font-display: swap; src: url("fonts/synonym-400.woff2") format("woff2"); }
+  @font-face { font-family: "Synonym"; font-weight: 500; font-display: swap; src: url("fonts/synonym-500.woff2") format("woff2"); }
+  @font-face { font-family: "Synonym"; font-weight: 600; font-display: swap; src: url("fonts/synonym-600.woff2") format("woff2"); }
+
+  :root {
+    --fundo: #E9E6DF; --tinta: #1A1C1E; --tinta-2: #6F6D68; --linha: #CFCAC0; --papel: #F2F0EB;
+    --acento: #1A1C1E; --escuro: #1A1C1E; --claro-escuro: #E9E6DF;
+    --fonte-titulo: "Erode", "Iowan Old Style", Georgia, serif;
+    --fonte-texto: "Synonym", "Helvetica Neue", Arial, sans-serif;
+    --corpo: 1.0625rem; --grao: .06;
+    --h1: clamp(2.7rem, 6.6vw, 7.6rem);
+    --h2: clamp(2.2rem, 4.4vw, 4.9rem);
+    --h3: clamp(1.45rem, 2vw, 2.1rem);
+  }
+  body { font-variant-numeric: oldstyle-nums; }
+  .num, [data-dado="telefone"], [data-dado="horario"] { font-variant-numeric: tabular-nums lining-nums; }
+  [data-dado="telefone"] { white-space: nowrap; }
+  .is-estatico [data-nav] { position: relative; }
+  h1, h2, h3 { letter-spacing: -.02em; }
+  h1 { font-weight: 300; font-size: var(--h1); line-height: .98; }
+  h2 { font-weight: 300; font-size: var(--h2); line-height: 1; }
+  h3 { font-weight: 400; font-size: var(--h3); line-height: 1.08; }
+  .sigla { font-variant-caps: all-small-caps; letter-spacing: .02em; }
+  .apoio { color: var(--tinta-2); font-size: clamp(1.0625rem, 1.15vw, 1.25rem); max-width: 40ch; }
+  mark { background: #F1DF6B; color: #1A1C1E; padding: .05em .3em; font-family: var(--fonte-texto); font-size: .95rem; font-weight: 500; letter-spacing: 0; font-style: normal; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  figure { margin: 0; }
+  img { background: #D6D2C9; }
+
+  /* Faixa da prévia */
+  .previa { background: var(--tinta); color: var(--fundo); font-size: .9375rem; padding: 10px max(20px, 4vw); }
+
+  /* Nav */
+  [data-nav] { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 2.2rem; padding: 18px max(20px, 4vw); transition: transform .5s cubic-bezier(.16,1,.3,1), background .4s; }
+  [data-nav].nav-solida { background: rgb(233 230 223 / .94); backdrop-filter: blur(6px); }
+  .marca { font-family: var(--fonte-titulo); font-size: 1.35rem; text-decoration: none; margin-right: auto; line-height: 1.1; }
+  .marca small { display: block; font-family: var(--fonte-texto); font-size: .875rem; color: var(--tinta-2); }
+  [data-nav] nav { display: flex; gap: 1.8rem; font-size: .9875rem; }
+  [data-nav] nav a { text-decoration: none; }
+  .botao { display: inline-flex; align-items: center; gap: .7em; min-height: 48px; padding: 0 1.4em; background: var(--tinta); color: var(--fundo); text-decoration: none; font-weight: 500; border-radius: 3px; font-size: 1rem; }
+  .botao.claro { background: var(--fundo); color: var(--tinta); }
+  .botao .ponto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .7; }
+
+  /* Hero D: o quadro de quotas */
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5vw; align-items: end; padding: 9vh max(20px, 4vw) 12vh; min-height: calc(100vh - 120px); }
+  .hero h1 { max-width: 12.4ch; }
+  .hero .apoio { margin-top: 2.2rem; }
+  .hero .acoes { margin-top: 2.6rem; display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap; }
+  .hero .onde { font-size: .9375rem; color: var(--tinta-2); }
+  .quotas-bloco { justify-self: end; width: min(100%, 520px); }
+  .quotas { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; aspect-ratio: 1; }
+  .quotas i { display: block; border: 1px solid var(--tinta); border-radius: 1px; }
+  .quotas i.a { background: var(--tinta); }
+  .quotas i.b { background: repeating-linear-gradient(135deg, var(--tinta) 0 1.5px, transparent 1.5px 6px); }
+  .quotas-legenda { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; font-size: .9375rem; color: var(--tinta-2); }
+  .quotas-legenda span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: .5em; vertical-align: -1px; border: 1px solid var(--tinta); }
+  .quotas-legenda .la::before { background: var(--tinta); }
+  .quotas-legenda .lb::before { background: repeating-linear-gradient(135deg, var(--tinta) 0 1.5px, transparent 1.5px 4px); }
+  .quotas-pergunta { font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 1.6vw, 1.7rem); line-height: 1.15; margin-top: 1.4rem; max-width: 22ch; }
+
+  /* Momento-assinatura: mesa que encolhe */
+  .mesa { position: relative; height: 100vh; overflow: hidden; }
+  .mesa .moldura { position: absolute; inset: 0; }
+  .mesa .moldura::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 22 24 / .1) 30%, rgb(20 22 24 / .62)); }
+  .mesa h2 { position: absolute; z-index: 2; left: max(20px, 4vw); bottom: 10vh; color: #F2F0EB; max-width: 15ch; }
+
+  /* Dores */
+  .dores { padding: 18vh max(20px, 4vw) 14vh; display: grid; grid-template-columns: .8fr 1.2fr; gap: 6vw; align-items: start; }
+  .dores-foto { position: sticky; top: 14vh; }
+  .dores-foto .moldura { aspect-ratio: 3/4; }
+  .dores-foto p { margin-top: 1rem; font-size: .9375rem; color: var(--tinta-2); }
+  .dores h2 { max-width: 14ch; margin-bottom: 5vh; }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .lista li { border-bottom: 1px solid var(--linha); }
+  .lista a { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: baseline; padding: 1.6rem 0; text-decoration: none; }
+  .lista h3 { font-size: clamp(1.4rem, 1.9vw, 2rem); }
+  .lista p { color: var(--tinta-2); }
+  .fluir-faixa > div { display: flex; align-items: center; justify-content: space-between; padding: 0 0; font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 1.9vw, 2rem); }
+  .fluir-faixa small { font-family: var(--fonte-texto); font-size: .9375rem; opacity: .75; }
+
+  /* Manifesto escuro com vídeo */
+  .manifesto { position: relative; background: var(--escuro); color: var(--claro-escuro); padding: 22vh max(20px, 4vw); overflow: hidden; --luz: rgb(255 255 255 / .06); }
+  .manifesto video, .manifesto .poster { position: absolute; top: 0; right: 0; width: 38%; height: 100%; object-fit: cover; opacity: .85; }
+  .manifesto::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 38%; background: linear-gradient(90deg, var(--escuro), transparent 45%); pointer-events: none; }
+  .manifesto p { position: relative; z-index: 2; font-family: var(--fonte-titulo); font-weight: 300; font-size: clamp(2rem, 3.9vw, 4.3rem); line-height: 1.08; max-width: 20ch; letter-spacing: -.015em; }
+  .manifesto .assina { position: relative; z-index: 2; margin-top: 3rem; font-size: .9375rem; opacity: .7; }
+
+  /* Faixas de fotos */
+  .faixas { padding: 12vh 0 4vh; display: grid; gap: 14px; overflow: hidden; }
+  .faixa-trilho figure { height: clamp(180px, 30vh, 300px); }
+  .faixa-trilho figure img { height: 100%; width: auto; }
+
+  /* Etapas (foto que troca) */
+  .etapas { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 6vw; padding: 12vh max(20px, 4vw) 16vh; }
+  .etapas-cab { grid-column: 1; grid-row: 1; }
+  .etapas ol { grid-column: 1; grid-row: 2; }
+  .etapas .troca-fotos { grid-column: 2; grid-row: 1 / span 2; }
+  .etapas h2 { margin-bottom: 2rem; max-width: 12ch; }
+  .etapas .apoio { margin-bottom: 8vh; }
+  .etapas ol { list-style: none; margin: 0; padding: 0; }
+  .etapas li { display: grid; grid-template-columns: 3.2rem 1fr; padding: 9vh 0; border-top: 1px solid var(--linha); opacity: .38; transition: opacity .6s; }
+  .etapas li.ativo, .is-estatico .etapas li { opacity: 1; }
+  .etapas li span { font-family: var(--fonte-titulo); font-size: 1.4rem; font-variant-numeric: lining-nums; }
+  .etapas li p { color: var(--tinta-2); margin-top: .7rem; max-width: 34ch; }
+
+  /* Áreas em pilha */
+  .areas { padding: 14vh max(20px, 4vw) 10vh; }
+  .areas-topo { display: flex; justify-content: space-between; align-items: end; gap: 3rem; margin-bottom: 8vh; }
+  .areas-topo h2 { max-width: 11ch; }
+  .pilha-item { border-radius: 4px; }
+  .pilha-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(20 22 24 / .72)); }
+  .pilha-item figcaption { position: absolute; z-index: 2; left: clamp(20px, 3.5vw, 56px); right: clamp(20px, 3.5vw, 56px); bottom: clamp(24px, 5vh, 60px); color: #F2F0EB; display: grid; grid-template-columns: auto 1fr; column-gap: 2.4rem; align-items: end; }
+  .pilha-item figcaption b { font-family: var(--fonte-titulo); font-weight: 300; font-size: clamp(2.3rem, 5vw, 5.6rem); line-height: .95; letter-spacing: -.02em; grid-row: span 2; max-width: 12ch; }
+  .pilha-item figcaption span { font-size: 1.0625rem; max-width: 30ch; justify-self: end; text-align: right; }
+
+  /* Diagnóstico (a definir) */
+  .diagnostico { margin: 6vh max(20px, 4vw) 0; display: grid; grid-template-columns: .7fr 1.3fr; gap: 5vw; padding: 8vh 4vw; background: var(--papel); border: 1px dashed var(--tinta-2); }
+  .diagnostico .moldura { aspect-ratio: 4/5; }
+  .diagnostico h2 { font-size: clamp(2rem, 3.6vw, 3.9rem); max-width: 14ch; }
+  .diagnostico .apoio { margin-top: 1.4rem; }
+  .ficha { margin: 2.6rem 0 2.4rem; display: grid; border-top: 1px solid var(--linha); }
+  .ficha div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.4rem; padding: 1rem 0; border-bottom: 1px solid var(--linha); }
+  .ficha dt { color: var(--tinta-2); }
+  .ficha dd { margin: 0; }
+  .aviso-interno { margin-top: 1.4rem; font-size: .9375rem; color: var(--tinta-2); }
+
+  /* Quem é a Bruna */
+  .bruna { padding: 20vh max(20px, 4vw) 16vh; display: grid; grid-template-columns: 1.05fr .5fr 1fr; gap: 3vw; align-items: end; }
+  .bruna .principal { aspect-ratio: 2/3; }
+  .bruna .segunda { aspect-ratio: 9/16; margin-bottom: 14vh; }
+  .bruna h2 { font-size: clamp(2.8rem, 6vw, 6.6rem); }
+  .bruna .registro { margin-top: 1rem; font-size: 1.0625rem; }
+  .bruna .texto { margin-top: 2.2rem; color: var(--tinta-2); max-width: 36ch; }
+
+  /* Onde atende: mosaico + Indaiatuba nas letras */
+  .onde-atende { padding: 6vh max(20px, 4vw) 16vh; }
+  .onde-atende h2[data-texto-foto] { font-size: clamp(3.6rem, 15.5vw, 17rem); font-weight: 500; letter-spacing: -.035em; line-height: .95; }
+  .mosaico-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5vw; margin-top: 6vh; align-items: start; }
+  [data-mosaico] { grid-template-columns: repeat(3, 1fr); --mosaico-gap: 12px; }
+  [data-mosaico] figure:nth-child(1) { grid-row: span 2; }
+  [data-mosaico] figure { aspect-ratio: 4/5; }
+  [data-mosaico] figure:nth-child(1) { aspect-ratio: auto; }
+  .endereco { display: grid; gap: 1.6rem; font-size: 1.0625rem; }
+  .endereco h3 { margin-bottom: .4rem; }
+  .endereco p { color: var(--tinta-2); }
+
+  /* Perguntas */
+  .perguntas { padding: 12vh max(20px, 4vw) 14vh; display: grid; grid-template-columns: .8fr 1.2fr; gap: 6vw; border-top: 1px solid var(--linha); }
+  .perguntas .moldura { aspect-ratio: 4/5; margin-top: 4vh; max-width: 380px; }
+  details.pergunta { border-bottom: 1px solid var(--linha); }
+  details.pergunta:first-of-type { border-top: 1px solid var(--linha); }
+  details.pergunta summary { display: flex; justify-content: space-between; gap: 2rem; padding: 1.7rem 0; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 1.7vw, 1.75rem); line-height: 1.15; min-height: 48px; }
+  details.pergunta summary::after { content: "+"; font-family: var(--fonte-texto); font-weight: 400; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform: rotate(45deg); }
+  details.pergunta .resposta p { padding: 0 0 1.8rem; color: var(--tinta-2); max-width: 52ch; }
+
+  /* Contato */
+  .contato { background: var(--escuro); color: var(--claro-escuro); display: grid; grid-template-columns: 1.2fr .8fr; gap: 6vw; padding: 18vh max(20px, 4vw) 16vh; align-items: end; --luz: rgb(255 255 255 / .07); }
+  .contato h2 { font-size: clamp(2.6rem, 5.6vw, 6.2rem); max-width: 12ch; }
+  .contato .apoio { color: rgb(233 230 223 / .72); margin-top: 1.6rem; }
+  .contato .acoes { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1.6rem 2.4rem; align-items: center; }
+  .contato .acoes a:not(.botao) { text-decoration: none; border-bottom: 1px solid rgb(233 230 223 / .4); padding: .7rem 0 .2rem; }
+  .contato .moldura { aspect-ratio: 3/4; }
+
+  /* Rodapé editorial */
+  footer { padding: 10vh max(20px, 4vw) 120px; background: var(--fundo); }
+  .rodape-nome { font-family: var(--fonte-titulo); font-weight: 300; letter-spacing: -.03em; line-height: 1.02; white-space: nowrap; padding-bottom: .04em; }
+  .rodape-grade { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem 4vw; margin-top: 5vh; padding-top: 3rem; border-top: 1px solid var(--linha); font-size: .9375rem; color: var(--tinta-2); }
+  .rodape-grade b { display: block; color: var(--tinta); font-weight: 500; margin-bottom: .5rem; }
+  .rodape-legal { margin-top: 3.5rem; display: grid; gap: .8rem; font-size: .9375rem; color: var(--tinta-2); max-width: 80ch; }
+  .rodape-legal details summary { cursor: pointer; text-decoration: underline; }
+
+  .zap-fixo { display: none; }
+
+  /* Celular */
+  @media (max-width: 860px) {
+    br.d { display: none; }
+    :root { --h1: 11vw; --h2: 10.4vw; }
+    [data-nav] { padding: 14px 20px; }
+    [data-nav] nav, [data-nav] .botao { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 0; padding: 7vh 20px 10vh; gap: 7vh; }
+    .hero .acoes .botao { display: none; }
+    .hero h1 { max-width: none; }
+    .quotas-bloco { justify-self: start; width: 82%; }
+    .quotas { gap: 4px; }
+    .mesa { height: 100vh; }
+    .mesa h2 { font-size: 10vw; bottom: 8vh; }
+    .dores { grid-template-columns: 1fr; padding: 12vh 20px 10vh; gap: 6vh; }
+    .dores-foto { position: relative; top: 0; order: 2; }
+    .dores-foto .moldura { aspect-ratio: 4/3; }
+    .lista a { grid-template-columns: 1fr; gap: .4rem; padding: 1.3rem 0; }
+    .lista h3 { font-size: 1.6rem; }
+    .manifesto { padding: 16vh 20px 46vh; }
+    .manifesto video, .manifesto .poster { width: 100%; height: 44%; top: auto; bottom: 0; }
+    .manifesto::after { width: 100%; inset: auto 0 0 0; height: 44%; background: linear-gradient(180deg, var(--escuro), transparent 50%); }
+    .manifesto p { font-size: 8.6vw; }
+    .etapas { grid-template-columns: 1fr; grid-template-rows: none; padding: 10vh 20px; gap: 0; }
+    .etapas-cab, .etapas ol, .etapas .troca-fotos { grid-column: 1; grid-row: auto; }
+    .etapas-cab { order: -1; }
+    .etapas .apoio { margin-bottom: 3vh; }
+    .etapas .troca-fotos { position: sticky; top: 64px; height: 34vh; z-index: 2; margin: 2vh 0 1vh; }
+    .etapas li { padding: 5vh 0; grid-template-columns: 2.4rem 1fr; }
+    .areas { padding: 12vh 20px 8vh; }
+    .areas-topo { flex-direction: column; align-items: start; gap: 1.4rem; margin-bottom: 5vh; }
+    .pilha-item { height: 74vh; top: 70px; }
+    .pilha-item figcaption { grid-template-columns: 1fr; row-gap: .9rem; }
+    .pilha-item figcaption b { font-size: 9.4vw; }
+    .pilha-item figcaption span { justify-self: start; text-align: left; font-size: 1rem; }
+    .diagnostico { grid-template-columns: 1fr; margin: 4vh 20px 0; padding: 6vh 20px; gap: 4vh; }
+    .diagnostico .moldura { aspect-ratio: 16/10; order: 2; }
+    .ficha div { grid-template-columns: 1fr; gap: .3rem; }
+    .bruna { grid-template-columns: 1fr 1fr; padding: 12vh 20px 10vh; gap: 12px; }
+    .bruna .segunda { margin-bottom: 0; }
+    .bruna .sobre { grid-column: 1 / -1; margin-top: 4vh; }
+    .bruna h2 { font-size: 15vw; }
+    .mosaico-wrap { grid-template-columns: 1fr; gap: 5vh; }
+    [data-mosaico] { grid-template-columns: 1fr 1fr; --mosaico-gap: 8px; }
+    [data-mosaico] figure:nth-child(1) { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16/10; }
+    .onde-atende { padding: 4vh 20px 12vh; }
+    .onde-atende h2[data-texto-foto] { font-size: 21vw; }
+    .perguntas { grid-template-columns: 1fr; padding: 10vh 20px; gap: 4vh; }
+    .perguntas .moldura { display: none; }
+    .contato { grid-template-columns: 1fr; padding: 12vh 20px; gap: 6vh; }
+    .contato .moldura { aspect-ratio: 4/5; max-width: 72%; }
+    .contato h2 { font-size: 12vw; }
+    .rodape-grade { grid-template-columns: 1fr; }
+    .zap-fixo { display: inline-flex; box-shadow: 0 6px 24px rgb(0 0 0 / .22); }
+  }
+</style>
+</head>
+<body>
+<div class="previa">Prévia. Em amarelo: depende da Dra. Bruna.</div>
+
+<header data-nav>
+  <a class="marca" href="#topo">Bruna Couto<small>Advocacia empresarial</small></a>
+  <nav aria-label="Seções">
+    <a href="#como" data-rolar>Como trabalho</a>
+    <a href="#areas" data-rolar>Áreas</a>
+    <a href="#bruna" data-rolar>Quem atende</a>
+    <a href="#perguntas" data-rolar>Perguntas</a>
+  </nav>
+  <a class="botao" data-link="whatsapp" href="#contato"><span class="ponto"></span>Falar pelo WhatsApp</a>
+</header>
+
+<main>
+  <!-- 1. Hero (esqueleto D): o quadro de quotas -->
+  <section class="hero" id="topo" data-hero>
+    <div>
+      <h1 data-linhas>Direito societário para empresas de Indaiatuba e Campinas.</h1>
+      <p class="apoio" data-palavras data-atraso=".25">Contrato social, acordo de sócios, saída de sócio e sucessão.</p>
+      <div class="acoes">
+        <a class="botao" data-link="whatsapp" href="#contato" data-magnetico><span class="ponto"></span>Falar pelo WhatsApp</a>
+        <span class="onde">Presencial em Indaiatuba e por vídeo.</span>
+      </div>
+    </div>
+    <div class="quotas-bloco" aria-label="Ilustração de um capital social dividido em 100 quotas entre dois sócios">
+      <div class="quotas" id="quotas"></div>
+      <div class="quotas-legenda"><span class="la">60 quotas de um sócio</span><span class="lb">40 do outro</span></div>
+      <p class="quotas-pergunta">Se um deles sair amanhã, quem fica com as 40?</p>
+    </div>
+  </section>
+
+  <!-- 2. Momento-assinatura: a mesa que encolhe -->
+  <section class="mesa" aria-label="A mesa dos sócios">
+    <div class="moldura" data-encolher>
+      <img src="img/mesa-reuniao.webp" alt="Sala de reunião vazia, mesa longa e cadeiras" fetchpriority="high">
+    </div>
+    <h2 data-linhas>Quase todo conflito entre sócios começa anos antes da briga.</h2>
+  </section>
+
+  <!-- 3. Dores -->
+  <section class="dores" id="dores">
+    <div class="dores-foto">
+      <figure class="moldura parallax" data-revelar="cima" data-parallax="8"><img src="img/luz-faixas.webp" alt="Luz da janela em faixas no chão de um corredor" loading="lazy"></figure>
+    </div>
+    <div>
+      <h2 data-linhas>O que costuma chegar à mesa</h2>
+      <ul class="lista">
+        <li data-fluir><a href="#areas"><h3>Sociedade sem contrato</h3><p>Tudo combinado de boca.</p></a><div class="fluir-faixa"><div><span>Contrato social</span></div></div></li>
+        <li data-fluir><a href="#areas"><h3>Sócio que quer sair</h3><p>Quanto vale a parte dele?</p></a><div class="fluir-faixa"><div><span>Saída de sócio</span></div></div></li>
+        <li data-fluir><a href="#areas"><h3>Briga de sócios</h3><p>A empresa parada no meio.</p></a><div class="fluir-faixa"><div><span>Dissolução</span></div></div></li>
+        <li data-fluir><a href="#areas"><h3>Sucessão</h3><p>Quem assume as quotas?</p></a><div class="fluir-faixa"><div><span>Planejamento sucessório</span></div></div></li>
+        <li data-fluir><a href="#areas"><h3>Acordo de quotistas</h3><p>O que o contrato social não responde.</p></a><div class="fluir-faixa"><div><span>Acordo de sócios</span></div></div></li>
+        <li data-fluir><a href="#areas"><h3>Holding</h3><p>Família e empresa misturadas.</p></a><div class="fluir-faixa"><div><span>Holding</span></div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Manifesto que acende sobre vídeo -->
+  <section class="manifesto" data-luz>
+    <video class="poster" src="img/sombra-janela.mp4" poster="img/sombra-janela.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <p data-acender>Sócio não se separa porque deixou de ser amigo. Separa porque a vida muda. O que protege a amizade e a empresa é ter isso escrito antes.</p>
+    <p class="assina">Bruna Couto</p>
+  </section>
+
+  <!-- 5. Duas faixas de fotos em sentidos opostos -->
+  <div class="faixas" aria-hidden="true">
+    <div data-faixa-fotos="-22"><div class="faixa-trilho">
+      <figure><img src="img/rubrica.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/corredor.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/pastas.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/escada.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/caderno.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/pilares.webp" alt="" loading="lazy"></figure>
+    </div></div>
+    <div data-faixa-fotos="22"><div class="faixa-trilho">
+      <figure><img src="img/blocos.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/caneta.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/sombra.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/papeis-antigos.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/pasta-assinatura.webp" alt="" loading="lazy"></figure>
+      <figure><img src="img/escada-clara.webp" alt="" loading="lazy"></figure>
+    </div></div>
+  </div>
+
+  <!-- 6. Como trabalho, em etapas -->
+  <section class="etapas" id="como" data-troca>
+    <div class="troca-fotos">
+      <img data-passo="0" src="img/caderno.webp" alt="Caderno e notebook sobre a mesa" loading="lazy">
+      <img data-passo="1" src="img/sala.webp" alt="Sala ampla com mesas diante de uma janela" loading="lazy">
+      <img data-passo="2" src="img/assinatura-terno.webp" alt="Mão assinando um documento" loading="lazy">
+      <img data-passo="3" src="img/escada.webp" alt="Degraus de concreto em luz e sombra" loading="lazy">
+    </div>
+    <div class="etapas-cab">
+      <h2 data-linhas>Como eu trabalho</h2>
+      <p class="apoio">Poucas empresas por vez.</p>
+    </div>
+      <ol>
+        <li data-passo="0"><span>1</span><div><h3>A primeira mensagem</h3><p>O momento da empresa, em poucas linhas.</p></div></li>
+        <li data-passo="1"><span>2</span><div><h3>Uma conversa</h3><p>Presencial ou por vídeo, para entender os sócios.</p></div></li>
+        <li data-passo="2"><span>3</span><div><h3>O escopo por escrito</h3><p>O que será feito, em que ordem e em quanto tempo.</p></div></li>
+        <li data-passo="3"><span>4</span><div><h3>Acompanhamento</h3><p>Quando a empresa muda, os documentos mudam junto.</p></div></li>
+      </ol>
+  </section>
+
+  <!-- 7. Áreas em pilha de cartões-foto -->
+  <section class="areas" id="areas">
+    <div class="areas-topo">
+      <h2 data-linhas>Onde eu atuo</h2>
+      <p class="apoio">Sempre do lado da empresa e dos sócios.</p>
+    </div>
+    <div data-empilhar>
+      <figure class="pilha-item moldura"><img src="img/rubrica.webp" alt="Assinatura sendo feita a caneta" loading="lazy"><figcaption><b>Contrato social e alterações</b><span>Abertura, entrada e saída de sócios, capital.</span></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/pasta-assinatura.webp" alt="Documento em uma pasta sobre a mesa" loading="lazy"><figcaption><b>Acordo de sócios</b><span>O que o contrato social não responde.</span></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/corredor.webp" alt="Corredor longo com luz no fim" loading="lazy"><figcaption><b>Dissolução e saída de sócio</b><span>Apuração de haveres, prazos e transição.</span></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/blocos.webp" alt="Blocos de concreto em degraus" loading="lazy"><figcaption><b>Holding e planejamento sucessório</b><span>Quotas organizadas para a próxima geração.</span></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/ficharios.webp" alt="Fichários com papéis empilhados" loading="lazy"><figcaption><b>Revisão de contratos empresariais</b><span>Clientes, fornecedores e parceiros, antes de assinar.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 8. Diagnóstico de risco empresarial: valor R$ 49,90 (proposta v9; OAB permite, decisão travada no HANDOFF; Gui 05/12). Preço sóbrio: sem desconto, urgência ou promessa. Resto A DEFINIR com a Bruna. -->
+  <section class="diagnostico" id="diagnostico" aria-label="Diagnóstico de risco empresarial">
+    <figure class="moldura" data-fatias="5"><img src="img/papeis-antigos.webp" alt="Pilha de documentos antigos" loading="lazy"></figure>
+    <div>
+      <h2 data-linhas>Diagnóstico de risco empresarial</h2>
+      <p class="apoio">Os pontos frágeis da empresa, antes de marcar reunião.</p>
+      <dl class="ficha">
+        <div><dt>Nome oficial</dt><dd><mark>✍️ A DEFINIR</mark></dd></div>
+        <div><dt>O que você envia</dt><dd><mark>✍️ A DEFINIR</mark></dd></div>
+        <div><dt>O que você recebe</dt><dd><mark>✍️ A DEFINIR</mark></dd></div>
+        <div><dt>Prazo</dt><dd><mark>✍️ A DEFINIR</mark></dd></div>
+        <div><dt>Onde fazer</dt><dd><mark>✍️ A DEFINIR, plataforma</mark></dd></div>
+        <div><dt>Valor</dt><dd>R$ 49,90</dd></div>
+      </dl>
+      <a class="botao" href="#diagnostico" aria-disabled="true">Fazer o diagnóstico</a>
+      <p class="aviso-interno"><mark>✍️ Link do botão: a definir.</mark></p>
+    </div>
+  </section>
+
+  <!-- 9. Quem é a Bruna -->
+  <section class="bruna" id="bruna">
+    <figure class="moldura principal parallax" data-revelar="esquerda" data-parallax="6"><img src="img/bruna-perfil.webp" alt="Retrato de Bruna Couto, de blazer escuro, olhando para o lado" loading="lazy"></figure>
+    <figure class="moldura segunda" data-revelar="baixo"><img src="img/bruna-sentada.webp" alt="Bruna Couto sentada, em fundo escuro" loading="lazy"></figure>
+    <div class="sobre">
+      <h2 data-linhas>Bruna Couto</h2>
+      <p class="registro">Advogada, <span class="sigla">OAB</span>/SP <span data-dado="oab"><mark>✍️ nº a confirmar</mark></span></p>
+      <p class="texto">Na área jurídica desde 2015, com formação técnica em Administração e experiência em gestão de riscos.</p>
+    </div>
+  </section>
+
+  <!-- 10. Onde atende: Indaiatuba nas letras + mosaico -->
+  <section class="onde-atende" id="onde">
+    <h2 data-texto-foto style="--foto:url(img/pilares.webp)" aria-label="Indaiatuba">Indaiatuba</h2>
+    <div class="mosaico-wrap">
+      <div class="endereco">
+        <div><h3>Endereço</h3><p><span data-dado="endereco"></span><br><span data-dado="cidade"></span></p></div>
+        <div><h3>Horário</h3><p data-dado="horario"></p></div>
+        <div><h3>Também por vídeo</h3><p>Campinas, região e outras cidades.</p></div>
+        <a class="botao claro" style="border:1px solid var(--tinta);justify-self:start" data-link="mapa" href="#onde">Ver como chegar</a>
+      </div>
+      <div data-mosaico>
+        <figure class="moldura" data-velocidade="-5"><img src="img/escada-clara.webp" alt="Escada clara de pedra" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="4"><img src="img/sombra.webp" alt="Sombras de pilares numa parede" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-3"><img src="img/caneta.webp" alt="Caneta tinteiro sobre papel" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="6"><img src="img/pastas.webp" alt="Pilhas de processos em papel" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-4"><img src="img/bruna-sentada-2.webp" alt="Bruna Couto sentada, em fundo escuro" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Perguntas frequentes (4, respostas curtas) -->
+  <section class="perguntas" id="perguntas">
+    <div>
+      <h2 data-linhas>Perguntas frequentes</h2>
+      <figure class="moldura" data-revelar="baixo"><img src="img/assinatura-terno.webp" alt="Mão assinando um documento" loading="lazy"></figure>
+    </div>
+    <div>
+      <details class="pergunta"><summary>A empresa vai bem. Faz sentido revisar agora?</summary><div class="resposta"><div><p>É quando há tempo, calma e escolha.</p></div></div></details>
+      <details class="pergunta"><summary>Nunca escrevemos um acordo de sócios. Por onde começar?</summary><div class="resposta"><div><p>Pelo contrato social e pelas últimas alterações.</p></div></div></details>
+      <details class="pergunta"><summary>Atende quem já está em conflito com o sócio?</summary><div class="resposta"><div><p>Sim. O caminho é uma conversa direta, antes de qualquer passo.</p></div></div></details>
+      <details class="pergunta"><summary>Preciso estar em Indaiatuba?</summary><div class="resposta"><div><p>Não. Também há atendimento por vídeo.</p></div></div></details>
+    </div>
+  </section>
+
+  <!-- 12. Contato -->
+  <section class="contato" id="contato" data-luz>
+    <div>
+      <h2 data-linhas>Para começar, uma mensagem.</h2>
+      <p class="apoio">Pelo WhatsApp, telefone ou e-mail.</p>
+      <div class="acoes">
+        <a class="botao claro" data-link="whatsapp" href="#contato" data-magnetico><span class="ponto"></span>Falar pelo WhatsApp</a>
+        <a data-link="telefone" href="#contato">Ligar para o escritório</a>
+        <a data-link="email" href="#contato">Escrever um e-mail</a>
+      </div>
+    </div>
+    <figure class="moldura parallax" data-revelar="cima" data-parallax="6"><img src="img/bruna-frente.webp" alt="Bruna Couto de frente, com as mãos na cintura" loading="lazy"></figure>
+  </section>
+</main>
+
+<footer>
+  <div class="rodape-nome" data-encaixar>Bruna Couto</div>
+  <div class="rodape-grade">
+    <div><b>Bruna Couto, advogada</b><span class="sigla">OAB</span>/SP <span data-dado="oab"><mark>✍️ nº a confirmar</mark></span><br>Direito societário e contratos empresariais<br><span data-dado="sociedade"><mark>✍️ registro da sociedade a confirmar</mark></span></div>
+    <div><b>Endereço e horário</b><span data-dado="endereco"></span><br><span data-dado="cidade"></span><br><span data-dado="horario"></span></div>
+    <div><b>Contato</b><span data-dado="telefone"></span><br><span data-dado="email"></span><br><span data-dado="instagram"></span></div>
+  </div>
+  <div class="rodape-legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do <span class="sigla">CFOAB</span>).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos. Na dúvida, ligue para <span data-dado="telefone"></span>.</p>
+    <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados apenas para responder ao contato e para o atendimento jurídico, com sigilo profissional, e não são compartilhados com terceiros. Para pedir a exclusão, escreva para <span data-dado="email"></span>.</p></details>
+    <p>Fotos de ambiente: Pexels e Unsplash. Retratos: acervo da Dra. Bruna.</p>
+  </div>
+</footer>
+
+<a class="botao zap-fixo" data-link="whatsapp" href="#contato"><span class="ponto"></span>Falar pelo WhatsApp</a>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/SplitText.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="dados.js"></script>
+<script src="efeitos.js"></script>
+<script>
+  /* Quadro de quotas do hero: 60 de um sócio, 40 do outro. Na entrada, as quotas se preenchem;
+     ao rolar, as 40 do segundo sócio se esvaziam (a pergunta da saída). */
+  (() => {
+    const q = document.getElementById('quotas');
+    q.innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < 60 ? 'a' : 'b'}"></i>`).join('');
+    const estatico = document.documentElement.classList.contains('is-estatico');
+    if (estatico || !window.gsap) return;
+    const todas = q.querySelectorAll('i'), b = q.querySelectorAll('i.b');
+    gsap.from(todas, { opacity: 0, scale: .4, duration: .9, ease: 'expo.out', stagger: { each: .012, from: 'start' }, delay: .3 });
+    gsap.to(b, { opacity: .12, ease: 'none', stagger: { each: .02, from: 'end' },
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: true } });
+  })();
+</script>
+</body>
+</html>
