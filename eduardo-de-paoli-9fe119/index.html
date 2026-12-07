@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eduardo De Paoli Advocacia · Praia Grande/SP</title>
+<meta name="description" content="Eduardo De Paoli, advogado em Praia Grande/SP (OAB/SP 398.744). Direito civil, imobiliário, família, sucessões e tributário.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#10242B; --fundo-2:#0B1A1F; --papel:#E8ECEA; --tinta:#E8ECEA; --tinta-2:#9FB3B5;
+  --linha:rgb(159 179 181 / .22); --acento:#B3302B;
+  --fonte-titulo:"Gambarino","Times New Roman",serif; --fonte-texto:"Switzer","Helvetica Neue",Arial,sans-serif;
+  --corpo:1.0625rem; --grao:.06; --luz:rgb(159 179 181 / .10);
+}
+body{font-weight:300;font-variant-numeric:oldstyle-nums}
+.sig{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.fraco{color:var(--tinta-2)}
+
+/* Navegação */
+[data-nav]{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:22px max(20px,4vw)}
+[data-nav].nav-solida{background:rgb(11 26 31 / .92);backdrop-filter:blur(6px)}
+.marca{text-decoration:none;line-height:1.05}
+.marca b{display:block;font-family:var(--fonte-titulo);font-weight:400;font-size:1.45rem}
+.marca span{font-size:.8rem;color:var(--tinta-2)}
+.nav-links{display:flex;gap:2rem;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--tinta-2)}
+.nav-links a:hover{color:var(--papel)}
+.botao{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:0 1.4rem;border-radius:2px;
+  background:var(--papel);color:var(--fundo);text-decoration:none;font-weight:500;font-size:.95rem}
+.botao::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acento)}
+.botao.contorno{background:transparent;color:var(--papel);box-shadow:inset 0 0 0 1px var(--linha)}
+.botao.contorno::before{display:none}
+
+/* 1. Hero: a cidade com o mar dentro das letras */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:128px;padding-bottom:5vh}
+.hero-topo{display:flex;justify-content:space-between;align-items:end;gap:2rem;font-size:.92rem;color:var(--tinta-2);padding-bottom:1.2vh;border-bottom:1px solid var(--linha)}
+.cidade{font-family:var(--fonte-titulo);font-weight:400;letter-spacing:-.01em;white-space:nowrap;line-height:.95;padding:.04em 0 .1em;
+  background-size:cover;margin:0;align-self:center}
+.cidade span{display:inline}
+.hero-base{display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end;padding-top:3vh;border-top:1px solid var(--linha)}
+.hero-base h1{font-size:clamp(2rem,3.6vw,3.6rem);line-height:1.02;max-width:17ch}
+.hero-lado{display:grid;gap:1.6rem;justify-items:start}
+.hero-lado p{font-size:1.15rem;line-height:1.4;max-width:24ch}
+
+/* 2. O advogado */
+.advogado{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw;padding-block:20vh 16vh;align-items:end}
+.retrato{aspect-ratio:1122/1402}
+.advogado h2{font-size:clamp(3.4rem,8.4vw,9.5rem);line-height:.92}
+.advogado .oab{margin-top:1.4rem;font-size:1.05rem;color:var(--tinta-2)}
+.advogado .apoio{margin-top:2.4rem;font-size:1.3rem;line-height:1.35;max-width:26ch}
+.pos{list-style:none;margin:3.4rem 0 0;padding:0;border-top:1px solid var(--linha)}
+.pos li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--linha)}
+.pos li span:last-child{color:var(--tinta-2);font-size:.9rem}
+
+/* 3. Manifesto + planta */
+.manifesto{position:relative;padding-block:24vh 10vh;overflow:hidden;background:var(--fundo-2)}
+.manifesto .fundo-foto{position:absolute;inset:0;opacity:.28}
+.manifesto .fundo-foto img{width:100%;height:118%;object-fit:cover;margin-top:-9%}
+.manifesto p{position:relative;font-family:var(--fonte-titulo);font-size:clamp(2rem,4.6vw,4.9rem);line-height:1.04;max-width:20ch}
+.manifesto .slogan{margin-top:6vh;font-family:var(--fonte-texto);font-size:1.3rem;color:var(--tinta-2);line-height:1.5}
+.planta{padding-block:10vh 18vh;background:var(--fundo-2)}
+.planta figure{margin:0}
+.planta .moldura{aspect-ratio:2200/1300;margin-left:12vw}
+.planta figcaption{display:grid;grid-template-columns:12vw 1fr;margin-top:1.2rem;font-size:.9rem;color:var(--tinta-2)}
+.planta figcaption::before{content:"";height:1px;background:var(--acento);margin:.7em 1.4rem 0 0}
+
+/* 4. Áreas */
+.areas{padding-block:18vh 14vh}
+.titulo-secao{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:6vh}
+.titulo-secao h2{font-size:clamp(2.6rem,6vw,6.4rem);line-height:.95}
+.titulo-secao p{max-width:30ch;color:var(--tinta-2)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:2rem;padding:2.2rem 0;text-decoration:none}
+.lista h3{font-size:clamp(2.2rem,4.8vw,4.8rem);line-height:1}
+.lista a p{color:var(--tinta-2);font-size:1.05rem}
+.fluir-faixa{background:#000}
+.fluir-faixa > div{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:2rem;padding-inline:max(20px,4vw)}
+.fluir-faixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.fluir-faixa h3,.fluir-faixa p{position:relative;color:#fff}
+.lista .wrap-faixa{margin-inline:calc(-1 * max(20px,4vw))}
+
+/* 5. Cidade em mosaico */
+.cidade-sec{padding-block:14vh 18vh}
+.cidade-sec .titulo-secao h2{max-width:13ch}
+[data-mosaico]{grid-template-columns:repeat(12,1fr);--mosaico-gap:14px;align-items:start}
+[data-mosaico] figure{position:relative}
+[data-mosaico] figure img{width:100%;height:100%;object-fit:cover}
+.m1{grid-column:1/6;aspect-ratio:4/5}
+.m2{grid-column:6/10;aspect-ratio:1;margin-top:18vh!important}
+.m3{grid-column:10/13;aspect-ratio:3/4;margin-top:6vh!important}
+.m4{grid-column:2/8;aspect-ratio:16/9;margin-top:-10vh!important}
+.m5{grid-column:8/12;aspect-ratio:4/3;margin-top:6vh!important}
+[data-mosaico] figcaption{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+
+/* 6. Atendimento */
+.atendimento{padding-block:16vh 18vh;background:var(--fundo-2)}
+.passos{position:relative;list-style:none;margin:0;padding:0 0 0 5vw;display:grid;gap:14vh}
+.passos .fio{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--tinta-2)}
+.passos .fio-fundo{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--linha)}
+.passos li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+.passos li:nth-child(2) .moldura{order:-1}
+.passos .numero{font-family:var(--fonte-titulo);font-size:clamp(3rem,5vw,5rem);line-height:1;color:var(--tinta-2)}
+.passos h3{font-size:clamp(2.2rem,4.4vw,4.4rem);margin:.6rem 0 1.1rem}
+.passos p{max-width:32ch;font-size:1.1rem;color:var(--tinta-2)}
+.passos .moldura{aspect-ratio:4/5;max-height:72vh}
+.passos li:nth-child(2) .moldura{aspect-ratio:1}
+
+/* 7. O que levar (seção clara) */
+.levar{background:var(--papel);color:var(--fundo);padding-block:16vh 14vh}
+.levar .titulo-secao p{color:#4B5F63}
+.levar-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.levar-grade figure{margin:0}
+.levar-grade .moldura{aspect-ratio:4/5}
+.levar-grade figcaption{font-family:var(--fonte-titulo);font-size:clamp(1.8rem,2.6vw,2.8rem);margin-top:.8rem}
+.levar-grade figure:nth-child(even){margin-top:9vh}
+
+/* 8. Perguntas */
+.perguntas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6vw;padding-block:18vh 14vh}
+.perguntas .moldura{aspect-ratio:1;position:sticky;top:12vh}
+.perguntas h2{font-size:clamp(2.6rem,5vw,5.4rem);margin-bottom:5vh}
+details.pergunta{border-top:1px solid var(--linha)}
+details.pergunta:last-of-type{border-bottom:1px solid var(--linha)}
+details.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.6rem 0;font-size:1.3rem;font-weight:400}
+details.pergunta summary::after{content:"+";font-family:var(--fonte-titulo);font-size:1.8rem;line-height:.8;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+details.pergunta[open] summary::after{transform:rotate(45deg)}
+details.pergunta .resposta p{padding:0 0 1.8rem;max-width:52ch;color:var(--tinta-2)}
+
+/* 9. Contato */
+.contato{background:var(--fundo-2);padding-block:18vh 12vh}
+.contato-topo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:6vw;align-items:end}
+.contato-topo .moldura{aspect-ratio:4/5}
+.contato h2{font-size:clamp(3rem,7.4vw,8rem);line-height:.94;max-width:12ch}
+.contato-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:10vh;border-top:1px solid var(--linha);padding-top:2rem}
+.contato-grade small{display:block;color:var(--tinta-2);font-size:.85rem;margin-bottom:.5rem}
+.contato-grade a{text-decoration:none}
+.contato-acoes{display:flex;flex-wrap:wrap;gap:1rem;margin-top:6vh}
+.contato .aviso{margin-top:2.4rem;font-size:.9rem;color:var(--tinta-2)}
+
+/* Rodapé */
+footer{background:var(--fundo-2);padding-bottom:4vh}
+.rodape-nome{font-family:var(--fonte-titulo);color:var(--papel);border-top:1px solid var(--linha);padding-top:4vh}
+.rodape-legal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;font-size:.82rem;color:var(--tinta-2);line-height:1.55;margin-top:3vh}
+.rodape-legal a{color:var(--tinta-2)}
+.creditos{margin-top:3vh;font-size:.74rem;color:rgb(159 179 181 / .7);line-height:1.5}
+.creditos a{color:inherit}
+#privacidade summary{cursor:pointer;text-decoration:underline}
+
+.zap-fixo{display:none}
+
+@media (max-width:860px){
+  .nav-links{display:none}
+  [data-nav] .botao{display:none}
+  .zap-fixo{display:inline-flex}
+  .hero{padding-top:100px}
+  .hero-topo{flex-direction:column;align-items:start;gap:.3rem}
+  .cidade span{display:block}
+  .hero-base{grid-template-columns:1fr;gap:2rem}
+  .hero-base h1{font-size:clamp(2rem,9vw,2.6rem)}
+  .advogado,.perguntas{grid-template-columns:1fr;gap:3rem}
+  .advogado h2{font-size:clamp(3.2rem,15vw,5rem)}
+  .perguntas .moldura{position:relative;top:0;aspect-ratio:16/10}
+  .planta .moldura{margin-left:0;aspect-ratio:4/3}
+  .planta figcaption{grid-template-columns:1fr}
+  .planta figcaption::before{width:48px;margin:0 0 .8rem}
+  .titulo-secao{flex-direction:column;align-items:start}
+  .lista a{grid-template-columns:1fr;gap:.4rem;padding:1.6rem 0}
+  [data-mosaico]{grid-template-columns:repeat(2,1fr)}
+  .m1,.m2,.m3,.m4,.m5{grid-column:auto;margin-top:0!important;aspect-ratio:4/5}
+  .m4{grid-column:1/3;aspect-ratio:16/10}
+  .m2,.m5{margin-top:6vh!important}
+  .passos{padding-left:7vw;gap:9vh}
+  .passos li{grid-template-columns:1fr;gap:1.6rem}
+  .passos li:nth-child(2) .moldura{order:0}
+  .levar-grade{grid-template-columns:repeat(2,1fr)}
+  .levar-grade figure:nth-child(even){margin-top:5vh}
+  .contato-grade,.rodape-legal,.contato-topo{grid-template-columns:1fr}
+  .contato-topo .moldura{aspect-ratio:16/10}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <a class="marca" href="#topo"><b>Eduardo De Paoli</b><span>Advocacia</span></a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#advogado" data-rolar>O advogado</a>
+    <a href="#areas" data-rolar>Áreas</a>
+    <a href="#atendimento" data-rolar>Atendimento</a>
+    <a href="#contato" data-rolar>Contato</a>
+  </nav>
+  <a class="botao" href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="topo">
+  <!-- 1. HERO (esqueleto L) -->
+  <section class="hero wrap" data-hero>
+    <div class="hero-topo">
+      <span>Eduardo De Paoli · advogado · <span class="sig">OAB</span>/<span class="sig">SP</span> <span class="num">398.744</span></span>
+      <span>Vila Caiçara, Praia Grande</span>
+    </div>
+    <p class="cidade" data-texto-foto data-cidade style="--foto:url(img/mar-reflexo.webp)" aria-hidden="true"><span>Praia</span> <span>Grande</span></p>
+    <div class="hero-base">
+      <h1 data-linhas>Advocacia cível, imobiliária,<br>de família e tributária.</h1>
+      <div class="hero-lado">
+        <p data-palavras data-atraso=".2">Clareza para decidir. Cuidado para agir.</p>
+        <a class="botao" data-magnetico href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. O ADVOGADO (assinatura: retrato em fatias) -->
+  <section class="advogado wrap" id="advogado">
+    <div class="moldura retrato" data-fatias="7"><img src="img/eduardo.webp" alt="Retrato de Eduardo De Paoli, de terno escuro" width="1122" height="1402"></div>
+    <div>
+      <h2 data-linhas>Eduardo<br>De Paoli</h2>
+      <p class="oab">Advogado · <span class="sig">OAB</span>/<span class="sig">SP</span> <span class="num">398.744</span></p>
+      <p class="apoio" data-palavras>Análise técnica, escuta e linguagem clara em cada demanda.</p>
+      <ul class="pos" aria-label="Formação">
+        <li><span>Direito Civil e Processo Civil</span><span>pós-graduação</span></li>
+        <li><span>Direito Imobiliário</span><span>pós-graduação</span></li>
+        <li><span>Direito Tributário</span><span>pós-graduação</span></li>
+        <li><span>Direito Público</span><span>pós-graduação</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. MANIFESTO + PLANTA (a âncora) -->
+  <section class="manifesto" data-luz>
+    <div class="fundo-foto moldura" data-parallax="10"><img src="img/pescador.webp" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <p data-acender>Praia Grande nasceu dividida em lotes. Comprar, herdar, separar, contratar: quase toda questão começa num papel e numa divisa.</p>
+      <p class="slogan">Primeiro, a sua história. Depois, o caminho.</p>
+    </div>
+  </section>
+  <section class="planta">
+    <figure class="wrap">
+      <div class="moldura parallax" data-revelar="esquerda" data-parallax="5"><img src="img/loteamento.webp" alt="Planta antiga do loteamento Jardim Guilhermina, no Boqueirão da Praia Grande, com quadras e lotes numerados junto ao Oceano Atlântico" loading="lazy"></div>
+      <figcaption>Planta do Jardim Guilhermina, no Boqueirão, quando Praia Grande ainda era São Vicente. Acervo do Museu Paulista da USP.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. ÁREAS -->
+  <section class="areas wrap" id="areas">
+    <div class="titulo-secao">
+      <h2 data-linhas>Áreas de<br>atuação</h2>
+      <p>Cada demanda recebe uma análise individual.</p>
+    </div>
+    <ul class="lista">
+      <li data-fluir><a href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20em%20Direito%20Civil." target="_blank" rel="noopener"><h3>Direito Civil</h3><p>Contratos, cobranças e reparação de danos.</p></a>
+        <div class="fluir-faixa" aria-hidden="true"><div><img src="img/civil.webp" alt="" loading="lazy"><h3>Direito Civil</h3><p>Contratos, cobranças e reparação de danos.</p></div></div></li>
+      <li data-fluir><a href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20em%20Direito%20Imobili%C3%A1rio." target="_blank" rel="noopener"><h3>Imobiliário</h3><p>Compra, venda, locação, posse e regularização.</p></a>
+        <div class="fluir-faixa" aria-hidden="true"><div><img src="img/imobiliario.webp" alt="" loading="lazy"><h3>Imobiliário</h3><p>Compra, venda, locação, posse e regularização.</p></div></div></li>
+      <li data-fluir><a href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20em%20Direito%20de%20Fam%C3%ADlia." target="_blank" rel="noopener"><h3>Família</h3><p>Divórcio, guarda, alimentos e partilha de bens.</p></a>
+        <div class="fluir-faixa" aria-hidden="true"><div><img src="img/familia.webp" alt="" loading="lazy"><h3>Família</h3><p>Divórcio, guarda, alimentos e partilha de bens.</p></div></div></li>
+      <li data-fluir><a href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20em%20Sucess%C3%B5es." target="_blank" rel="noopener"><h3>Sucessões</h3><p>Inventário, testamento e planejamento sucessório.</p></a>
+        <div class="fluir-faixa" aria-hidden="true"><div><img src="img/sucessoes.webp" alt="" loading="lazy"><h3>Sucessões</h3><p>Inventário, testamento e planejamento sucessório.</p></div></div></li>
+      <li data-fluir><a href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20em%20Direito%20Tribut%C3%A1rio." target="_blank" rel="noopener"><h3>Tributário</h3><p>Cobranças fiscais, defesas e planejamento.</p></a>
+        <div class="fluir-faixa" aria-hidden="true"><div><img src="img/tributario.webp" alt="" loading="lazy"><h3>Tributário</h3><p>Cobranças fiscais, defesas e planejamento.</p></div></div></li>
+    </ul>
+  </section>
+
+  <!-- 5. A CIDADE (mosaico) -->
+  <section class="cidade-sec wrap">
+    <div class="titulo-secao">
+      <h2 data-linhas>Escritório na<br>Vila Caiçara</h2>
+      <p>Avenida São Romério, 81. Atendimento com hora marcada.</p>
+    </div>
+    <div data-mosaico>
+      <figure class="moldura m1" data-velocidade="-4"><img src="img/calcadao.webp" alt="Calçadão da orla de Praia Grande com coqueiros e o morro ao fundo" loading="lazy"><figcaption>Orla do Boqueirão</figcaption></figure>
+      <figure class="moldura m2" data-velocidade="7"><img src="img/orla-alto.webp" alt="Vista do alto da faixa de areia e da avenida da praia" loading="lazy"><figcaption>A faixa de areia</figcaption></figure>
+      <figure class="moldura m3" data-velocidade="-9"><img src="img/palmeiras.webp" alt="Coqueiros na praça da orla" loading="lazy"></figure>
+      <figure class="moldura m4" data-velocidade="3"><img src="img/noite.webp" alt="Prédios de Praia Grande à noite, com a orla iluminada" loading="lazy"><figcaption>Praia Grande à noite</figcaption></figure>
+      <figure class="moldura m5" data-velocidade="-6"><img src="img/pergolado-praia.webp" alt="Pergolado branco na beira da praia" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 6. ATENDIMENTO -->
+  <section class="atendimento" id="atendimento">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <h2 data-linhas>O primeiro passo<br>é conversar</h2>
+        <p>Um contato inicial para entender a demanda e organizar os próximos passos.</p>
+      </div>
+      <ol class="passos">
+        <span class="fio-fundo" aria-hidden="true"></span><span class="fio" data-linha-tempo aria-hidden="true"></span>
+        <li><div><span class="numero num">1</span><h3>Entre em contato</h3><p>Pelo WhatsApp ou por e-mail, conte o assunto e veja a disponibilidade.</p></div>
+          <div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/passo-1.webp" alt="Luz da janela no chão de uma sala vazia" loading="lazy"></div></li>
+        <li><div><span class="numero num">2</span><h3>Apresente sua questão</h3><p>No atendimento, relate a situação e traga os documentos.</p></div>
+          <div class="moldura parallax" data-revelar="direita" data-parallax="6"><img src="img/passo-2.webp" alt="Mãos anotando num caderno ao lado de um café" loading="lazy"></div></li>
+        <li><div><span class="numero num">3</span><h3>Conheça os caminhos</h3><p>Você entende as possibilidades e as condições de uma eventual atuação.</p></div>
+          <div class="moldura parallax" data-revelar="cima" data-parallax="6"><img src="img/passo-3.webp" alt="Sombra de uma persiana numa parede clara" loading="lazy"></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. O QUE LEVAR -->
+  <section class="levar">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <h2 data-linhas>Para a primeira<br>conversa</h2>
+        <p>Traga o que tiver sobre o assunto. O que faltar, se busca depois.</p>
+      </div>
+      <div class="levar-grade">
+        <figure><div class="moldura" data-fatias="5"><img src="img/levar-documentos.webp" alt="Pilha de papéis e comprovantes" loading="lazy" width="880" height="1100"></div><figcaption>Comprovantes</figcaption></figure>
+        <figure><div class="moldura" data-fatias="5"><img src="img/levar-contratos.webp" alt="Mão assinando um contrato" loading="lazy" width="880" height="1100"></div><figcaption>Contratos</figcaption></figure>
+        <figure><div class="moldura" data-fatias="5"><img src="img/levar-matricula.webp" alt="Planta de um imóvel desenhada em papel" loading="lazy" width="880" height="1100"></div><figcaption>Plantas</figcaption></figure>
+        <figure><div class="moldura" data-fatias="5"><img src="img/levar-certidoes.webp" alt="Maço de documentos sobre a mesa, ao lado de óculos" loading="lazy" width="880" height="1100"></div><figcaption>Certidões</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PERGUNTAS -->
+  <section class="perguntas wrap">
+    <div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/eduardo-escritorio.webp" alt="Eduardo De Paoli no escritório, diante do logotipo" loading="lazy"></div>
+    <div>
+      <h2 data-linhas>Perguntas<br>frequentes</h2>
+      <details class="pergunta"><summary>Como marco um atendimento?</summary><div class="resposta"><div><p>Pelo WhatsApp ou por e-mail. Conte o assunto em poucas linhas e combinamos dia e horário.</p></div></div></details>
+      <details class="pergunta"><summary>Mando documentos no primeiro contato?</summary><div class="resposta"><div><p>Não. Envie só o assunto. Documentos, senhas e dados bancários ficam para o atendimento.</p></div></div></details>
+      <details class="pergunta"><summary>O primeiro contato já é contratação?</summary><div class="resposta"><div><p>Não. Ele serve para entender a demanda e explicar as possibilidades e as condições de uma eventual atuação.</p></div></div></details>
+      <details class="pergunta"><summary>Atende outras áreas?</summary><div class="resposta"><div><p>Também questões de consumo e de Direito Público. Pergunte pelo WhatsApp.</p></div></div></details>
+    </div>
+  </section>
+
+  <!-- 9. CONTATO -->
+  <section class="contato" id="contato" data-luz>
+    <div class="wrap">
+      <div class="contato-topo">
+      <div>
+      <h2 data-linhas>Vamos conversar sobre a sua questão?</h2>
+      <div class="contato-acoes">
+        <a class="botao" data-magnetico href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+        <a class="botao contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida%20S%C3%A3o%20Rom%C3%A9rio%2C%2081%2C%20Vila%20Cai%C3%A7ara%2C%20Praia%20Grande%20-%20SP%2C%2011707-090" target="_blank" rel="noopener">Ver como chegar</a>
+      </div>
+      </div>
+      <div class="moldura parallax" data-revelar="cima" data-parallax="7"><img src="img/ondas.webp" alt="Ondas quebrando na praia de Praia Grande" loading="lazy"></div>
+      </div>
+      <div class="contato-grade">
+        <div><small>WhatsApp</small><a class="num" href="https://wa.me/5519999834732" target="_blank" rel="noopener" data-rolar>(19) 99983-4732</a></div>
+        <div><small>E-mail</small><a href="mailto:advocacia.depaoli@gmail.com" data-rolar>advocacia.depaoli@gmail.com</a></div>
+        <div><small>Endereço</small>Avenida São Romério, 81<br>Vila Caiçara · Praia Grande/<span class="sig">SP</span><br><span class="num">CEP 11707-090</span></div>
+        <div><small>Instagram</small><a href="https://www.instagram.com/edudpaoli/" target="_blank" rel="noopener" data-rolar>@edudpaoli</a></div>
+      </div>
+      <p class="aviso">Atendimento mediante agendamento.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-nome" data-encaixar>Eduardo De Paoli</div>
+    <div class="rodape-legal">
+      <p>Eduardo De Paoli · Advogado · OAB/SP 398.744<br>Avenida São Romério, 81 · Vila Caiçara<br>Praia Grande/SP · CEP 11707-090</p>
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB). O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      <details id="privacidade"><summary>Política de privacidade</summary>
+        <p>Os dados enviados por WhatsApp ou e-mail servem só para responder ao seu contato. Para dúvidas sobre seus dados, escreva a advocacia.depaoli@gmail.com.</p></details>
+    </div>
+    <p class="creditos">Fotos de Praia Grande: Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Praia_Grande_SP_-_Boqueir%C3%A3o_-_panoramio_-_enioprado.jpg">enioprado</a> (CC BY-SA 3.0); <a href="https://commons.wikimedia.org/wiki/File:Praia_Grande_-_Portinho_-SP-_Brasil_-_panoramio.jpg">Jacinto Alves de Souza</a> (CC BY-SA 3.0); <a href="https://commons.wikimedia.org/wiki/File:Vista_Praia_Grande_SP.jpg">Andressa Rafaela</a> (CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Ondas_-_Praia_Grande_-_SP_-_panoramio.jpg">Danilo Bertelli</a> (CC BY 3.0); <a href="https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_na_orla_da_praia._2_-_panoramio.jpg">Flávio Campos</a> (CC BY 3.0); <a href="https://commons.wikimedia.org/wiki/File:Praia_Grande!_(2356827062).jpg">Pedro Angelini</a> (CC BY 2.0); planta do Jardim Guilhermina, <a href="https://commons.wikimedia.org/wiki/File:Jardim_Guilhermina_Boqueir%C3%A3o_da_Praia_Grande_S%C3%A3o_Vicente_-_1,_Acervo_do_Museu_Paulista_da_USP.jpg">Museu Paulista da USP</a> (domínio público). Fotos convertidas para preto e branco. Demais fotos: Pexels.</p>
+  </div>
+</footer>
+
+<a class="botao zap-fixo" href="https://wa.me/5519999834732?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script>
+/* "Praia Grande" ocupa a largura exata: 1 linha no desktop, "Praia" e "Grande" em 2 linhas no celular. */
+(() => {
+  const el = document.querySelector('[data-cidade]');
+  const caber = () => {
+    const larg = el.clientWidth;
+    const partes = getComputedStyle(el.firstElementChild).display === 'block' ? [...el.children] : [el];
+    el.style.fontSize = ''; [...el.children].forEach(s => s.style.fontSize = '');
+    const largura = n => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().width; };
+    partes.forEach(p => {
+      p.style.fontSize = '100px';
+      p.style.fontSize = (100 * larg / largura(p) * 0.99) + 'px';
+    });
+  };
+  caber(); document.fonts.ready.then(caber); addEventListener('resize', caber);
+})();
+</script>
+<script src="efeitos.js"></script>
+</body>
+</html>
