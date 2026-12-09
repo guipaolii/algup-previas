@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haroldo Rodrigues Advogados · Criminal, cível e trabalho em São José dos Campos</title>
+<meta name="description" content="Escritório de advocacia criminal, cível e trabalhista em São José dos Campos, ao lado do Fórum Estadual, desde 1998.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#F1F1EF; --tinta:#2A0F17; --tinta-2:#6E5E62; --linha:#D6D2D2; --noite:#1A0910; --acento:#7B1E32; --papel-2:#E6E4E2;
+  --fonte-titulo:"Young Serif", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06; --largura:1560px;
+}
+body{font-variant-numeric:oldstyle-nums}
+figure{margin:0}
+.vs{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:lining-nums tabular-nums}
+h1,h2{letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,5vw,5.4rem);line-height:1.02}
+.apoio{color:var(--tinta-2)}
+
+/* faixa da prévia */
+.previa{position:relative;z-index:55;background:var(--noite);color:#CFC6C8;font-size:.8125rem;text-align:center;padding:.55rem 1rem;line-height:1.35}
+.previa b{color:#fff;font-weight:500}
+
+/* nav */
+[data-nav]{top:0}
+body.tem-previa [data-nav]{top:var(--h-previa,34px)}
+[data-nav].nav-solida{top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.1rem}
+[data-nav].nav-solida{background:rgb(241 241 239 / .94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+.marca{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.marca img{height:30px;width:auto;filter:brightness(0) saturate(100%) invert(9%) sepia(23%) saturate(2300%) hue-rotate(310deg) brightness(92%)}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;font-size:.9375rem}
+.nav ul a{text-decoration:none}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.85rem 1.4rem;border-radius:3px;background:var(--tinta);color:var(--fundo);text-decoration:none;font-weight:500;font-size:.9375rem;white-space:nowrap}
+.cta::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9455E}
+.cta.claro{background:var(--fundo);color:var(--tinta)}
+.cta.claro::before{background:var(--acento)}
+.link{display:inline-flex;align-items:center;min-height:48px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+
+/* hero A */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,38%);gap:4vw;align-items:end;padding-top:clamp(120px,14vh,170px);padding-bottom:clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(3rem,6.3vw,8rem);line-height:.98}
+.hero-pe{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2.4rem;margin-top:clamp(28px,4vh,48px)}
+.hero-pe p{font-size:1.1875rem;max-width:30ch}
+.hero-foto{aspect-ratio:4/5;border-radius:2px}
+.hero-foto figcaption,.legenda{font-size:.8125rem;color:var(--tinta-2);margin-top:.6rem}
+.hero-lado{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+
+/* manifesto sobre vídeo */
+.manifesto{position:relative;background:var(--noite);color:#F4EEEF;padding-block:clamp(140px,22vh,240px);overflow:hidden}
+.manifesto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.manifesto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(26 9 16 / .6),rgb(26 9 16 / .2) 50%,rgb(26 9 16 / .7))}
+.manifesto .wrap{position:relative;z-index:2}
+.manifesto p{font-family:var(--fonte-titulo);font-size:clamp(1.9rem,4.2vw,4.4rem);line-height:1.12;max-width:20ch;letter-spacing:-.015em}
+
+/* áreas */
+.areas{padding-block:clamp(110px,16vh,190px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%);gap:5vw;align-items:start}
+.areas h2{margin-bottom:clamp(36px,5vh,64px)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a,.fluir-faixa>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;align-items:baseline;padding:1.25rem .25rem;text-decoration:none}
+.lista .t{font-family:var(--fonte-titulo);font-size:clamp(1.6rem,2.7vw,2.7rem);line-height:1.05}
+.lista .d{color:var(--tinta-2);font-size:1rem}
+.fluir-faixa{background:var(--acento)}
+.fluir-faixa .d{color:#F2D9DE}
+.areas-foto{position:sticky;top:12vh;aspect-ratio:3/4.4}
+.areas .parceiros{margin-top:1.4rem;color:var(--tinta-2);font-size:.9375rem}
+
+/* quem atende */
+.quem{background:var(--papel-2);padding-block:clamp(100px,14vh,170px)}
+.quem .wrap{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:6vw;align-items:center}
+.quem-foto{aspect-ratio:908/750}
+.pessoa{padding-block:1.6rem;border-top:1px solid #CBC5C6}
+.pessoa:last-child{border-bottom:1px solid #CBC5C6}
+.pessoa h3{font-size:clamp(1.7rem,2.6vw,2.6rem);margin-bottom:.4rem}
+.pessoa p{color:var(--tinta-2);max-width:52ch}
+.quem h2{margin-bottom:clamp(28px,4vh,48px)}
+
+/* três endereços */
+.enderecos{padding-block:clamp(120px,18vh,220px)}
+.enderecos h2{max-width:14ch;margin-bottom:clamp(48px,8vh,96px)}
+.trio{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:2.4vw;align-items:end}
+.trio figure{margin:0}
+.trio .moldura{aspect-ratio:4/3.3}
+.trio figure:nth-child(2){transform:translateY(-12%)}
+.trio figure:nth-child(3) .moldura{aspect-ratio:4/3.6}
+.ano{display:block;font-family:var(--fonte-titulo);font-size:clamp(2.6rem,5vw,5.2rem);line-height:1;margin-top:1rem;font-variant-numeric:lining-nums}
+.trio figcaption span:last-child{color:var(--tinta-2);font-size:.9375rem}
+
+/* atendimento */
+.atend{padding-block:clamp(96px,12vh,150px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6vw;align-items:center}
+.atend-foto{aspect-ratio:16/11}
+.passos{list-style:none;margin:clamp(28px,4vh,44px) 0 0;padding:0;counter-reset:p}
+.passos li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding-block:1.1rem;border-top:1px solid var(--linha);font-size:1.125rem;counter-increment:p}
+.passos li::before{content:counter(p);font-family:var(--fonte-titulo);color:var(--acento);font-size:1.6rem;line-height:1.2;font-variant-numeric:lining-nums}
+
+/* o que levar */
+.levar{padding-block:clamp(90px,12vh,150px) clamp(110px,16vh,190px)}
+.levar-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:clamp(36px,6vh,64px)}
+.levar-topo p{color:var(--tinta-2);max-width:34ch}
+.quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.quatro figure{margin:0}
+.quatro .moldura{aspect-ratio:3/4}
+.quatro figure:nth-child(even){margin-top:8vh}
+.quatro figcaption{font-family:var(--fonte-titulo);font-size:clamp(1.4rem,2vw,2rem);margin-top:.7rem}
+
+/* mosaico (assinatura) */
+.galeria{background:var(--noite);color:#F4EEEF;padding-block:clamp(120px,18vh,220px);overflow:hidden}
+.galeria-topo{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:clamp(48px,8vh,90px)}
+.galeria-topo p{color:#BBAEB1;max-width:30ch}
+.galeria .mos{--mosaico-gap:14px;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(70px,8.2vw,130px)}
+.mos figure{position:relative}
+.mos figcaption{position:absolute;left:.8rem;bottom:.6rem;font-size:.8125rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+.m1{grid-column:1/6;grid-row:1/5}
+.m2{grid-column:6/9;grid-row:2/6}
+.m3{grid-column:9/13;grid-row:1/5}
+.m6{grid-column:1/6;grid-row:5/9}
+.m4{grid-column:6/9;grid-row:6/9}
+.m7{grid-column:9/13;grid-row:5/9}
+.galeria .credito{margin-top:1.2rem;font-size:.8125rem;color:#9C8E91}
+
+/* perguntas */
+.faq{padding-block:clamp(100px,14vh,170px);display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:6vw}
+.faq-foto{aspect-ratio:3/4;margin-top:2rem}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta:last-child{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1.4rem 0;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.15;min-height:48px}
+.pergunta summary::after{content:"+";font-family:var(--fonte-texto);font-weight:400;font-size:1.6rem;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding-bottom:1.5rem;color:var(--tinta-2);max-width:56ch}
+
+/* contato */
+.contato{position:relative;background:var(--noite);color:#F4EEEF;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;--luz:rgb(201 69 94 / .16)}
+.contato>.moldura{position:absolute;inset:0}
+.contato>.moldura img{opacity:.9;filter:brightness(1.9) contrast(1.1)}
+.contato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(26 9 16 / .35),rgb(26 9 16 / .88) 70%)}
+.contato .wrap{position:relative;z-index:2;padding-block:clamp(110px,16vh,200px) clamp(60px,9vh,100px)}
+.contato h2{max-width:13ch;margin-bottom:clamp(36px,5vh,56px)}
+.contato-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 3vw;border-top:1px solid rgb(255 255 255 / .2);padding-top:2rem}
+.contato-grade p{color:#D9CFD1}
+.contato-grade strong{display:block;font-weight:500;color:#fff;margin-bottom:.3rem}
+.contato-grade a{text-decoration:none}
+.botoes{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;margin-top:2.4rem}
+
+/* rodapé */
+footer{padding-block:clamp(70px,10vh,110px) 2.5rem;background:var(--fundo)}
+.nome-grande{font-family:var(--fonte-titulo);color:var(--tinta);letter-spacing:-.025em}
+.rodape-grade{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem 4vw;margin-top:clamp(32px,5vh,56px);padding-top:2rem;border-top:1px solid var(--linha);font-size:.875rem;color:var(--tinta-2)}
+.rodape-grade strong{color:var(--tinta);font-weight:500}
+.rodape-grade p+p{margin-top:.6rem}
+footer details summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+footer details p{margin-top:.6rem;max-width:60ch}
+.creditos{margin-top:2.4rem;font-size:.75rem;color:var(--tinta-2);line-height:1.5}
+
+.zap-fixo{display:none}
+
+/* celular */
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav .cta{display:none}
+  .hero{grid-template-columns:1fr;gap:22px;padding-top:88px;min-height:auto}
+  .hero h1{font-size:clamp(2.6rem,12.4vw,4.6rem)}
+  .hero-lado{order:-1}
+  .hero-foto{aspect-ratio:4/3.3}
+  .areas,.atend,.faq{grid-template-columns:1fr}
+  .areas-foto{position:relative;top:0;aspect-ratio:4/3;order:-1}
+  .lista a,.fluir-faixa>div{grid-template-columns:1fr;gap:.2rem}
+  .quem .wrap{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr;gap:40px}
+  .trio figure:nth-child(2){transform:none}
+  .quatro{grid-template-columns:1fr 1fr}
+  .quatro figure:nth-child(even){margin-top:5vh}
+  .galeria-topo{grid-template-columns:1fr}
+  .galeria .mos{grid-template-columns:repeat(6,1fr);grid-auto-rows:22vw}
+  .m1{grid-column:1/5;grid-row:1/4}.m2{grid-column:5/7;grid-row:1/4}.m3{grid-column:1/4;grid-row:4/7}
+  .m4{grid-column:4/7;grid-row:4/6}.m6{grid-column:4/7;grid-row:6/9}.m7{grid-column:1/4;grid-row:7/9}
+  .faq-foto{display:none}
+  .contato-grade,.rodape-grade{grid-template-columns:1fr}
+  .zap-fixo{display:inline-flex;box-shadow:0 6px 24px rgb(26 9 16 / .3)}
+}
+</style>
+</head>
+<body class="tem-previa">
+<div class="previa">Prévia de site feita pela <b>AlgUp Digital</b> para Haroldo Rodrigues Advogados.</div>
+
+<header data-nav>
+  <div class="wrap nav">
+    <a class="marca" href="#inicio" aria-label="Haroldo Rodrigues Advogados, início"><img src="img/logo-hr.png" alt="Haroldo Rodrigues Advogados" width="195" height="55"></a>
+    <ul>
+      <li><a href="#areas" data-rolar>Áreas</a></li>
+      <li><a href="#escritorio" data-rolar>Escritório</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <a class="cta" href="https://wa.me/5512991244498?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero" data-hero>
+    <div>
+      <h1 data-linhas>Criminal, cível<br>e trabalho<br>em São José<br>dos Campos.</h1>
+      <div class="hero-pe">
+        <p data-palavras>Ao lado do Fórum Estadual, desde 1998.</p>
+        <a class="cta" href="https://wa.me/5512991244498?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-lado">
+      <figure class="moldura parallax hero-foto" data-revelar="baixo" data-parallax="6"><img src="img/hero.webp" alt="Dr. Haroldo Rodrigues em sua mesa no escritório" fetchpriority="high" width="900" height="1106"></figure>
+      <p class="legenda">Dr. Haroldo Rodrigues, <span class="vs">OAB/SP</span> <span class="num">nº 169.401</span></p>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <video autoplay muted loop playsinline poster="img/janela-poster.webp" aria-hidden="true"><source src="img/janela.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <p data-acender>Ouvir com calma. Explicar sem juridiquês. Acompanhar cada etapa até o fim.</p>
+    </div>
+  </section>
+
+  <section class="wrap areas" id="areas">
+    <div>
+      <h2 data-linhas>Onde atuamos</h2>
+      <ul class="lista">
+        <li data-fluir><a href="#contato"><span class="t">Criminal</span><span class="d">Do inquérito à execução, e Tribunal do Júri.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Criminal</span><span class="d">Do inquérito à execução, e Tribunal do Júri.</span></div></div></li>
+        <li data-fluir><a href="#contato"><span class="t">Cível</span><span class="d">Ações, acordos extrajudiciais e usucapião.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Cível</span><span class="d">Ações, acordos extrajudiciais e usucapião.</span></div></div></li>
+        <li data-fluir><a href="#contato"><span class="t">Trabalho</span><span class="d">Para quem foi lesado na relação de trabalho.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Trabalho</span><span class="d">Para quem foi lesado na relação de trabalho.</span></div></div></li>
+        <li data-fluir><a href="#contato"><span class="t">Família</span><span class="d">Divórcio, patrimônio e sucessões.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Família</span><span class="d">Divórcio, patrimônio e sucessões.</span></div></div></li>
+        <li data-fluir><a href="#contato"><span class="t">Consumidor</span><span class="d">Práticas abusivas na relação de consumo.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Consumidor</span><span class="d">Práticas abusivas na relação de consumo.</span></div></div></li>
+        <li data-fluir><a href="#contato"><span class="t">Digital</span><span class="d">Ofensas à honra e direitos autorais na internet.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="t">Digital</span><span class="d">Ofensas à honra e direitos autorais na internet.</span></div></div></li>
+      </ul>
+      <p class="parceiros">Outras áreas, com escritórios parceiros.</p>
+    </div>
+    <figure class="moldura parallax areas-foto" data-revelar="cima" data-parallax="8"><img src="img/trabalho.webp" alt="Trabalhador de costas caminhando em uma obra" loading="lazy"></figure>
+  </section>
+
+  <section class="quem" id="escritorio">
+    <div class="wrap">
+      <figure class="moldura quem-foto" data-revelar="esquerda" data-inclinar><img src="img/haroldo-leitura.webp" alt="Dr. Haroldo Rodrigues lendo um processo à mesa" loading="lazy" width="908" height="750"></figure>
+      <div>
+        <h2 data-linhas>Quem atende</h2>
+        <div class="pessoa">
+          <h3>Dr. Haroldo Rodrigues</h3>
+          <p><span class="vs">OAB/SP</span> <span class="num">nº 169.401</span>. Direito pela <span class="vs">UMC</span>, 1998. Antes, investigador da Polícia Civil.</p>
+        </div>
+        <div class="pessoa">
+          <h3>Dr. Gabriel Carvalho</h3>
+          <p><span class="vs">OAB/SP</span> <span class="num">nº 428.391</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap enderecos">
+    <h2 data-linhas>Três endereços. A mesma advocacia.</h2>
+    <div class="trio">
+      <figure>
+        <div class="moldura" data-revelar="esquerda"><img src="img/end-1998.webp" alt="Primeiro escritório, um prédio simples no Jardim Satélite" loading="lazy"></div>
+        <figcaption><span class="ano">1998</span><span>Jardim Satélite, Rua Gravataí.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="moldura" data-revelar="baixo"><img src="img/end-2004.webp" alt="Entrada do Edifício Atrium Offices" loading="lazy"></div>
+        <figcaption><span class="ano">2004</span><span>Atrium Offices, Floradas de São José.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="moldura parallax" data-revelar="direita" data-parallax="6"><img src="img/recepcao.webp" alt="Recepção atual com o logotipo do escritório" loading="lazy"></div>
+        <figcaption><span class="ano">2019</span><span>Aquarius, 15º andar, ao lado do Fórum.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap atend">
+    <figure class="moldura parallax atend-foto" data-revelar="baixo" data-parallax="8"><img src="img/reuniao.webp" alt="Sala de reunião do escritório" loading="lazy"></figure>
+    <div>
+      <h2 data-linhas>Como é o atendimento</h2>
+      <ol class="passos">
+        <li>Você chama pelo WhatsApp ou telefone.</li>
+        <li>Marcamos a conversa no escritório.</li>
+        <li>Explicamos o caminho e os próximos passos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap levar">
+    <div class="levar-topo">
+      <h2 data-linhas>Para a primeira conversa</h2>
+      <p>Traga o que tiver. Na dúvida, traga também.</p>
+    </div>
+    <div class="quatro">
+      <figure><div class="moldura" data-fatias="5"><img src="img/doc-documentos.webp" alt="Pilha de pastas com documentos" loading="lazy"></div><figcaption>Documentos</figcaption></figure>
+      <figure><div class="moldura" data-fatias="5"><img src="img/doc-contratos.webp" alt="Mão assinando um papel" loading="lazy"></div><figcaption>Contratos</figcaption></figure>
+      <figure><div class="moldura" data-fatias="5"><img src="img/doc-comprovantes.webp" alt="Papéis empilhados com óculos ao lado" loading="lazy"></div><figcaption>Comprovantes</figcaption></figure>
+      <figure><div class="moldura" data-fatias="5"><img src="img/doc-anotacoes.webp" alt="Caneta-tinteiro escrevendo" loading="lazy"></div><figcaption>Anotações</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="galeria">
+    <div class="wrap">
+      <div class="galeria-topo">
+        <h2 data-linhas>Do 15º andar,<br>a cidade inteira.</h2>
+        <p>O escritório e a São José dos Campos que ele atende.</p>
+      </div>
+      <div class="mos" data-mosaico>
+        <figure class="moldura m1" data-velocidade="-4"><img src="img/sjc-1.webp" alt="Prédios dos Altos do Esplanada" loading="lazy"><figcaption>Esplanada</figcaption></figure>
+        <figure class="moldura m2" data-velocidade="6"><img src="img/sala.webp" alt="Mesa de trabalho do escritório" loading="lazy"><figcaption>Escritório</figcaption></figure>
+        <figure class="moldura m3" data-velocidade="-7"><img src="img/sjc-3.webp" alt="Vista do alto do Jardim Aquárius" loading="lazy"><figcaption>Jardim Aquárius</figcaption></figure>
+        <figure class="moldura m4" data-velocidade="-7"><img src="img/sjc-2.webp" alt="Centro de São José dos Campos" loading="lazy"><figcaption>Centro</figcaption></figure>
+        <figure class="moldura m6" data-velocidade="3"><img src="img/estacao.webp" alt="Estação de trabalho com o logotipo na tela" loading="lazy"><figcaption>Escritório</figcaption></figure>
+        <figure class="moldura m7" data-velocidade="-5"><img src="img/sjc-4.webp" alt="Centro e Zona Oeste ao fundo" loading="lazy"><figcaption>Zona Oeste ao fundo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <div>
+      <h2 data-linhas>Perguntas</h2>
+      <figure class="moldura parallax faq-foto" data-revelar="baixo" data-parallax="6"><img src="img/haroldo-antigo.webp" alt="Dr. Haroldo em um dos escritórios anteriores" loading="lazy"></figure>
+    </div>
+    <div>
+      <details class="pergunta"><summary>Onde fica o escritório?</summary><div class="resposta"><div><p>No Centro Empresarial Aquarius, Torre A, 15º andar, ao lado do Fórum Estadual e perto dos fóruns trabalhista e federal.</p></div></div></details>
+      <details class="pergunta"><summary>Como marco um atendimento?</summary><div class="resposta"><div><p>Pelo WhatsApp do Dr. Haroldo ou pelo telefone fixo do escritório.</p></div></div></details>
+      <details class="pergunta"><summary>E se o meu caso for de outra área?</summary><div class="resposta"><div><p>O escritório conta com parceiros em outras áreas do Direito e indica o caminho.</p></div></div></details>
+      <details class="pergunta"><summary>Preciso levar algo?</summary><div class="resposta"><div><p>Documento com foto e tudo o que tiver sobre o caso: contratos, comprovantes, mensagens e anotações.</p></div></div></details>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-cortina data-luz>
+    <figure class="moldura"><img src="img/predio.webp" alt="" loading="lazy"></figure>
+    <div class="wrap">
+      <h2 data-linhas>Vamos conversar sobre o seu caso.</h2>
+      <div class="contato-grade">
+        <div>
+          <strong>Endereço</strong>
+          <p>R. Dr. Orlando Feirabend Filho, 230<br>Salas 1512/1514, Torre A, 15º andar<br>Centro Empresarial Aquarius<br>São José dos Campos, SP</p>
+        </div>
+        <div>
+          <strong>Telefones</strong>
+          <p><a class="num" href="tel:+551239317097">(12) 3931-7097</a><br>Dr. Haroldo <a class="num" href="https://wa.me/5512991244498">(12) 99124-4498</a><br>Dr. Gabriel <a class="num" href="https://wa.me/5512982217345">(12) 98221-7345</a></p>
+        </div>
+        <div>
+          <strong>E-mail</strong>
+          <p><a href="mailto:advocacia@haroldorodrigues.adv.br">advocacia@haroldorodrigues.adv.br</a></p>
+        </div>
+      </div>
+      <div class="botoes">
+        <a class="cta claro" href="https://wa.me/5512991244498?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+        <a class="link" href="tel:+551239317097" data-rolar>Ligar para o escritório</a>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+Orlando+Feirabend+Filho,+230,+S%C3%A3o+Jos%C3%A9+dos+Campos" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="nome-grande" data-encaixar>Haroldo Rodrigues</div>
+    <div class="rodape-grade">
+      <div>
+        <p><strong>Haroldo Rodrigues Advogados</strong></p>
+        <p>Dr. Haroldo Rodrigues, <span class="vs">OAB/SP</span> nº 169.401<br>Dr. Gabriel Carvalho, <span class="vs">OAB/SP</span> nº 428.391</p>
+        <!-- confirmar: número de registro da sociedade na OAB/SP -->
+      </div>
+      <div>
+        <p>R. Dr. Orlando Feirabend Filho, 230, salas 1512/1514, Torre A, 15º andar, São José dos Campos, SP.</p>
+        <p>(12) 3931-7097</p>
+      </div>
+      <div>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+        <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao contato, conforme a LGPD, e não são repassados a terceiros.</p></details>
+      </div>
+    </div>
+    <p class="creditos">Fotos: acervo do escritório; Pexels; Wikimedia Commons (autores do Panoramio, CC BY 3.0 e CC BY-SA 3.0). Prévia feita pela AlgUp Digital.</p>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5512991244498?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+  const pv=document.querySelector('.previa');
+  const ajusta=()=>document.documentElement.style.setProperty('--h-previa',pv.offsetHeight+'px');
+  ajusta();addEventListener('resize',ajusta);
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
