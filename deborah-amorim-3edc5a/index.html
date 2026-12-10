@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deborah Amorim · Advocacia trabalhista e previdenciária em Guarulhos</title>
+<meta name="description" content="Advocacia trabalhista, previdenciária e cível no Jardim Cumbica, em Guarulhos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bagnard@5/index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..700;1,300..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root {
+    --fundo: #F2F2F0; --tinta: #111111; --tinta-2: #5A5A5A; --linha: #CFCFCB; --noite: #141516; --acento: #111111;
+    --fonte-titulo: "Bagnard", "Iowan Old Style", Georgia, serif;
+    --fonte-texto: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --corpo: clamp(1.0625rem, .98rem + .3vw, 1.1875rem);
+    --grao: .06;
+  }
+  body { font-weight: 400; font-variant-numeric: oldstyle-nums; }
+  .sc { font-variant-caps: all-small-caps; letter-spacing: .02em; }
+  h2 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 5.6rem); letter-spacing: -.015em; line-height: .98; }
+  .apoio { color: var(--tinta-2); max-width: 34ch; }
+
+  /* faixa da prévia + nav */
+  header[data-nav] { color: var(--tinta); }
+  .previa { background: var(--tinta); color: var(--fundo); font-size: .8125rem; text-align: center; padding: .45rem 1rem; }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem max(20px, 4vw); }
+  [data-nav].nav-solida .nav-in { background: rgb(242 242 240 / .94); backdrop-filter: saturate(1.2); border-bottom: 1px solid var(--linha); }
+  .marca { font-family: var(--fonte-titulo); font-size: 1.35rem; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; font-size: .95rem; }
+  .nav-links a { text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8rem 1.5rem; border-radius: 2px;
+         background: var(--tinta); color: var(--fundo); text-decoration: none; font-weight: 500; letter-spacing: .01em; transition: background .3s; }
+  .btn:hover { background: #2b2b2b; }
+  .btn-linha { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .btn-linha:hover { background: rgb(255 255 255 / .08); }
+  .nav-links .btn { min-height: 42px; padding: .55rem 1.1rem; }
+
+  /* CAPA (esqueleto K) */
+  .capa { position: relative; min-height: 100svh; padding: 7.5rem max(20px, 4vw) 1.5rem; display: grid;
+          grid-template-columns: minmax(0,1.1fr) minmax(300px, 30vw) minmax(0,1fr); grid-template-rows: auto 1fr; column-gap: 3vw; }
+  .logotipo { min-width: 0; grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 3; mix-blend-mode: difference; color: #fff; pointer-events: none; }
+  .logotipo [data-encaixar] { font-family: var(--fonte-titulo); letter-spacing: -.02em; }
+  .capa-foto { grid-column: 2; grid-row: 1 / 3; margin-top: 3.2vw; height: calc(100svh - 11rem); min-height: 540px; border-radius: 2px; }
+  .capa-foto img { object-position: 50% 30%; }
+  .capa-esq { grid-column: 1; grid-row: 2; align-self: end; display: grid; gap: 1.3rem; }
+  .capa-esq h1 { font-size: clamp(2rem, .9rem + 2.2vw, 3.1rem); line-height: 1; letter-spacing: -.01em; }
+  .capa-dir { grid-column: 3; grid-row: 2; align-self: end; }
+  .chamadas { list-style: none; margin: 0 0 .9rem; padding: 0; border-top: 1px solid var(--tinta); }
+  .chamadas a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--linha);
+                text-decoration: none; font-family: var(--fonte-titulo); font-size: clamp(1.4rem, 1rem + 1vw, 2.1rem); }
+  .chamadas small { font-family: var(--fonte-texto); font-size: .85rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+  .edicao { font-size: .9rem; color: var(--tinta-2); }
+
+  /* manifesto */
+  .manifesto { padding: clamp(110px, 16vw, 220px) 0 clamp(96px, 12vw, 170px); }
+  .manifesto .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; align-items: center; }
+  .manifesto figure { margin: 0; aspect-ratio: 3 / 4; max-width: 420px; }
+  .manifesto p { font-family: var(--fonte-titulo); font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.01em; }
+
+  /* áreas */
+  .areas { padding-bottom: clamp(100px, 12vw, 180px); }
+  .areas h2 { margin-bottom: 3rem; }
+  .areas ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
+  .area { border-bottom: 1px solid var(--linha); }
+  .area a, .fluir-faixa > div { display: grid; grid-template-columns: 1.2fr 1.6fr 150px; gap: 3vw; align-items: center; padding: 1.4rem 0; text-decoration: none; }
+  .area h3 { font-size: clamp(2rem, 1.2rem + 3vw, 4.4rem); letter-spacing: -.015em; }
+  .area p { color: var(--tinta-2); }
+  .area figure { margin: 0; width: 150px; aspect-ratio: 4 / 3; }
+  .fluir-faixa > div { padding-inline: 1.2rem; }
+  .fluir-faixa p { color: #bdbdbd; }
+  .fluir-faixa span { font-family: var(--fonte-titulo); font-size: clamp(2rem, 1.2rem + 3vw, 4.4rem); }
+
+  /* quem atende */
+  .quem { padding: clamp(96px, 10vw, 150px) 0; background: #E6E6E3; }
+  .quem .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 6vw; align-items: end; }
+  .quem figure { margin: 0; aspect-ratio: 4 / 5; }
+  .quem h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); margin: .6rem 0 1.2rem; }
+  .quem .rotulo { color: var(--tinta-2); font-size: .95rem; }
+  .quem-lado { color: var(--tinta-2); font-size: .95rem; border-top: 1px solid var(--tinta); padding-top: 1rem; }
+
+  /* expandir */
+  .expandir-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(0 0 0 / .55)); }
+  .expandir-titulo { font-size: clamp(2.2rem, 1.2rem + 4vw, 5.4rem); max-width: 16ch; line-height: 1; }
+
+  /* atendimento */
+  .atend { padding: clamp(120px, 14vw, 220px) 0 clamp(96px, 10vw, 150px); }
+  .atend .wrap { display: grid; grid-template-columns: 6fr 5fr; gap: 6vw; align-items: start; }
+  .atend ol { list-style: none; margin: 3rem 0 0; padding: 0; counter-reset: p; }
+  .atend li { counter-increment: p; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--linha); font-size: 1.15rem; }
+  .atend li::before { content: counter(p); font-family: var(--fonte-titulo); font-size: 2.6rem; line-height: .9; font-variant-numeric: lining-nums; }
+  .atend figure { margin: 4rem 0 0; aspect-ratio: 4 / 5; }
+
+  /* o que levar */
+  .levar { padding: 0 0 clamp(110px, 14vw, 200px); }
+  .levar-topo { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .levar-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+  .levar-grade figure { margin: 0; }
+  .levar-grade figure:nth-child(even) { margin-top: 5rem; }
+  .levar-grade .moldura { aspect-ratio: 3 / 4; }
+  .levar-grade figcaption { font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 1rem + .9vw, 1.9rem); margin-top: .8rem; line-height: 1.05; }
+
+  /* Cumbica: mosaico + cidade nas letras */
+  .cidade { padding: clamp(96px, 10vw, 150px) 0 0; background: var(--noite); color: #EDEDEB; overflow: clip; }
+  .cidade h2 { margin-bottom: 3rem; }
+  .cidade .apoio { color: #A8A8A6; }
+  .mosaico { grid-template-columns: repeat(12, 1fr); --mosaico-gap: 14px; }
+  .mosaico figure { position: relative; }
+  .mosaico .m1 { grid-column: 1 / 6; aspect-ratio: 4 / 3; }
+  .mosaico .m2 { grid-column: 6 / 9; aspect-ratio: 3 / 4; margin-top: 6rem; }
+  .mosaico .m3 { grid-column: 9 / 13; aspect-ratio: 4 / 5; }
+  .mosaico .m4 { grid-column: 2 / 7; aspect-ratio: 16 / 9; }
+  .mosaico .m5 { grid-column: 7 / 12; aspect-ratio: 21 / 9; margin-top: 3rem; }
+  .mosaico figcaption { position: absolute; left: .8rem; bottom: .7rem; font-size: .8125rem; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  .letras { padding: clamp(80px, 9vw, 140px) max(20px, 4vw) clamp(40px, 5vw, 70px); }
+  .letras h2 { font-family: var(--fonte-titulo); letter-spacing: -.03em; background-size: 140% auto; }
+  .letras p { color: #A8A8A6; margin-top: 1rem; font-size: .95rem; }
+
+  /* perguntas */
+  .faq { padding: clamp(110px, 13vw, 200px) 0; }
+  .faq .wrap { display: grid; grid-template-columns: 4fr 7fr; gap: 6vw; align-items: start; }
+  .faq figure { margin: 2.5rem 0 0; aspect-ratio: 3 / 4; max-width: 360px; }
+  details.pergunta { border-top: 1px solid var(--linha); }
+  details.pergunta:last-child { border-bottom: 1px solid var(--linha); }
+  details.pergunta summary { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; font-family: var(--fonte-titulo); font-size: clamp(1.35rem, 1.05rem + .9vw, 2rem); line-height: 1.15; min-height: 48px; }
+  details.pergunta summary::after { content: "+"; font-family: var(--fonte-texto); font-weight: 300; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform: rotate(45deg); }
+  details.pergunta .resposta p { padding: 0 0 1.6rem; color: var(--tinta-2); max-width: 52ch; }
+
+  /* contato */
+  .contato { position: relative; background: var(--noite); color: #EDEDEB; padding: clamp(120px, 14vw, 220px) 0; overflow: hidden; --luz: rgb(255 255 255 / .07); }
+  .contato-fundo { position: absolute; inset: 0; z-index: -2; margin: 0; }
+  .contato-fundo img { width: 100%; height: 100%; object-fit: cover; opacity: .32; }
+  .contato .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 6vw; align-items: end; }
+  .contato h2 { font-size: clamp(2.8rem, 1.6rem + 5vw, 7rem); }
+  .contato .botoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.5rem; }
+  .contato .btn { background: #EDEDEB; color: var(--tinta); }
+  .contato .btn:hover { background: #fff; }
+  .contato .btn-linha { background: transparent; color: #EDEDEB; }
+  .dados { display: grid; gap: 1.2rem; font-size: 1.05rem; }
+  .dados div { border-top: 1px solid rgb(255 255 255 / .22); padding-top: .9rem; }
+  .dados span { display: block; font-size: .85rem; color: #A8A8A6; }
+  .dados a { text-decoration: none; }
+
+  /* rodapé */
+  footer { padding: clamp(80px, 9vw, 130px) max(20px, 4vw) 2rem; }
+  .rodape-nome { font-family: var(--fonte-titulo); letter-spacing: -.025em; }
+  .rodape-grade { display: grid; grid-template-columns: 2fr 1.4fr 1.4fr; gap: 3rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--tinta); font-size: .9rem; color: var(--tinta-2); }
+  .rodape-grade strong { display: block; color: var(--tinta); font-weight: 500; margin-bottom: .3rem; }
+  .rodape-grade p + p { margin-top: .7rem; }
+  .creditos { margin-top: 2.5rem; font-size: .78rem; color: var(--tinta-2); max-width: 110ch; }
+  footer details summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  .zap-fixo { display: none; }
+
+  @media (max-width: 900px) {
+    .nav-links a:not(.btn) { display: none; }
+    .capa { grid-template-columns: minmax(0,1fr); padding-top: 6.6rem; row-gap: 1.6rem; }
+    .logotipo, .capa-foto, .capa-esq, .capa-dir { grid-column: 1; grid-row: auto; }
+    .capa-foto { margin-top: -.4rem; height: 72svh; min-height: 0; }
+    .capa-esq h1 { font-size: clamp(2.3rem, 9.5vw, 3.2rem); }
+    .manifesto .wrap, .quem .wrap, .atend .wrap, .faq .wrap, .contato .wrap { grid-template-columns: 1fr; }
+    .manifesto figure { max-width: 70%; }
+    .area a, .fluir-faixa > div { grid-template-columns: 1fr 96px; gap: .3rem 1rem; }
+    .area h3 { grid-column: 1; } .area p { grid-column: 1; grid-row: 2; font-size: .98rem; }
+    .area figure { grid-column: 2; grid-row: 1 / 3; width: 96px; }
+    .levar-grade { grid-template-columns: 1fr 1fr; }
+    .levar-grade figure:nth-child(even) { margin-top: 3rem; }
+    .mosaico .m1, .mosaico .m4, .mosaico .m5 { grid-column: 1 / -1; margin-top: 0; }
+    .mosaico .m2 { grid-column: 1 / 7; margin-top: 0; } .mosaico .m3 { grid-column: 7 / 13; }
+    .atend figure { margin-top: 0; }
+    .rodape-grade { grid-template-columns: 1fr; gap: 1.6rem; }
+    .zap-fixo { display: inline-flex; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+    .contato .btn, .capa-esq .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <header data-nav>
+    <div class="previa">Prévia de site feita pela AlgUp Digital para Deborah Amorim, advogada.</div>
+    <div class="nav-in">
+      <a class="marca" href="#topo">D. Amorim</a>
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#areas" data-rolar>Áreas</a>
+        <a href="#atendimento" data-rolar>Atendimento</a>
+        <a href="#contato" data-rolar>Contato</a>
+        <a class="btn" href="https://wa.me/5511952418596?text=Ol%C3%A1%2C%20Dra.%20Deborah.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- CAPA: esqueleto K -->
+    <section class="capa" data-hero>
+      <div class="logotipo" aria-hidden="true"><div data-encaixar>Deborah Amorim</div></div>
+      <figure class="capa-foto moldura parallax" data-revelar="baixo" data-parallax="5">
+        <img src="img/capa.webp" alt="Retrato de Deborah Amorim, advogada, de blazer preto" fetchpriority="high" width="1080" height="1920">
+      </figure>
+      <div class="capa-esq">
+        <h1 data-linhas>Advocacia<br>trabalhista e<br>previdenciária<br>em Guarulhos.</h1>
+        <p class="apoio" data-palavras data-atraso=".3">Para quem trabalha, emprega ou aguarda o <span class="sc">INSS</span>.</p>
+        <div><a class="btn" href="https://wa.me/5511952418596?text=Ol%C3%A1%2C%20Dra.%20Deborah.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a></div>
+      </div>
+      <div class="capa-dir">
+        <ul class="chamadas">
+          <li><a href="#areas">Trabalhista <small>p. 03</small></a></li>
+          <li><a href="#areas">Previdenciário <small>p. 03</small></a></li>
+          <li><a href="#areas">Cível <small>p. 03</small></a></li>
+        </ul>
+        <p class="edicao">Jardim Cumbica, Guarulhos</p>
+      </div>
+    </section>
+
+    <!-- manifesto -->
+    <section class="manifesto">
+      <div class="wrap">
+        <figure class="moldura parallax" data-revelar="esquerda" data-parallax="8"><img src="img/manifesto.webp" alt="Luz da janela desenhada na parede de uma sala vazia" loading="lazy"></figure>
+        <p data-acender>Atendo empregados e empregadores, segurados e suas famílias. Explico cada passo com calma e em linguagem simples, do primeiro documento ao fim do processo.</p>
+      </div>
+    </section>
+
+    <!-- áreas -->
+    <section class="areas" id="areas">
+      <div class="wrap">
+        <h2 data-linhas>Áreas de atuação</h2>
+        <ul>
+          <li class="area" data-fluir>
+            <a href="#contato"><h3>Trabalhista</h3><p>Do vínculo à rescisão, para empregado e empregador.</p>
+              <figure class="moldura" data-inclinar><img src="img/area-trabalhista.webp" alt="Galpão industrial com corredor longo" loading="lazy"></figure></a>
+            <div class="fluir-faixa" aria-hidden="true"><div><span>Trabalhista</span><p>Horas extras, justa causa, acidente do trabalho.</p></div></div>
+          </li>
+          <li class="area" data-fluir>
+            <a href="#contato"><h3>Previdenciário</h3><p>Aposentadoria, revisão, auxílio-acidente e pensão por morte.</p>
+              <figure class="moldura" data-inclinar><img src="img/area-previdenciario.webp" alt="Casal de idosos caminhando de costas numa alameda" loading="lazy"></figure></a>
+            <div class="fluir-faixa" aria-hidden="true"><div><span>Previdenciário</span><p>Planejamento e ajuda com o Meu <span class="sc" style="font:inherit">INSS</span>.</p></div></div>
+          </li>
+          <li class="area" data-fluir>
+            <a href="#contato"><h3>Cível</h3><p>Contratos, cobranças e ações indenizatórias.</p>
+              <figure class="moldura" data-inclinar><img src="img/area-civel.webp" alt="Fichários cheios de papéis empilhados" loading="lazy"></figure></a>
+            <div class="fluir-faixa" aria-hidden="true"><div><span>Cível</span><p>Elaboração e revisão de contratos.</p></div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- quem atende -->
+    <section class="quem">
+      <div class="wrap">
+        <figure class="moldura parallax" data-revelar="direita" data-parallax="6"><img src="img/retrato-detalhe.webp" alt="Deborah Amorim sorrindo, em close" loading="lazy"></figure>
+        <div>
+          <p class="rotulo">Quem atende</p>
+          <h3 data-linhas>Deborah Amorim</h3>
+          <p>Advogada formada pela Universidade Guarulhos, pós-graduada em Direito Material e Processual do Trabalho pela Escola Paulista de Direito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- foto da cidade que abre até a tela cheia -->
+    <section data-expandir>
+      <div class="expandir-foto moldura"><img src="img/cumbica-pista.webp" alt="Avião pousando em Guarulhos, visto da linha de trem ao lado da rodovia" loading="lazy"></div>
+      <h2 class="expandir-titulo">Escritório no Jardim Cumbica, perto do aeroporto.</h2>
+    </section>
+
+    <!-- atendimento -->
+    <section class="atend" id="atendimento">
+      <div class="wrap">
+        <div>
+          <h2 data-linhas>Como funciona<br>o atendimento</h2>
+          <ol>
+            <li>Você chama no WhatsApp e conta o que aconteceu.</li>
+            <li>Separamos juntos os documentos e eu analiso o caso.</li>
+            <li>Explico os caminhos possíveis antes de qualquer passo.</li>
+          </ol>
+        </div>
+        <figure class="moldura parallax" data-revelar="cima" data-parallax="8"><img src="img/atendimento.webp" alt="Sala de escritório com mesas e janelas amplas" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- o que levar: fatias -->
+    <section class="levar">
+      <div class="wrap">
+        <div class="levar-topo">
+          <h2 data-linhas>Para a primeira<br>conversa</h2>
+          <p class="apoio">Se não tiver tudo, traga o que tiver.</p>
+        </div>
+        <div class="levar-grade">
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-documento.webp" alt="Fichas de papel com marcas de digitais" loading="lazy"></div><figcaption>Documento com foto</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-carteira.webp" alt="Pastas antigas de papel empilhadas" loading="lazy"></div><figcaption>Carteira de trabalho</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-holerites.webp" alt="Pilha de papéis presos com clipes e óculos ao lado" loading="lazy"></div><figcaption>Holerites</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-cnis.webp" alt="Pilha alta de papéis amarelados" loading="lazy"></div><figcaption>Extrato do <span class="sc">CNIS</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cumbica: mosaico + momento-assinatura -->
+    <section class="cidade">
+      <div class="wrap">
+        <h2 data-linhas>Cumbica,<br>onde a cidade trabalha</h2>
+        <div class="mosaico" data-mosaico>
+          <figure class="m1 moldura" data-velocidade="-4"><img src="img/gru-torre.webp" alt="Torre de controle do aeroporto de Guarulhos à noite" loading="lazy"><figcaption>A torre, à noite</figcaption></figure>
+          <figure class="m2 moldura" data-velocidade="7"><img src="img/gru-trem-de-pouso.webp" alt="Trem de pouso de um avião no pátio" loading="lazy"><figcaption>O pátio</figcaption></figure>
+          <figure class="m3 moldura" data-velocidade="-6"><img src="img/gru-cabeceira.webp" alt="Entardecer na cabeceira da pista em Cumbica" loading="lazy"><figcaption>A cabeceira, ao entardecer</figcaption></figure>
+          <figure class="m4 moldura" data-velocidade="3"><img src="img/gru-rodovia.webp" alt="Rodovia dos Trabalhadores em Cumbica" loading="lazy"><figcaption>Rodovia dos Trabalhadores</figcaption></figure>
+          <figure class="m5 moldura" data-velocidade="-3"><img src="img/gru-predios.webp" alt="Prédios de Guarulhos ao pôr do sol" loading="lazy"><figcaption>Guarulhos</figcaption></figure>
+        </div>
+      </div>
+      <div class="letras">
+        <h2 data-texto-foto data-encaixar style="--foto:url(img/guarulhos-letras.webp)" aria-label="Guarulhos">Guarulhos</h2>
+        <p>Atendimento para toda a cidade e região.</p>
+      </div>
+    </section>
+
+    <!-- perguntas -->
+    <section class="faq">
+      <div class="wrap">
+        <div>
+          <h2 data-linhas>Perguntas<br>frequentes</h2>
+          <figure class="moldura parallax" data-revelar="baixo" data-parallax="7"><img src="img/perguntas.webp" alt="Mão de um senhor idoso apoiada na calça jeans" loading="lazy"></figure>
+        </div>
+        <div>
+          <details class="pergunta"><summary><span>Qual o prazo para entrar com uma ação trabalhista?</span></summary>
+            <div class="resposta"><div><p>Até dois anos depois do fim do contrato, cobrando os últimos cinco anos. Por isso vale conferir as datas logo.</p></div></div></details>
+          <details class="pergunta"><summary><span>O que é o extrato do <span class="sc">CNIS</span>?</span></summary>
+            <div class="resposta"><div><p>É o registro dos seus vínculos e contribuições no <span class="sc">INSS</span>. Dá para baixar pelo Meu <span class="sc">INSS</span>.</p></div></div></details>
+          <details class="pergunta"><summary><span>Você ajuda com o Meu <span class="sc">INSS</span>?</span></summary>
+            <div class="resposta"><div><p>Sim: acesso, extratos e acompanhamento de pedidos no aplicativo.</p></div></div></details>
+          <details class="pergunta"><summary><span>Atende também o empregador?</span></summary>
+            <div class="resposta"><div><p>Sim. Na área trabalhista, o atendimento é para empregados e para empregadores.</p></div></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- contato: cortina em círculo -->
+    <section class="contato" id="contato" data-cortina data-luz>
+      <figure class="contato-fundo"><img src="img/contato-rua.webp" alt="Avenida arborizada em Guarulhos" loading="lazy"></figure>
+      <div class="wrap">
+        <div>
+          <h2 data-linhas>Fale com<br>o escritório</h2>
+          <div class="botoes">
+            <a class="btn" href="https://wa.me/5511952418596?text=Ol%C3%A1%2C%20Dra.%20Deborah.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+            <a class="btn btn-linha" href="tel:+5511952418596">Ligar para o escritório</a>
+            <a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Sargento%20da%20Aeron%C3%A1utica%20Jaime%20Regalo%20Pereira%2C%2055%2C%20Guarulhos%20SP" target="_blank" rel="noopener">Ver como chegar</a>
+          </div>
+        </div>
+        <div class="dados">
+          <div><span>Endereço</span>Av. Sgt. da Aeronáutica Jaime Regalo Pereira, 55<br>Jardim Cumbica, Guarulhos/SP · 07182-000</div>
+          <div><span>Telefone e WhatsApp</span><a href="tel:+5511952418596">(11) 95241-8596</a></div>
+          <div><span>E-mail</span><a href="mailto:deborahamorimadv@gmail.com">deborahamorimadv@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rodape-nome" data-encaixar>Deborah Amorim</div>
+    <div class="rodape-grade">
+      <div>
+        <strong>Deborah Amorim, advogada</strong>
+        <p>Trabalhista, previdenciário e cível. Av. Sgt. da Aeronáutica Jaime Regalo Pereira, 55, Jardim Cumbica, Guarulhos/SP.</p>
+        <p>(11) 95241-8596 · deborahamorimadv@gmail.com</p>
+      </div>
+      <div>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      </div>
+      <div>
+        <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao seu contato e não são compartilhados.</p></details>
+        <p>Prévia feita pela AlgUp Digital.</p>
+      </div>
+    </div>
+    <p class="creditos">Fotos: Pexels; Wikimedia Commons: Richard Melo da Silva, Caiomelow e Brazuca100 (CC BY-SA 4.0), Boris Karpuk e FernandoSantos (CC BY-SA 3.0), João Scarpi (CC BY 3.0), Humanoo (domínio público). Imagens tratadas em cor dessaturada.</p>
+  </footer>
+
+  <a class="btn zap-fixo" href="https://wa.me/5511952418596?text=Ol%C3%A1%2C%20Dra.%20Deborah.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
