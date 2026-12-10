@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Haddad, D'Elboux & Caminaga Advogados · Família e trabalhista em Piracicaba</title>
+<meta name="description" content="Escritório de advocacia no Bairro Alto, em Piracicaba: família e sucessões, trabalhista, previdenciário e cível.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=erode@300,400,500&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#161718; --fundo-2:#1E1F21; --tinta:#E9E7E1; --tinta-2:#8A8C8E; --linha:#2E3033; --acento:#E8C547;
+  --fonte-titulo:"Erode", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Synonym", "Helvetica Neue", Arial, sans-serif;
+  --grao:.07; --corpo:1.0625rem;
+}
+html,body{overflow-x:clip}
+body{font-variant-numeric:oldstyle-nums}
+.num,.oab{font-variant-numeric:tabular-nums lining-nums}
+.sigla{font-variant-caps:all-small-caps;letter-spacing:.02em}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em}
+
+/* faixa da prévia */
+.previa{position:relative;z-index:55;height:36px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0E0F10;color:var(--tinta-2);font-size:.8125rem;text-align:center;padding:9px 16px;line-height:1.4}
+
+/* nav */
+[data-nav]{top:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px max(20px,4vw)}
+[data-nav]{top:36px}[data-nav].nav-solida,[data-nav].nav-escondida{top:0}
+[data-nav].nav-solida{background:rgb(22 23 24 / .92);backdrop-filter:none}
+.marca{font-family:var(--fonte-titulo);font-size:1.25rem;text-decoration:none;letter-spacing:-.01em}
+.marca b{font-weight:500;color:var(--acento)}
+.nav-links{display:flex;gap:28px;font-size:.9375rem}
+.nav-links a{text-decoration:none;color:var(--tinta)}
+.nav-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgb(233 231 225 / .35);border-radius:2px;text-decoration:none;font-size:.9375rem}
+.nav-cta::before,.cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acento)}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 36px);min-height:600px;overflow:hidden}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{filter:brightness(.62)}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(22 23 24 / .55) 0%,transparent 30%,transparent 50%,rgb(22 23 24 / .9) 100%)}
+.hero-e{position:absolute;right:-.12em;top:50%;transform:translateY(-52%);font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(18rem,52vw,52rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--acento);opacity:.85;pointer-events:none;user-select:none}
+.hero-texto{position:absolute;left:max(20px,4vw);right:max(20px,4vw);bottom:clamp(36px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.hero h1{font-size:clamp(3.4rem,8.4vw,9.5rem);line-height:.98}
+.hero-apoio{margin-top:22px;color:#C9C7C1;font-size:1.0625rem;max-width:34ch}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;background:var(--tinta);color:var(--fundo);border-radius:2px;text-decoration:none;font-weight:500;font-size:1rem;white-space:nowrap}
+.cta::before{background:#1E1F21}
+.hero-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hero-acoes a.link{color:#C9C7C1;text-decoration:none;font-size:.9375rem;min-height:44px;display:inline-flex;align-items:center}
+
+/* manifesto */
+.manifesto{position:relative;padding:clamp(120px,22vh,240px) 0;overflow:hidden}
+.manifesto-foto{position:absolute;inset:0}
+.manifesto-foto img{filter:brightness(.32)}
+.manifesto p{position:relative;font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(1.9rem,4.2vw,4.4rem);line-height:1.12;letter-spacing:-.015em;max-width:22ch}
+
+/* áreas */
+.areas{padding:clamp(96px,16vh,180px) 0 120px}
+.sec-titulo{font-size:clamp(2.4rem,5.5vw,6rem);line-height:1}
+.areas-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:8vh}
+.areas-cab p{color:var(--tinta-2);max-width:28ch}
+.pilha-item{border-radius:3px;margin:0}
+.pilha-item img{filter:brightness(.6)}
+.pilha-item::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(14 15 16 / .78));pointer-events:none}
+.pilha-item figcaption{z-index:1}
+.pilha-item figcaption{position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:clamp(24px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:24px}
+.pilha-item h3{font-size:clamp(2.6rem,7vw,7.5rem);line-height:.95}
+.pilha-item p{color:#D6D4CE;max-width:24ch;font-size:1.0625rem}
+.tambem{margin-top:14vh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:start}
+.tambem h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.tambem ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.tambem li{border-bottom:1px solid var(--linha)}
+.tambem li > span{display:block;padding:18px 0;font-family:var(--fonte-titulo);font-size:clamp(1.5rem,2.6vw,2.4rem)}
+.fluir-faixa{background:var(--tinta);color:var(--fundo)}
+.fluir-faixa > div{display:flex;align-items:center;font-family:var(--fonte-titulo);font-size:clamp(1.5rem,2.6vw,2.4rem)}
+
+/* quem atende */
+.equipe{padding:clamp(120px,18vh,220px) 0 clamp(120px,18vh,200px);background:var(--fundo-2)}
+.equipe-grade{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(16px,2.4vw,40px);align-items:start;margin-top:8vh}
+.pessoa .moldura{aspect-ratio:3/4;border-radius:2px}
+.pessoa:first-child .moldura{aspect-ratio:4/5}
+.pessoa:nth-child(2){margin-top:14vh}
+.pessoa:nth-child(3){margin-top:4vh}
+.pessoa h3{margin-top:20px;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.1}
+.pessoa .oab{display:block;margin-top:8px;color:var(--acento);font-size:.9375rem}
+.pessoa p{margin-top:6px;color:var(--tinta-2);font-size:.9375rem}
+
+/* cidade */
+.cidade{padding:clamp(96px,14vh,160px) 0;overflow:hidden}
+.faixa-trilho figure{width:clamp(240px,30vw,460px);aspect-ratio:4/3}
+[data-faixa-fotos]+[data-faixa-fotos]{margin-top:14px}
+.faixa-b .faixa-trilho figure{aspect-ratio:3/2;width:clamp(260px,34vw,520px)}
+.faixa-trilho img{width:100%;height:100%;object-fit:cover}
+.cidade-nome{font-family:var(--fonte-titulo);font-weight:500;font-size:clamp(4.5rem,19vw,22rem);letter-spacing:-.04em;text-align:center;margin:4vh 0 2vh;-webkit-text-stroke:1px rgb(233 231 225 / .35)}
+.cidade-end{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--tinta-2);margin-bottom:8vh}
+.cidade-end a{color:var(--tinta);min-height:44px;display:inline-flex;align-items:center}
+
+/* passos */
+.passos{padding:clamp(120px,18vh,220px) 0}
+.passos-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,120px);align-items:center}
+.passos .moldura{aspect-ratio:4/5;border-radius:2px}
+.passos ol{list-style:none;margin:6vh 0 0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:3.2rem 1fr;gap:12px;padding:26px 0;border-top:1px solid var(--linha);font-size:1.125rem}
+.passos li::before{content:counter(p);font-family:var(--fonte-titulo);font-size:2rem;line-height:1;color:var(--acento)}
+
+/* perguntas */
+.perguntas{padding:clamp(96px,14vh,160px) 0 clamp(120px,18vh,200px);background:var(--fundo-2)}
+.perguntas-grade{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,110px)}
+.perguntas .moldura{aspect-ratio:3/4;margin-top:6vh;border-radius:2px}
+details.pergunta{border-bottom:1px solid var(--linha)}
+details.pergunta summary{display:flex;justify-content:space-between;gap:24px;padding:28px 0;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.2;min-height:48px}
+details.pergunta summary::after{content:"+";font-family:var(--fonte-texto);color:var(--acento);transition:transform .5s}
+details.pergunta[open] summary::after{transform:rotate(45deg)}
+details.pergunta .resposta p{padding:0 0 28px;color:#BDBBB5;max-width:56ch}
+details.pergunta:first-of-type{border-top:1px solid var(--linha)}
+
+/* contato */
+.contato{position:relative;padding:clamp(120px,20vh,240px) 0;overflow:hidden;--luz:rgb(232 197 71 / .08)}
+.contato-grade{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,100px);align-items:end}
+.contato h2{font-size:clamp(3rem,7.4vw,8rem);line-height:.98}
+.contato-dados{margin-top:48px;display:flex;flex-wrap:wrap;gap:20px 48px;font-size:1.0625rem}
+.contato-dados a{color:var(--tinta);min-height:48px;display:inline-flex;align-items:center}
+.contato .moldura{aspect-ratio:3/4;border-radius:2px}
+
+/* rodapé */
+footer{padding:80px 0 40px;border-top:1px solid var(--linha);font-size:.875rem;color:var(--tinta-2)}
+.rod-nome{overflow:visible;padding-bottom:28px}
+.rod-nome [data-encaixar]{font-family:var(--fonte-titulo);font-weight:300;color:var(--tinta);letter-spacing:-.03em}
+.rod-grade{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:32px;padding-top:32px;border-top:1px solid var(--linha)}
+.rod-grade p+p{margin-top:8px}
+.rod-grade b{color:var(--tinta);font-weight:500}
+footer details summary{cursor:pointer;color:var(--tinta);min-height:44px;display:inline-flex;align-items:center}
+.creditos{margin-top:32px;font-size:.8125rem;opacity:.8}
+
+.zap-fixo{display:none}
+
+@media (max-width:860px){
+  .previa{height:auto;min-height:36px;white-space:normal;font-size:.75rem;padding:8px 16px}
+  [data-nav]{top:44px;padding:14px 20px}
+  .nav-links,.nav-cta{display:none}
+  .marca{font-size:1.0625rem}
+  .hero-texto{grid-template-columns:1fr}
+  .hero h1{font-size:13vw}
+  .hero-e{font-size:110vw;right:-.3em;top:38%}
+  .areas-cab,.tambem,.passos-grade,.perguntas-grade,.contato-grade,.rod-grade{display:block}
+  .areas-cab p{margin-top:16px}
+  .pilha-item figcaption{display:block}
+  .pilha-item h3{font-size:10.5vw}
+  .pilha-item p{margin-top:10px}
+  .tambem ul{margin-top:24px}
+  .equipe-grade{grid-template-columns:1fr 1fr}
+  .pessoa:first-child{grid-column:1/-1}
+  .pessoa:nth-child(2),.pessoa:nth-child(3){margin-top:0}
+  .pessoa:nth-child(3){margin-top:8vh}
+  .passos .moldura{margin-top:48px;aspect-ratio:4/3}
+  .perguntas .moldura{aspect-ratio:16/10;margin:0 0 40px}
+  .contato .moldura{margin-top:56px;aspect-ratio:4/3}
+  .contato h2{font-size:13vw}
+  .rod-grade > div+div{margin-top:24px}
+  .zap-fixo{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;background:var(--tinta);color:var(--fundo);border-radius:2px;text-decoration:none;font-weight:500;box-shadow:0 8px 24px rgb(0 0 0 / .4)}
+  .zap-fixo::before{content:"";width:7px;height:7px;border-radius:50%;background:#1E1F21}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de site feita pela AlgUp Digital para Haddad, D'Elboux &amp; Caminaga Advogados.</div>
+
+<header data-nav>
+  <a class="marca" href="#topo">Haddad <b>&amp;</b> D'Elboux <b>&amp;</b> Caminaga</a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#areas" data-rolar>Áreas</a>
+    <a href="#advogadas" data-rolar>Advogadas</a>
+    <a href="#contato" data-rolar>Contato</a>
+  </nav>
+  <a class="nav-cta" href="https://wa.me/5519999399099?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20escrit%C3%B3rio." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <div class="hero-foto moldura" data-encolher>
+      <img src="img/hero.webp" alt="O salto do Rio Piracicaba à noite, com os prédios da cidade iluminados ao fundo" fetchpriority="high" width="1800" height="1192">
+    </div>
+    <div class="hero-e" aria-hidden="true">&amp;</div>
+    <div class="hero-texto">
+      <div>
+        <h1 data-linhas>Família e trabalho,<br>em Piracicaba.</h1>
+        <p class="hero-apoio" data-palavras>Três advogadas no Bairro Alto.</p>
+      </div>
+      <div class="hero-acoes">
+        <a class="cta" href="https://wa.me/5519999399099?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20escrit%C3%B3rio." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+        <a class="link" href="tel:+551933010230" data-rolar>Ligar para o escritório</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="manifesto-foto moldura parallax" data-parallax="8"><img src="img/manifesto.webp" alt="O Engenho Central de Piracicaba visto da margem do rio" loading="lazy"></div>
+    <div class="wrap">
+      <p data-acender>Cuidamos do que pesa na vida de quem nos procura: a família que muda de forma, o trabalho que terminou, a aposentadoria que não chega.</p>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <div class="areas-cab">
+        <h2 class="sec-titulo" data-linhas>Onde atuamos</h2>
+        <p data-palavras>Para pessoas e empresas, no preventivo e no processo.</p>
+      </div>
+      <div data-empilhar>
+        <figure class="pilha-item moldura"><img src="img/area-familia.webp" alt="Família de mãos dadas caminhando por uma estrada" loading="lazy">
+          <figcaption><h3>Família e sucessões</h3><p>Divórcio, guarda, pensão, inventário e testamento.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/area-trabalho.webp" alt="Trabalhador de capacete caminhando num pátio industrial" loading="lazy">
+          <figcaption><h3>Trabalhista</h3><p>Para quem trabalha e para empresas.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/area-prev.webp" alt="Cadeira vazia junto à janela com cortina de renda" loading="lazy">
+          <figcaption><h3>Previdenciário</h3><p>Aposentadoria, benefícios e revisões no <span class="sigla">INSS</span>.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/area-civil.webp" alt="Mão girando a chave na porta de casa" loading="lazy">
+          <figcaption><h3>Cível e consumidor</h3><p>Contratos, imóveis, locação e consumo.</p></figcaption></figure>
+      </div>
+
+      <div class="tambem">
+        <h3>Também atuamos em</h3>
+        <ul>
+          <li data-fluir><span>Imobiliário</span><div class="fluir-faixa" aria-hidden="true"><div class="wrap">Imobiliário</div></div></li>
+          <li data-fluir><span>Societário</span><div class="fluir-faixa" aria-hidden="true"><div class="wrap">Societário</div></div></li>
+          <li data-fluir><span>Ambiental</span><div class="fluir-faixa" aria-hidden="true"><div class="wrap">Ambiental</div></div></li>
+          <li data-fluir><span>Administrativo</span><div class="fluir-faixa" aria-hidden="true"><div class="wrap">Administrativo</div></div></li>
+          <li data-fluir><span>Penal</span><div class="fluir-faixa" aria-hidden="true"><div class="wrap">Penal</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="equipe" id="advogadas">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Quem atende</h2>
+      <div class="equipe-grade">
+        <article class="pessoa">
+          <div class="moldura" data-revelar="baixo"><img src="img/cecilia.webp" alt="Retrato da advogada Cecilia de Lara Haddad no escritório" loading="lazy"></div>
+          <h3>Cecilia de Lara Haddad</h3>
+          <span class="oab"><span class="sigla">OAB</span>/<span class="sigla">SP</span> 213.377</span>
+          <p>Família e trabalhista. Mestrado e doutorado na <span class="sigla">ESALQ/USP</span>.</p>
+        </article>
+        <article class="pessoa">
+          <div class="moldura" data-revelar="cima"><img src="img/camila.webp" alt="Retrato da advogada Camila Maria Perecin D'Elboux Gimenes" loading="lazy"></div>
+          <h3>Camila Maria Perecin D'Elboux Gimenes</h3>
+          <span class="oab"><span class="sigla">OAB</span>/<span class="sigla">SP</span> 233.695</span>
+          <p>Previdenciário, trabalhista e cível. Especialização pela <span class="sigla">EPD</span>.</p>
+        </article>
+        <article class="pessoa">
+          <div class="moldura" data-revelar="baixo"><img src="img/vanessa.webp" alt="Retrato da advogada Vanessa Gomes Caminaga Chaves" loading="lazy"></div>
+          <h3>Vanessa Gomes Caminaga Chaves</h3>
+          <span class="oab"><span class="sigla">OAB</span>/<span class="sigla">SP</span> 328.823</span>
+          <p>Cível, família, sucessões e consumidor. Formada pela <span class="sigla">UNIMEP</span>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cidade" aria-label="Piracicaba">
+    <div data-faixa-fotos="-22">
+      <div class="faixa-trilho">
+        <figure><img src="img/pira-e1.webp" alt="Corredeiras do Rio Piracicaba diante do Engenho Central" loading="lazy"></figure>
+        <figure><img src="img/pira-e3.webp" alt="Fachada de tijolos de um dos prédios do Engenho Central" loading="lazy"></figure>
+        <figure><img src="img/pira-e4.webp" alt="Passagem entre os galpões de tijolo do Engenho Central" loading="lazy"></figure>
+        <figure><img src="img/pira-e6.webp" alt="Árvore no pátio do Engenho Central" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h2 class="cidade-nome" data-texto-foto style="--foto:url(img/letras.webp)">Piracicaba</h2>
+      <div class="cidade-end">
+        <span>Rua Manuel Ferraz de Arruda Campos, 46, Bairro Alto</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Manuel+Ferraz+de+Arruda+Campos+46+Piracicaba+SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+      </div>
+    </div>
+    <div class="faixa-b" data-faixa-fotos="22">
+      <div class="faixa-trilho">
+        <figure><img src="img/pira-e5.webp" alt="Garça na margem do Rio Piracicaba, com o Engenho ao fundo" loading="lazy"></figure>
+        <figure><img src="img/pira-r1.webp" alt="Rio Piracicaba no fim de tarde" loading="lazy"></figure>
+        <figure><img src="img/pira-r4.webp" alt="Ponte pênsil sobre o Rio Piracicaba" loading="lazy"></figure>
+        <figure><img src="img/pira-r2.webp" alt="Vista dos prédios de Piracicaba acima do rio" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos">
+    <div class="wrap passos-grade">
+      <div>
+        <h2 class="sec-titulo" data-linhas>Como é o<br>atendimento</h2>
+        <ol>
+          <li>Você chama no WhatsApp ou liga para o escritório.</li>
+          <li>Marcamos um horário com a advogada da área.</li>
+          <li>Na conversa, ela ouve o caso e explica os caminhos possíveis.</li>
+        </ol>
+      </div>
+      <div class="moldura parallax" data-revelar="direita" data-parallax="7"><img src="img/escritorio.webp" alt="Sala de escritório com mesas e luz entrando pela janela" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="perguntas">
+    <div class="wrap perguntas-grade">
+      <div>
+        <h2 class="sec-titulo" data-linhas>Perguntas</h2>
+        <div class="moldura" data-revelar="esquerda"><img src="img/perguntas.webp" alt="Sombra de uma persiana na parede clara" loading="lazy"></div>
+      </div>
+      <div>
+        <details class="pergunta"><summary>O que levar na primeira conversa?</summary>
+          <div class="resposta"><div><p>Documento com foto e o que tiver do caso: carteira de trabalho, holerites, certidões ou contratos. Se faltar algo, orientamos depois.</p></div></div></details>
+        <details class="pergunta"><summary>Recebi mensagem de um advogado pedindo pagamento. É do escritório?</summary>
+          <div class="resposta"><div><p>O escritório não pede pagamento por WhatsApp de número desconhecido. Na dúvida, ligue para <span class="num">(19) 3301-0230</span> antes de qualquer coisa.</p></div></div></details>
+        <details class="pergunta"><summary>Vocês atendem empresas?</summary>
+          <div class="resposta"><div><p>Sim. No trabalhista e no cível, atendemos pessoas e empresas, tanto no preventivo quanto em processos.</p></div></div></details>
+        <details class="pergunta"><summary>Onde fica o escritório?</summary>
+          <div class="resposta"><div><p>Na Rua Manuel Ferraz de Arruda Campos, 46, no Bairro Alto, em Piracicaba.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-luz>
+    <div class="wrap contato-grade">
+      <div>
+        <h2 data-linhas>Vamos<br>conversar.</h2>
+        <div class="contato-dados">
+          <a href="https://wa.me/5519999399099?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20escrit%C3%B3rio." target="_blank" rel="noopener" data-rolar>Falar pelo WhatsApp</a>
+          <a class="num" href="tel:+551933010230" data-rolar>(19) 3301-0230</a>
+          <a href="mailto:contato@hdcadvogados.adv.br" data-rolar>contato@hdcadvogados.adv.br</a>
+        </div>
+      </div>
+      <div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/contato.webp" alt="Engenho Central de Piracicaba entre palmeiras, à beira do rio" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod-nome"><div data-encaixar>Haddad, D'Elboux &amp; Caminaga</div></div>
+    <div class="rod-grade">
+      <div>
+        <p><b>Haddad &amp; D'Elboux &amp; Caminaga Advogados</b></p>
+        <p>Rua Manuel Ferraz de Arruda Campos, 46, Bairro Alto, Piracicaba/SP, <span class="num">13419-130</span></p>
+        <p class="num">(19) 3301-0230 · contato@hdcadvogados.adv.br</p>
+      </div>
+      <div>
+        <p>Cecilia de Lara Haddad, <span class="num">OAB/SP 213.377</span></p>
+        <p>Camila Maria Perecin D'Elboux Gimenes, <span class="num">OAB/SP 233.695</span></p>
+        <p>Vanessa Gomes Caminaga Chaves, <span class="num">OAB/SP 328.823</span></p>
+      </div>
+      <div>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+        <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao seu contato, conforme a LGPD (Lei 13.709/2018).</p></details>
+      </div>
+    </div>
+    <p class="creditos">Fotos: Pexels e Wikimedia Commons (Helder Prado, San Martins Silva, MT667, Ana Paula Hirama, enioprado e Bruno.karklis, CC BY-SA). Retratos: arquivo do escritório.</p>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5519999399099?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20escrit%C3%B3rio." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
