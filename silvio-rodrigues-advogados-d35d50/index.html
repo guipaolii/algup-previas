@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Silvio Rodrigues Advogados · Advocacia cível e previdenciária em São José dos Campos</title>
+<meta name="description" content="Advocacia cível, previdenciária, leilão de imóveis, trabalhista e criminal na Vila São Paulo, São José dos Campos. Atendimento presencial e online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@100,300,400,900&f[]=switzer@400,500,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root {
+    --fundo: #EEF0F2; --tinta: #0F1D33; --tinta-2: #5B6B80; --linha: #C9D0D8; --acento: #C8352E; --noite: #0F1D33;
+    --fonte-titulo: "Zodiak", "Century Schoolbook", Georgia, serif;
+    --fonte-texto: "Switzer", "Helvetica Neue", Arial, sans-serif;
+    --corpo: 1.1875rem; --grao: .06;
+  }
+  body { font-variant-numeric: oldstyle-nums; }
+  .num, .tel { font-variant-numeric: lining-nums tabular-nums; }
+  h1, h2 { font-weight: 100; letter-spacing: -.02em; }
+
+  /* Faixa de prévia */
+  .previa { background: var(--noite); color: #D7DCE3; font-size: .95rem; text-align: center; padding: 9px 20px; position: relative; z-index: 55; }
+  .previa strong { font-weight: 500; color: #fff; }
+
+  /* Nav */
+  [data-nav] { top: 0; }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 18px; }
+  .marca { font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.35rem; letter-spacing: -.01em; text-decoration: none; }
+  .marca i { font-style: normal; color: var(--acento); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; font-size: 1rem; }
+  .nav-links a { text-decoration: none; }
+  .nav-zap { border: 1px solid currentColor; padding: 10px 18px; border-radius: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+  [data-nav].nav-solida { background: rgb(238 240 242 / .94); backdrop-filter: none; border-bottom: 1px solid var(--linha); }
+  .previa-espaco { height: 0; }
+
+  /* HERO — mosaico editorial */
+  .hero { padding-top: 118px; padding-bottom: 72px; position: relative; }
+  .hero-grade { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 21vh 21vh 21vh 17vh; gap: 12px; --mosaico-gap: 12px; }
+  .hero-grade > figure { margin: 0; }
+  .m-matriz { grid-column: 1 / 4; grid-row: 1 / 3; }
+  .m-matriz img { object-position: 50% 30%; }
+  .m-pedra  { grid-column: 4 / 10; grid-row: 1 / 4; }
+  .m-pastas { grid-column: 10 / 13; grid-row: 1 / 2; }
+  .m-maos   { grid-column: 10 / 13; grid-row: 2 / 4; }
+  .m-janela { grid-column: 8 / 13; grid-row: 4 / 5; }
+  .m-pedra img { object-position: 50% 70%; }
+  .hero-texto { position: absolute; left: max(20px, 4vw); bottom: 40px; z-index: 3; background: var(--fundo);
+    padding: 40px 56px 0 0; max-width: min(66vw, 1040px); }
+  .hero h1 { font-size: clamp(3rem, 5.5vw, 6.6rem); line-height: .98; }
+  .hero-apoio { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: 30px; }
+  .hero-apoio p { color: var(--tinta-2); font-size: 1.05rem; max-width: 30ch; }
+  .cta { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; background: var(--tinta); color: var(--fundo);
+    text-decoration: none; border-radius: 3px; font-weight: 500; font-size: 1.08rem; }
+  .cta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acento); }
+  .link-linha { text-decoration: none; border-bottom: 1px solid var(--tinta-2); padding-bottom: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* Centro de SJC que encolhe */
+  .encolher { height: 100vh; position: relative; overflow: hidden; }
+  .encolher img { width: 100%; height: 100%; object-fit: cover; }
+  .encolher::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 18 32 / .72), rgb(10 18 32 / .1) 60%); }
+  .encolher h2 { position: absolute; z-index: 2; left: max(20px, 4vw); bottom: 9vh; color: #fff; font-size: clamp(2.6rem, 6vw, 6.6rem); max-width: 12ch; }
+  .encolher figcaption { position: absolute; z-index: 2; right: max(20px, 4vw); bottom: 9vh; color: #E4E8EE; font-size: 1rem; }
+
+  /* Manifesto sobre pauta de livro de registro */
+  .manifesto { background: var(--noite); color: #E9EDF2; padding: 200px 0 210px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 63px, rgb(255 255 255 / .07) 63px 64px); }
+  .manifesto p { font-family: var(--fonte-titulo); font-weight: 300; font-size: clamp(1.9rem, 3.6vw, 3.9rem); line-height: 1.22; max-width: 24ch; margin-left: 16.6%; letter-spacing: -.01em; }
+  .manifesto .desde { display: block; font-family: var(--fonte-titulo); font-weight: 900; font-size: clamp(5rem, 13vw, 14rem); line-height: .9; color: #fff; margin: 0 0 40px 16.6%; letter-spacing: -.03em; }
+
+  /* Áreas */
+  .areas { padding: 150px 0 96px; }
+  .areas-topo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+  .areas h2 { font-size: clamp(2.6rem, 5.4vw, 6rem); }
+  .areas-topo p { color: var(--tinta-2); max-width: 34ch; justify-self: end; }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .lista li { border-bottom: 1px solid var(--linha); }
+  .lista a, .fluir-faixa > div { display: grid; grid-template-columns: 5fr 6fr; align-items: baseline; gap: 24px; padding: 26px 0; text-decoration: none; }
+  .lista .nome { font-family: var(--fonte-titulo); font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 3.3rem); line-height: 1.05; }
+  .lista .linha-area { color: var(--tinta-2); font-size: 1.1rem; }
+  .fluir-faixa .linha-area { color: #B9C3D0; }
+  .fluir-faixa > div { padding-inline: 0; }
+  .lista li a, .fluir-faixa > div { padding-left: 2px; }
+
+  /* Faixas de fotos */
+  .faixa { padding: 40px 0; }
+  .faixa figure { height: clamp(220px, 40vh, 420px); }
+  .faixa .f-larga { width: clamp(320px, 46vw, 760px); }
+  .faixa .f-media { width: clamp(240px, 30vw, 500px); }
+  .faixa .f-estreita { width: clamp(180px, 20vw, 340px); }
+  .faixa img { width: 100%; height: 100%; object-fit: cover; }
+  .faixa-trilho { padding-left: 4vw; }
+  [data-faixa-fotos="25"] .faixa-trilho { padding-left: 0; margin-left: auto; }
+
+  /* Quem atende */
+  .quem { padding: 170px 0 150px; }
+  .quem-grade { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; }
+  .quem-foto { grid-column: 2 / 6; aspect-ratio: 4 / 5.4; border-radius: 2px; }
+  .quem-foto img { object-position: 50% 20%; }
+  .quem-texto { grid-column: 7 / 13; padding-bottom: 20px; }
+  .quem-texto .rotulo { color: var(--tinta-2); margin-bottom: 18px; }
+  .quem-texto h2 { font-weight: 900; font-size: clamp(3rem, 6.4vw, 7.4rem); line-height: .95; letter-spacing: -.03em; }
+  .quem-texto p.linha1 { margin-top: 34px; font-size: 1.3rem; max-width: 32ch; }
+  .quem-texto p.linha2 { margin-top: 14px; color: var(--tinta-2); max-width: 36ch; }
+
+  /* Primeira conversa (assinatura) */
+  .levar { padding: 130px 0 150px; border-top: 1px solid var(--linha); }
+  .levar h2 { font-size: clamp(2.6rem, 5.4vw, 6rem); max-width: 12ch; }
+  .levar-grade { display: grid; grid-template-columns: 1.1fr .9fr 1fr 1.2fr; gap: 14px; margin-top: 64px; align-items: end; }
+  .levar-grade figure { margin: 0; }
+  .levar-grade .moldura { aspect-ratio: 3 / 4; border-radius: 2px; }
+  .levar-grade figure:nth-child(2) .moldura { aspect-ratio: 3 / 3.4; }
+  .levar-grade figure:nth-child(4) .moldura { aspect-ratio: 4 / 5; }
+  .levar-grade figcaption { margin-top: 16px; }
+  .levar-grade .palavra { font-family: var(--fonte-titulo); font-weight: 900; font-size: clamp(1.6rem, 2.4vw, 2.6rem); line-height: 1; letter-spacing: -.02em; display: block; }
+  .levar-grade .dica { color: var(--tinta-2); font-size: 1rem; display: block; margin-top: 6px; }
+  .levar-grade figure:nth-child(4) .palavra::after { content: ""; display: inline-block; width: .22em; height: .22em; background: var(--acento); border-radius: 50%; margin-left: .12em; }
+  .passos { list-style: none; margin: 90px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 1px solid var(--linha); padding-top: 34px; }
+  .passos li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: baseline; }
+  .passos .n { font-family: var(--fonte-titulo); font-weight: 900; font-size: 2.6rem; line-height: 1; font-variant-numeric: lining-nums; }
+
+  /* Escritório e cidade */
+  .cidade { padding: 120px 0 200px; }
+  .cidade-grade { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .cidade-grade .info { grid-column: 1 / 5; align-self: start; position: sticky; top: 120px; }
+  .cidade-grade h2 { font-size: clamp(2.6rem, 5vw, 5.6rem); }
+  .info address { font-style: normal; margin-top: 34px; font-size: 1.25rem; line-height: 1.5; }
+  .info .acoes { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; align-items: flex-start; }
+  .galeria { grid-column: 5 / 13; display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; --mosaico-gap: 14px; }
+  .galeria figure { border-radius: 2px; }
+  .g-predio { grid-row: span 2; aspect-ratio: 3 / 4.4; }
+  .g-mirante { aspect-ratio: 3 / 4; }
+  .g-igreja { aspect-ratio: 4 / 3; }
+  .galeria figcaption { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: .95rem; z-index: 2; text-shadow: 0 1px 8px rgb(0 0 0 / .5); }
+
+  /* Perguntas + contato */
+  .contato { background: var(--noite); color: #E9EDF2; padding: 150px 0 120px; --luz: rgb(255 255 255 / .07); }
+  .contato .sj { font-family: var(--fonte-titulo); font-weight: 900; font-size: clamp(5rem, 17vw, 24rem); background-position: 50% 40%; letter-spacing: -.04em; margin: 0 0 40px -.04em;
+    background-color: #E9EDF2; }
+  .contato-grade { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+  .contato h2 { font-size: clamp(2.4rem, 4.4vw, 4.8rem); }
+  .contato .canais { display: flex; flex-direction: column; gap: 14px; margin-top: 36px; align-items: flex-start; }
+  .contato .cta { background: #fff; color: var(--tinta); }
+  .contato .link-linha { border-color: #8A97AA; }
+  .contato .tel { font-size: 1.5rem; font-family: var(--fonte-titulo); font-weight: 300; }
+  details.pergunta { border-top: 1px solid rgb(255 255 255 / .16); }
+  details.pergunta:last-child { border-bottom: 1px solid rgb(255 255 255 / .16); }
+  details.pergunta summary { display: flex; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: 1.3rem; min-height: 48px; }
+  details.pergunta summary::after { content: "+"; font-family: var(--fonte-titulo); font-size: 1.8rem; line-height: 1; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform: rotate(45deg); }
+  details.pergunta .resposta p { padding: 0 0 28px; color: #B9C3D0; max-width: 52ch; }
+
+  /* Rodapé */
+  footer { background: #0A1424; color: #AEB8C6; padding: 90px 0 120px; font-size: .98rem; }
+  .rodape-nome { overflow: visible; padding-bottom: 40px; border-bottom: 1px solid rgb(255 255 255 / .12); }
+  .rodape-nome [data-encaixar] { font-family: var(--fonte-titulo); font-weight: 900; color: #E9EDF2; letter-spacing: -.03em; }
+  .rodape-grade { display: grid; grid-template-columns: 2fr 2fr 3fr; gap: 40px; margin-top: 44px; }
+  .rodape-grade p + p { margin-top: 10px; }
+  footer a { text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / .25); }
+  .legal { margin-top: 50px; font-size: .9rem; color: #8592A5; display: grid; gap: 8px; }
+  footer details summary { cursor: pointer; display: inline; border-bottom: 1px solid rgb(255 255 255 / .25); }
+  footer details p { margin-top: 10px; max-width: 70ch; }
+
+  .zap-fixo { display: none; }
+
+  /* Celular */
+  @media (max-width: 820px) {
+    :root { --corpo: 1.125rem; }
+    .nav-links a:not(.nav-zap) { display: none; }
+    .hero { padding-top: 168px; padding-bottom: 40px; display: flex; flex-direction: column; }
+    .hero-texto { order: -1; position: relative; left: auto; bottom: auto; padding: 0 0 30px; max-width: none; }
+    .hero h1 { font-size: 9.4vw; text-wrap: wrap; }
+    .hero h1 br { display: none; }
+    .previa { font-size: .85rem; padding: 7px 16px; }
+    [data-nav] { background: rgb(238 240 242 / .96); }
+    .nav-in { padding-block: 12px; }
+    .marca { font-size: 1.15rem; }
+    .hero-grade { grid-template-columns: repeat(6, 1fr); grid-template-rows: 30vw 30vw 30vw 26vw; gap: 8px; }
+    .m-matriz { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .m-pedra { grid-column: 3 / 7; grid-row: 1 / 3; }
+    .m-pastas { grid-column: 1 / 4; grid-row: 3 / 4; }
+    .m-maos { grid-column: 4 / 7; grid-row: 3 / 5; }
+    .m-janela { grid-column: 1 / 4; grid-row: 4 / 5; }
+    .encolher { height: 78vh; }
+    .encolher figcaption { left: max(20px, 4vw); right: auto; bottom: 4vh; }
+    .encolher h2 { bottom: 10vh; }
+    .manifesto { padding: 120px 0; }
+    .manifesto p, .manifesto .desde { margin-left: 0; }
+    .areas { padding: 100px 0 60px; }
+    .areas-topo { grid-template-columns: 1fr; }
+    .areas-topo p { justify-self: start; }
+    .lista a, .fluir-faixa > div { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .faixa .f-larga { width: 78vw; } .faixa .f-media { width: 58vw; } .faixa .f-estreita { width: 42vw; }
+    .faixa figure { height: 52vw; }
+    .quem { padding: 100px 0; }
+    .quem-grade { grid-template-columns: 1fr; }
+    .quem-foto, .quem-texto { grid-column: 1 / -1; }
+    .quem-foto { width: 82%; }
+    .quem-texto h2 { font-size: 15vw; }
+    .levar { padding: 100px 0; }
+    .levar-grade { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
+    .levar-grade .moldura, .levar-grade figure:nth-child(n) .moldura { aspect-ratio: 3 / 4; }
+    .passos { grid-template-columns: 1fr; gap: 22px; margin-top: 60px; }
+    .cidade { padding: 90px 0 120px; }
+    .cidade-grade .info, .galeria { grid-column: 1 / -1; position: static; }
+    .galeria { margin-top: 44px; }
+    .contato { padding: 100px 0 90px; }
+    .contato-grade { grid-template-columns: 1fr; gap: 50px; }
+    .contato .sj { font-size: 26vw; }
+    .rodape-grade { grid-template-columns: 1fr; }
+    .zap-fixo { display: inline-flex; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+    footer { padding-bottom: 130px; }
+  }
+</style>
+</head>
+<body>
+  <header data-nav>
+    <div class="previa">Prévia de site feita pela <strong>AlgUp Digital</strong> para Silvio Rodrigues Advogados.</div>
+    <div class="wrap nav-in">
+      <a class="marca" href="#topo">Silvio Rodrigues<i>.</i></a>
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#areas" data-rolar>Áreas</a>
+        <a href="#primeira-conversa" data-rolar>Atendimento</a>
+        <a href="#escritorio" data-rolar>Escritório</a>
+        <a class="nav-zap" href="https://wa.me/5512988074451?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. HERO: mosaico editorial -->
+    <section class="hero wrap" data-hero>
+      <div class="hero-grade" data-mosaico>
+        <figure class="moldura m-matriz" data-velocidade="-4"><img src="img/matriz.webp" alt="Igreja Matriz de São José dos Campos" fetchpriority="high"></figure>
+        <figure class="moldura m-pedra" data-velocidade="3"><img src="img/praca-pedra.webp" alt="Calçamento de pedra portuguesa em praça do centro de São José dos Campos" fetchpriority="high"></figure>
+        <figure class="moldura m-pastas" data-velocidade="-6"><img src="img/pastas.webp" alt="Pastas de documentos empilhadas"></figure>
+        <figure class="moldura m-maos" data-velocidade="5"><img src="img/maos.webp" alt="Mãos de uma pessoa idosa apoiadas no joelho"></figure>
+        <figure class="moldura m-janela" data-velocidade="-3"><img src="img/janela.webp" alt="Luz da janela desenhada na parede"></figure>
+      </div>
+      <div class="hero-texto">
+        <h1 data-linhas>Advocacia cível e<br>previdenciária em<br>São José dos Campos.</h1>
+        <div class="hero-apoio">
+          <a class="cta" href="https://wa.me/5512988074451?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+          <p data-palavras>Rua Joaquim Nabuco, 78, Vila São Paulo. Presencial ou online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Centro de SJC que encolhe -->
+    <section class="encolher" data-encolher aria-label="São José dos Campos">
+      <img src="img/camara.webp" alt="Prédio histórico amarelo e branco no centro de São José dos Campos" loading="lazy">
+      <h2 data-linhas>Cada caso começa pelo papel.</h2>
+    </section>
+
+    <!-- 3. Manifesto -->
+    <section class="manifesto" aria-label="O escritório">
+      <div class="wrap">
+        <span class="desde num" aria-hidden="true">2012</span>
+        <p data-acender>Desde 2012, o escritório lê editais, matrículas e certidões de imóveis levados a leilão. O mesmo olhar atento vale para a aposentadoria, o contrato, a herança e a defesa.</p>
+      </div>
+    </section>
+
+    <!-- 4. Áreas -->
+    <section class="areas" id="areas">
+      <div class="wrap">
+        <div class="areas-topo">
+          <h2 data-linhas>Onde atuamos</h2>
+          <p>Pessoas e empresas, em São José dos Campos e em todo o Brasil.</p>
+        </div>
+        <ul class="lista">
+          <li data-fluir><a href="#contato"><span class="nome">Leilão de imóveis</span><span class="linha-area">Do edital à posse do imóvel.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Leilão de imóveis</span><span class="linha-area">Do edital à posse do imóvel.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Previdenciário</span><span class="linha-area">Aposentadorias e benefícios do INSS.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Previdenciário</span><span class="linha-area">Aposentadorias e benefícios do INSS.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Cível</span><span class="linha-area">Contratos, aluguel, usucapião e indenizações.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Cível</span><span class="linha-area">Contratos, aluguel, usucapião e indenizações.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Família e sucessões</span><span class="linha-area">Divórcio, pensão, inventário e testamento.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Família e sucessões</span><span class="linha-area">Divórcio, pensão, inventário e testamento.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Consumidor</span><span class="linha-area">Nome negativado e cobrança indevida.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Consumidor</span><span class="linha-area">Nome negativado e cobrança indevida.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Trabalhista</span><span class="linha-area">Reclamações, acordos e negociação coletiva.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Trabalhista</span><span class="linha-area">Reclamações, acordos e negociação coletiva.</span></div></div></li>
+          <li data-fluir><a href="#contato"><span class="nome">Criminal</span><span class="linha-area">Flagrante, audiência de custódia e habeas corpus.</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="nome">Criminal</span><span class="linha-area">Flagrante, audiência de custódia e habeas corpus.</span></div></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Faixa 1 (corre para a esquerda) -->
+    <div class="faixa" data-faixa-fotos="-22" aria-hidden="true">
+      <div class="faixa-trilho">
+        <figure class="moldura f-larga"><img src="img/faixa-persiana.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura f-estreita"><img src="img/faixa-envelopes.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura f-media"><img src="img/faixa-varanda.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- 5. Quem atende -->
+    <section class="quem" aria-label="Quem atende">
+      <div class="wrap quem-grade">
+        <figure class="moldura parallax quem-foto" data-revelar="cima" data-parallax="6" data-inclinar>
+          <img src="img/silvio.webp" alt="Retrato de Silvio Rodrigues" loading="lazy">
+        </figure>
+        <div class="quem-texto">
+          <p class="rotulo">Quem atende</p>
+          <h2 data-linhas>Silvio<br>Rodrigues</h2>
+          <p class="linha1">Leilões de imóveis desde 2012 e mais de 7 anos na área criminal.</p>
+          <p class="linha2">Atendimento presencial em São José dos Campos e online em todo o país.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MOMENTO-ASSINATURA: o que levar na primeira conversa -->
+    <section class="levar" id="primeira-conversa">
+      <div class="wrap">
+        <h2 data-linhas>Para a primeira conversa</h2>
+        <div class="levar-grade">
+          <figure><div class="moldura" data-fatias="6"><img src="img/levar-documentos.webp" alt="Mão escrevendo com caneta-tinteiro" loading="lazy"></div>
+            <figcaption><span class="palavra">Documentos</span><span class="dica">RG, CPF e comprovante de endereço.</span></figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-matricula.webp" alt="Pilha de papéis antigos" loading="lazy"></div>
+            <figcaption><span class="palavra">Matrícula</span><span class="dica">E o edital, se for leilão.</span></figcaption></figure>
+          <figure><div class="moldura" data-fatias="6"><img src="img/levar-contrato.webp" alt="Caneta assinando um papel" loading="lazy"></div>
+            <figcaption><span class="palavra">Contratos</span><span class="dica">E cartas ou intimações recebidas.</span></figcaption></figure>
+          <figure><div class="moldura" data-fatias="7"><img src="img/levar-cnis.webp" alt="Pilha de documentos com clipes coloridos e óculos sobre a mesa" loading="lazy"></div>
+            <figcaption><span class="palavra">CNIS</span><span class="dica">O extrato sai no Meu INSS.</span></figcaption></figure>
+        </div>
+        <ol class="passos">
+          <li><span class="n">1</span><span>Você conta o caso pelo WhatsApp.</span></li>
+          <li><span class="n">2</span><span>Marcamos a conversa, no escritório ou por vídeo.</span></li>
+          <li><span class="n">3</span><span>O escritório explica os caminhos possíveis.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Faixa 2 (corre para a direita) -->
+    <div class="faixa" data-faixa-fotos="22" aria-hidden="true">
+      <div class="faixa-trilho">
+        <figure class="moldura f-media"><img src="img/faixa-banco.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura f-larga"><img src="img/faixa-luz.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura f-estreita"><img src="img/faixa-arquivo.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- 7. Escritório e cidade -->
+    <section class="cidade" id="escritorio">
+      <div class="wrap cidade-grade">
+        <div class="info">
+          <h2 data-linhas>Na Vila São Paulo</h2>
+          <address>Rua Joaquim Nabuco, 78, sala 1<br>Vila São Paulo<br>São José dos Campos, SP</address>
+          <div class="acoes">
+            <a class="link-linha" href="https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Nabuco+78+Vila+S%C3%A3o+Paulo+S%C3%A3o+Jos%C3%A9+dos+Campos" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+            <a class="link-linha tel" href="tel:+5512988074451" data-rolar>Ligar (12) 98807-4451</a>
+          </div>
+        </div>
+        <div class="galeria" data-mosaico>
+          <figure class="moldura g-predio" data-velocidade="-5"><img src="img/cidade-predio.webp" alt="Prédio art déco com janelas altas no centro de São José dos Campos" loading="lazy"><figcaption>Centro</figcaption></figure>
+          <figure class="moldura g-mirante" data-velocidade="6"><img src="img/cidade-mirante.webp" alt="Monumento em mirante com vista para o vale" loading="lazy"><figcaption>O vale</figcaption></figure>
+          <figure class="moldura g-igreja" data-velocidade="9"><img src="img/cidade-igreja.webp" alt="Igreja branca com palmeira em São José dos Campos" loading="lazy"><figcaption>Praça</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Perguntas + contato -->
+    <section class="contato" id="contato" data-luz>
+      <div class="wrap">
+        <h2 class="sj" data-texto-foto style="--foto:url(img/cidade-rua.webp)">São José</h2>
+        <div class="contato-grade">
+          <div>
+            <h2 data-linhas>Fale com o escritório</h2>
+            <div class="canais">
+              <a class="cta" href="https://wa.me/5512988074451?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+              <a class="link-linha tel" href="tel:+5512988074451">(12) 98807-4451</a>
+            </div>
+          </div>
+          <div class="perguntas">
+            <details class="pergunta"><summary>Atendem fora de São José dos Campos?</summary><div class="resposta"><div><p>Sim. O atendimento é presencial em São José dos Campos e online para outras cidades.</p></div></div></details>
+            <details class="pergunta"><summary>O que levar para falar de aposentadoria?</summary><div class="resposta"><div><p>Documento com foto, CPF, carteira de trabalho e o extrato do CNIS, que você baixa no Meu INSS.</p></div></div></details>
+            <details class="pergunta"><summary>Como é a compra de imóvel em leilão?</summary><div class="resposta"><div><p>Antes do lance, o escritório analisa o edital, a matrícula e as dívidas do imóvel. Depois, acompanha a arrematação, o registro e a posse.</p></div></div></details>
+            <details class="pergunta"><summary>Como saber se é mesmo o escritório?</summary><div class="resposta"><div><p>O WhatsApp do escritório é (12) 98807-4451. Na dúvida, ligue antes de enviar qualquer documento.</p></div></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="rodape-nome"><div data-encaixar>Silvio Rodrigues Advogados</div></div>
+      <div class="rodape-grade">
+        <div><p>Rua Joaquim Nabuco, 78, sala 1</p><p>Vila São Paulo, São José dos Campos, SP</p></div>
+        <div><p class="tel">(12) 98807-4451</p><p><a href="https://www.instagram.com/silvio_rodrigues_advogados/" target="_blank" rel="noopener">Instagram</a></p></div>
+        <div><p>Atendimento presencial em São José dos Campos e online em todo o Brasil.</p></div>
+      </div>
+      <div class="legal">
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+        <details id="privacidade"><summary>Política de privacidade</summary><p>Os dados enviados pelo WhatsApp ou por telefone são usados só para responder ao seu contato e não são repassados a terceiros (LGPD, Lei 13.709/2018).</p></details>
+        <p>Fotos: Pexels e Wikimedia Commons (xiquinhosilva, CC BY 4.0). Retrato: acervo do escritório.</p>
+        <p>Prévia de site feita pela AlgUp Digital.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="cta zap-fixo" href="https://wa.me/5512988074451?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
