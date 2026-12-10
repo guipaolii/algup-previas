@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advocacia Aparecida Ruziska · Inventário e família em Guarulhos</title>
+<meta name="description" content="Advocacia Aparecida Ruziska: inventário, herança e divórcio em Guarulhos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --fundo:#151A16; --fundo-2:#1C231D; --tinta:#E3E5DF; --tinta-2:#8E978C; --linha:#2E372F; --acento:#A9B88A;
+          --fonte-titulo:"Gloock", "Times New Roman", serif; --fonte-texto:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+          --grao:.06; --corpo:1.0625rem; }
+  body { font-weight:300; font-variant-numeric: oldstyle-nums; }
+  h1,h2,h3 { letter-spacing:-.015em; font-weight:400; }
+  .quadro { position:relative; }
+  .quadro::after { content:""; position:absolute; inset:10px; border:1px solid rgb(227 229 223 / .35); pointer-events:none; z-index:2; border-radius:1px; }
+
+  /* faixa da prévia */
+  .faixa-previa { position:relative; z-index:60; background:#0E120F; color:var(--tinta-2); font-size:.8125rem; text-align:center; padding:.55rem 1rem; border-bottom:1px solid var(--linha); }
+  .faixa-previa b { color:var(--tinta); font-weight:600; }
+
+  /* nav */
+  [data-nav] { top:var(--faixa, 34px); display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1rem max(20px,4vw); color:var(--tinta); }
+  [data-nav].nav-solida { top:0; background:rgb(21 26 22 / .94); backdrop-filter:none; border-bottom:1px solid var(--linha); }
+  .marca { display:flex; align-items:center; gap:.8rem; text-decoration:none; }
+  .marca img { width:46px; height:auto; }
+  .marca span { font-family:var(--fonte-titulo); font-size:1.15rem; line-height:1.05; }
+  .nav-links { display:flex; gap:2rem; align-items:center; font-size:.95rem; }
+  .nav-links a { text-decoration:none; color:var(--tinta); }
+  .btn { display:inline-flex; align-items:center; gap:.7rem; min-height:48px; padding:0 1.3rem; border:1px solid var(--tinta); border-radius:2px; text-decoration:none; font-weight:400; font-size:.98rem; background:transparent; color:var(--tinta); transition:background .4s, color .4s; }
+  .btn::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--acento); }
+  .btn:hover { background:var(--tinta); color:var(--fundo); }
+  .btn.cheio { background:var(--tinta); color:var(--fundo); }
+  .btn.cheio:hover { background:var(--acento); }
+
+  /* hero */
+  .hero { position:relative; height:100svh; min-height:620px; }
+  .hero-foto { position:absolute; inset:0; }
+  .hero-foto img { object-position:60% 50%; }
+  .hero-foto::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgb(10 13 11 / .55) 0%, rgb(10 13 11 / .15) 35%, rgb(10 13 11 / .75) 100%); }
+  .hero-texto { position:absolute; z-index:3; inset:auto 0 0 0; padding:0 max(20px,4vw) 7vh; display:grid; grid-template-columns: 1fr auto; align-items:end; gap:2rem; }
+  .hero h1 { font-size:clamp(3.2rem, 8.6vw, 9.5rem); line-height:.95; }
+  .hero-lado { max-width:23rem; display:grid; gap:1.4rem; justify-items:start; padding-bottom:.6rem; }
+  .hero-lado p { color:var(--tinta); font-size:1.08rem; }
+
+  /* manifesto */
+  .manifesto { position:relative; padding:clamp(120px,18vh,220px) 0; overflow:hidden; }
+  .manifesto-foto { position:absolute; inset:0; opacity:.32; }
+  .manifesto-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--fundo) 15%, transparent 80%); }
+  .manifesto p { position:relative; font-family:var(--fonte-titulo); font-size:clamp(1.9rem, 4.1vw, 4.2rem); line-height:1.12; max-width:20ch; }
+
+  /* áreas */
+  .areas { padding:clamp(96px,14vh,160px) 0 120px; background:var(--fundo-2); }
+  .areas-topo { display:grid; grid-template-columns: 1.2fr 1fr; gap:3rem; align-items:end; margin-bottom:8vh; }
+  .areas-topo h2 { font-size:clamp(2.6rem, 6vw, 6.2rem); }
+  .indice { list-style:none; margin:0; padding:0; border-top:1px solid var(--linha); }
+  .indice li { border-bottom:1px solid var(--linha); }
+  .indice a { display:flex; justify-content:space-between; padding:1rem 0; text-decoration:none; font-size:1.05rem; }
+  .indice a small { color:var(--tinta-2); font-size:.95rem; }
+  .fluir-faixa > div { display:flex; align-items:center; font-family:var(--fonte-titulo); font-size:1.4rem; padding-left:.2rem; }
+  .pilha-item { margin:0; border-radius:3px; }
+  .pilha-item::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(0deg, rgb(10 13 11 / .82), rgb(10 13 11 / 0) 55%); }
+  .pilha-item figcaption { position:absolute; z-index:3; left:clamp(22px,4vw,64px); right:clamp(22px,4vw,64px); bottom:clamp(26px,6vh,64px); display:flex; justify-content:space-between; align-items:end; gap:2rem; }
+  .pilha-item h3 { font-size:clamp(2.6rem, 7.5vw, 7.6rem); line-height:.95; }
+  .pilha-item figcaption p { max-width:20rem; font-size:1.05rem; color:var(--tinta); }
+
+  /* quem atende */
+  .quem { padding:clamp(120px,20vh,240px) 0 clamp(96px,14vh,160px); }
+  .quem-grade { display:grid; grid-template-columns: 4fr 4fr 4fr; gap:clamp(24px,4vw,72px); align-items:end; }
+  .quem-mono { width:100%; max-width:30rem; height:auto; }
+  .quem h2 { font-size:clamp(2.2rem, 4.2vw, 4rem); margin-bottom:1.2rem; }
+  .quem p { color:var(--tinta-2); max-width:30ch; }
+  .quem p + p { margin-top:.8rem; }
+  .quem-foto { aspect-ratio:3/4; border-radius:2px; }
+
+  /* passos */
+  .passos { padding:clamp(96px,14vh,180px) 0; background:var(--fundo-2); }
+  .passos h2 { font-size:clamp(2.6rem, 6vw, 6rem); max-width:12ch; margin-bottom:10vh; margin-left:auto; text-align:right; }
+  .passos-corpo { position:relative; }
+  .passos-lista { list-style:none; margin:0; padding:0 0 0 clamp(36px,6vw,110px); display:grid; gap:14vh; }
+  .fio { position:absolute; left:clamp(10px,2vw,40px); top:0; bottom:0; width:1px; background:var(--linha); }
+  .fio i { position:absolute; inset:0; background:var(--acento); display:block; }
+  .passo { display:grid; grid-template-columns: 1fr 1.2fr; gap:clamp(24px,5vw,90px); align-items:center; position:relative; }
+  .passo::before { content:""; position:absolute; left:calc(-1 * clamp(36px,6vw,110px) + clamp(10px,2vw,40px) - 5px); top:.7rem; width:11px; height:11px; border-radius:50%; background:var(--fundo-2); border:1px solid var(--acento); }
+  .passo:nth-child(even) .passo-foto { order:-1; }
+  .passo-num { font-family:var(--fonte-titulo); font-size:1.1rem; color:var(--acento); font-variant-numeric: lining-nums; }
+  .passo h3 { font-size:clamp(1.9rem, 3.4vw, 3.2rem); margin:.6rem 0 1rem; }
+  .passo p { color:var(--tinta-2); max-width:32ch; }
+  .passo-foto { aspect-ratio:4/3; border-radius:2px; }
+  .passo:nth-of-type(2) .passo-foto { aspect-ratio:4/5; max-width:28rem; }
+
+  /* o que levar */
+  .levar { padding:clamp(110px,16vh,200px) 0 clamp(96px,12vh,140px); }
+  .levar-topo { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:6vh; }
+  .levar h2 { font-size:clamp(2.4rem, 5vw, 5rem); max-width:14ch; }
+  .levar-topo p { color:var(--tinta-2); max-width:22rem; }
+  .levar-grade { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; }
+  .levar-grade figure { margin:0; }
+  .levar-grade .moldura { aspect-ratio:3/4.4; border-radius:2px; }
+  .levar-grade figure:nth-child(even) { margin-top:9vh; }
+  .levar-grade figcaption { font-family:var(--fonte-titulo); font-size:clamp(1.4rem, 2.2vw, 2.1rem); margin-top:.9rem; }
+
+  /* Guarulhos */
+  .cidade-nome[data-texto-foto] { background-image: linear-gradient(rgb(227 229 223 / .38), rgb(227 229 223 / .38)), var(--foto); background-size: cover; }
+  .cidade { padding:clamp(96px,14vh,170px) 0 clamp(120px,18vh,220px); background:#101411; overflow:hidden; }
+  .cidade-nome { font-size:clamp(4.4rem, 17vw, 19rem); line-height:.95; margin-bottom:4vh; white-space:nowrap; }
+  [data-mosaico] { grid-template-columns: 1.3fr 1fr 1.1fr; gap:14px; align-items:start; }
+  [data-mosaico] figure { margin:0; }
+  [data-mosaico] .moldura { border-radius:2px; }
+  .m1 .moldura { aspect-ratio:4/5; } .m2 .moldura { aspect-ratio:1/1; margin-top:12vh; } .m3 .moldura { aspect-ratio:3/4; }
+  .m4 { grid-column: 1 / 3; } .m4 .moldura { aspect-ratio:21/9; }
+  [data-mosaico] figcaption { font-size:.92rem; color:var(--tinta-2); margin-top:.6rem; }
+  .cidade-frase { grid-column:3; align-self:center; font-family:var(--fonte-titulo); font-size:clamp(1.5rem,2.4vw,2.4rem); line-height:1.15; }
+
+  /* perguntas */
+  .perguntas { padding:clamp(110px,16vh,190px) 0; }
+  .perguntas-grade { display:grid; grid-template-columns: 4fr 7fr; gap:clamp(30px,6vw,110px); align-items:start; }
+  .perguntas-foto { aspect-ratio:3/4; border-radius:2px; position:sticky; top:12vh; }
+  .perguntas h2 { font-size:clamp(2.4rem, 5vw, 5rem); margin-bottom:5vh; }
+  details.pergunta { border-top:1px solid var(--linha); }
+  details.pergunta:last-child { border-bottom:1px solid var(--linha); }
+  details.pergunta summary { display:flex; justify-content:space-between; gap:1.5rem; padding:1.5rem 0; font-family:var(--fonte-titulo); font-size:clamp(1.25rem,1.9vw,1.75rem); line-height:1.2; }
+  details.pergunta summary::after { content:"+"; font-family:var(--fonte-texto); font-weight:300; transition:transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform:rotate(45deg); }
+  .resposta p { padding-bottom:1.6rem; color:var(--tinta-2); max-width:50ch; }
+
+  /* contato */
+  .contato { position:relative; min-height:92vh; display:grid; align-items:end; overflow:hidden; --luz: rgb(169 184 138 / .14); }
+  .contato-foto { position:absolute; inset:0; }
+  .contato-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgb(12 15 13 / .9) 20%, rgb(12 15 13 / .35)); }
+  .contato .wrap { position:relative; z-index:2; padding-block:16vh 12vh; }
+  .contato h2 { font-size:clamp(3rem, 7.4vw, 8rem); margin-bottom:5vh; }
+  .contato-linhas { display:flex; flex-wrap:wrap; gap:1rem 3rem; align-items:center; }
+  .contato-linhas a:not(.btn) { font-size:1.05rem; }
+
+  /* rodapé */
+  footer { padding:12vh max(20px,4vw) 3rem; border-top:1px solid var(--linha); }
+  .rodape-nome-box { padding-inline:0; }
+  .rodape-nome { font-family:var(--fonte-titulo); color:var(--tinta); }
+  .rodape-grade { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:2rem; margin-top:5vh; font-size:.9rem; color:var(--tinta-2); }
+  .rodape-grade p + p { margin-top:.5rem; }
+  .rodape-grade a { color:var(--tinta); }
+  .aviso { visibility:hidden; position:fixed; left:50%; bottom:28px; transform:translate(-50%, 140%); z-index:80; background:var(--tinta); color:var(--fundo); padding:.9rem 1.3rem; font-size:.92rem; border-radius:2px; transition:transform .6s cubic-bezier(.16,1,.3,1); max-width:90vw; }
+  .aviso.mostra { visibility:visible; transform:translate(-50%, 0); }
+
+  .zap-fixo { display:none; }
+
+  @media (max-width: 860px) {
+    [data-nav] { padding:.8rem 18px; }
+    .nav-links a:not(.btn) { display:none; }
+    .nav-links .btn { display:none; }
+    .marca span { font-size:1rem; }
+    .hero { min-height:560px; }
+    .hero-texto { grid-template-columns:1fr; gap:1.4rem; padding-bottom:12vh; }
+    .hero h1 { font-size:12.2vw; }
+    .faixa-previa { font-size:.78rem; line-height:1.35; }
+    .zap-fixo { opacity:0; pointer-events:none; transition:opacity .4s; }
+    .zap-fixo.visivel { opacity:1; pointer-events:auto; }
+    .areas-topo, .quem-grade, .passo, .perguntas-grade { grid-template-columns:1fr; }
+    .passo:nth-child(even) .passo-foto { order:0; }
+    .passos h2 { text-align:left; margin-left:0; }
+    .quem-mono { max-width:15rem; }
+    .pilha-item { height:72vh; }
+    .pilha-item figcaption { flex-direction:column; align-items:start; gap:.8rem; }
+    .pilha-item h3 { font-size:13vw; }
+    .levar-topo { flex-direction:column; align-items:start; }
+    .levar-grade { grid-template-columns:1fr 1fr; }
+    [data-mosaico] { grid-template-columns:1fr 1fr; }
+    .m4 { grid-column: 1 / -1; } .cidade-frase { grid-column:1 / -1; }
+    .m2 .moldura { margin-top:6vh; }
+    .perguntas-foto { position:relative; top:0; aspect-ratio:16/10; }
+    .rodape-grade { grid-template-columns:1fr; }
+    .zap-fixo { display:inline-flex; background:var(--tinta); color:var(--fundo); border-color:var(--tinta); box-shadow:0 8px 30px rgb(0 0 0 / .35); }
+    .contato { min-height:80vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="faixa-previa">Prévia de site feita pela <b>AlgUp Digital</b> para Advocacia Aparecida Ruziska.</div>
+
+  <header data-nav>
+    <a class="marca" href="#topo" aria-label="Início"><img src="img/logo-ar.png" alt="Monograma AR"><span>Aparecida<br>Ruziska</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a>
+      <a href="#atendimento" data-rolar>Atendimento</a>
+      <a href="#perguntas" data-rolar>Perguntas</a>
+      <a class="btn" href="https://wa.me/5511980238704?text=Ol%C3%A1%2C%20Dra.%20Aparecida.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero" data-hero>
+      <div class="hero-foto moldura" data-encolher>
+        <img src="img/hero-chave.webp" alt="Mão girando a chave na porta de uma casa" fetchpriority="high">
+      </div>
+      <div class="hero-texto">
+        <h1 data-linhas>Inventário<br>e família<br>em Guarulhos.</h1>
+        <div class="hero-lado">
+          <p data-palavras data-atraso=".3">Herança, partilha e divórcio, explicados com calma, passo a passo.</p>
+          <a class="btn cheio" href="https://wa.me/5511980238704?text=Ol%C3%A1%2C%20Dra.%20Aparecida.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-foto moldura parallax" data-parallax="10"><img src="img/manifesto.webp" alt="" loading="lazy"></div>
+      <div class="wrap">
+        <p data-acender>Quando alguém parte, a família fica com a saudade e com os papéis. Cuidamos dos papéis, para a família cuidar do resto.</p>
+      </div>
+    </section>
+
+    <section class="areas" id="areas">
+      <div class="wrap">
+        <div class="areas-topo">
+          <h2 data-linhas>Herança<br>e família.</h2>
+          <ul class="indice">
+            <li data-fluir><a href="#inventario"><span>Inventário judicial</span><small>sucessões</small></a><div class="fluir-faixa"><div>Inventário judicial</div></div></li>
+            <li data-fluir><a href="#cartorio"><span>Inventário em cartório</span><small>sucessões</small></a><div class="fluir-faixa"><div>Inventário em cartório</div></div></li>
+            <li data-fluir><a href="#partilha"><span>Partilha e testamento</span><small>sucessões</small></a><div class="fluir-faixa"><div>Partilha e testamento</div></div></li>
+            <li data-fluir><a href="#divorcio"><span>Divórcio</span><small>família</small></a><div class="fluir-faixa"><div>Divórcio</div></div></li>
+          </ul>
+        </div>
+        <div data-empilhar>
+          <figure class="pilha-item moldura quadro" id="inventario">
+            <img src="img/area-inventario.webp" alt="Pilha de papéis antigos amarrados" loading="lazy">
+            <figcaption><h3>Inventário<br>judicial</h3><p>Quando há menores, testamento ou herdeiros em desacordo.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura quadro" id="cartorio">
+            <img src="img/area-cartorio.webp" alt="Sinete de lacre sobre papel artesanal" loading="lazy">
+            <figcaption><h3>Inventário<br>em cartório</h3><p>Mais rápido, quando todos estão de acordo.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura quadro" id="partilha">
+            <img src="img/area-testamento.webp" alt="Caneta-tinteiro sobre folha em branco" loading="lazy">
+            <figcaption><h3>Partilha<br>e testamento</h3><p>Planejar hoje o que fica para quem.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura quadro" id="divorcio">
+            <img src="img/area-divorcio.webp" alt="Porta de varanda com luz de fim de tarde" loading="lazy">
+            <figcaption><h3>Divórcio</h3><p>Consensual ou não, com a partilha dos bens.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="quem">
+      <div class="wrap quem-grade">
+        <img class="quem-mono" src="img/logo-ar.png" alt="Monograma AR da Advocacia Aparecida Ruziska" loading="lazy">
+        <div>
+          <h2 data-linhas>Dra. Aparecida<br>Ruziska</h2>
+          <p>Advogada em Guarulhos. Atua em família e sucessões, com foco em inventário.</p>
+          <p>Atendimento presencial e por vídeo.</p>
+        </div>
+        <figure class="quem-foto moldura parallax quadro" data-revelar="cima" data-parallax="6"><img src="img/quem-cortina.webp" alt="Luz do sol entrando entre cortinas verdes" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="passos" id="atendimento">
+      <div class="wrap">
+        <h2 data-linhas>Como funciona o atendimento</h2>
+        <div class="passos-corpo">
+        <span class="fio" aria-hidden="true"><i data-linha-tempo></i></span>
+        <ol class="passos-lista">
+          <li class="passo">
+            <div><span class="passo-num">01</span><h3>A primeira conversa</h3><p>Pelo WhatsApp ou no escritório. Você conta o caso, sem pressa.</p></div>
+            <figure class="passo-foto moldura parallax" data-revelar="esquerda" data-parallax="6"><img src="img/passo-conversa.webp" alt="Mão assinando uma folha com caneta" loading="lazy"></figure>
+          </li>
+          <li class="passo">
+            <div><span class="passo-num">02</span><h3>O caminho, por escrito</h3><p>Cartório ou juiz, quais documentos, quanto tempo leva. Tudo explicado antes de começar.</p></div>
+            <figure class="passo-foto moldura parallax" data-revelar="direita" data-parallax="6"><img src="img/passo-caminho.webp" alt="Sala de trabalho com luz entrando pela janela" loading="lazy"></figure>
+          </li>
+          <li class="passo">
+            <div><span class="passo-num">03</span><h3>Acompanhamento até o fim</h3><p>Cada etapa avisada pelo WhatsApp, até a partilha registrada.</p></div>
+            <figure class="passo-foto moldura parallax" data-revelar="esquerda" data-parallax="6"><img src="img/passo-acompanha.webp" alt="Mão escrevendo em uma folha sobre a mesa" loading="lazy"></figure>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="levar">
+      <div class="wrap">
+        <div class="levar-topo">
+          <h2 data-linhas>Para a primeira conversa</h2>
+          <p>Não precisa ter tudo. O que tiver em mãos já ajuda.</p>
+        </div>
+        <div class="levar-grade">
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-certidoes.webp" alt="Pastas de documentos antigos empilhadas" loading="lazy"></div><figcaption>Certidões</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-escrituras.webp" alt="Chave na fechadura de uma porta branca" loading="lazy"></div><figcaption>Escrituras</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-extratos.webp" alt="Fichários cheios de papéis" loading="lazy"></div><figcaption>Extratos</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-perguntas.webp" alt="Caneta-tinteiro escrevendo em papel" loading="lazy"></div><figcaption>Dúvidas</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cidade">
+      <div class="wrap">
+        <h2 class="cidade-nome" data-texto-foto style="--foto:url(img/gru-lago.webp)">Guarulhos</h2>
+        <div data-mosaico>
+          <figure class="m1" data-velocidade="-4"><div class="moldura"><img src="img/gru-matriz-antiga.webp" alt="Fotografia histórica da Matriz de Guarulhos com carros de boi na praça" loading="lazy"></div><figcaption>A Matriz, no início do século XX.</figcaption></figure>
+          <figure class="m2" data-velocidade="6"><div class="moldura"><img src="img/gru-matriz.webp" alt="Catedral de Nossa Senhora da Conceição, em Guarulhos, hoje" loading="lazy"></div><figcaption>A mesma Matriz, hoje.</figcaption></figure>
+          <figure class="m3" data-velocidade="-2"><div class="moldura"><img src="img/gru-lago.webp" alt="Lago dos Patos, em Guarulhos" loading="lazy"></div><figcaption>Lago dos Patos.</figcaption></figure>
+          <figure class="m4" data-velocidade="3"><div class="moldura"><img src="img/gru-vista.webp" alt="Vista aérea da cidade de Guarulhos" loading="lazy"></div></figure>
+          <p class="cidade-frase">O que passa de uma geração para a outra merece cuidado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="perguntas" id="perguntas">
+      <div class="wrap perguntas-grade">
+        <figure class="perguntas-foto moldura parallax quadro" data-revelar="baixo" data-parallax="8"><img src="img/perguntas.webp" alt="Luz da janela desenhada no chão de uma sala" loading="lazy"></figure>
+        <div>
+          <h2 data-linhas>Perguntas<br>frequentes</h2>
+          <details class="pergunta"><summary>Inventário pode ser feito em cartório?</summary><div class="resposta"><div><p>Pode, quando todos os herdeiros são maiores, capazes e estão de acordo. Mesmo no cartório, a presença de advogado é obrigatória.</p></div></div></details>
+          <details class="pergunta"><summary>Existe prazo para abrir o inventário?</summary><div class="resposta"><div><p>A lei prevê dois meses a partir do falecimento. Passado o prazo, ainda é possível abrir, mas pode haver multa no imposto estadual.</p></div></div></details>
+          <details class="pergunta"><summary>O divórcio pode ser feito em cartório?</summary><div class="resposta"><div><p>Sim, quando é consensual. A partilha dos bens pode ser feita no mesmo ato.</p></div></div></details>
+          <details class="pergunta"><summary>O atendimento pode ser por vídeo?</summary><div class="resposta"><div><p>Pode. Boa parte das conversas e documentos é tratada à distância.</p></div></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" data-luz>
+      <div class="contato-foto moldura parallax" data-parallax="8"><img src="img/contato.webp" alt="Cortina iluminada pela luz da tarde" loading="lazy"></div>
+      <div class="wrap">
+        <h2 data-linhas>Vamos<br>conversar?</h2>
+        <div class="contato-linhas">
+          <a class="btn cheio" href="https://wa.me/5511980238704?text=Ol%C3%A1%2C%20Dra.%20Aparecida.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a href="tel:+5511980238704" data-rolar>(11) 98023-8704</a>
+          <a href="https://www.instagram.com/aparecidaruziska" target="_blank" rel="noopener" data-rolar>Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rodape-nome-box"><div class="rodape-nome" data-encaixar>Aparecida Ruziska</div></div>
+    <div class="rodape-grade">
+      <div>
+        <p>Advocacia Aparecida Ruziska · Guarulhos, SP · família e sucessões.</p>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      </div>
+      <div>
+        <p>WhatsApp (11) 98023-8704</p>
+        <p><a href="#" class="travado">Política de privacidade</a></p>
+      </div>
+      <div>
+        <p>Fotos: Pexels e Wikimedia Commons (CC BY-SA 3.0 e domínio público).</p>
+        <p>Prévia: AlgUp Digital.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="btn zap-fixo" href="https://wa.me/5511980238704?text=Ol%C3%A1%2C%20Dra.%20Aparecida.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="aviso" role="status" aria-live="polite">Disponível na versão oficial do site.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+  const fx = () => document.documentElement.style.setProperty('--faixa', document.querySelector('.faixa-previa').offsetHeight + 'px');
+  fx(); addEventListener('resize', fx);
+  const zap = document.querySelector('.zap-fixo');
+  const vz = () => zap.classList.toggle('visivel', scrollY > innerHeight * .8 || /estatico/.test(location.search));
+  vz(); addEventListener('scroll', vz, { passive:true });
+  document.querySelectorAll('.travado').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const t = document.querySelector('.aviso'); t.classList.add('mostra');
+    clearTimeout(window._av); window._av = setTimeout(() => t.classList.remove('mostra'), 2600);
+  }));
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
