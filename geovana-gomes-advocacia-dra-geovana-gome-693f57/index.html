@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Geovana Gomes Advocacia · Advocacia bancária em Osasco</title>
+<meta name="description" content="Advocacia bancária em Osasco, com atendimento digital para todo o Brasil. Dra. Geovana Gomes Mendes, OAB/SP 434.528.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#E6EAED; --tinta:#1B2733; --tinta-2:#56687A; --nevoa:#6E7F8E; --linha:#C3CBD2; --acento:#2F5D8A;
+  --fonte-titulo:"Gambarino", "Times New Roman", Georgia, serif;
+  --fonte-texto:"Switzer", "Helvetica Neue", Arial, sans-serif;
+  --grao:.05; --nav:64px; --faixa:29px;
+}
+body{ font-variant-numeric: oldstyle-nums; }
+.tab{ font-variant-numeric: tabular-nums lining-nums; }
+.sc{ font-variant-caps: all-small-caps; letter-spacing:.02em; }
+h1,h2{ letter-spacing:-.015em; }
+
+/* topo */
+.topo{ position:fixed; inset:0 0 auto; z-index:50; background:var(--fundo); }
+.previa{ font-size:.78rem; text-align:center; padding:6px 16px; background:var(--tinta); color:#C9D3DC; }
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:var(--nav); padding-inline:max(20px,3vw); border-bottom:1px solid var(--linha); }
+.marca{ font-family:var(--fonte-titulo); font-size:1.55rem; text-decoration:none; line-height:1; }
+.nav nav{ display:flex; gap:28px; font-size:.92rem; }
+.nav nav a{ text-decoration:none; color:var(--tinta-2); }
+.cta{ display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:0 22px; border-radius:2px; background:var(--tinta); color:var(--fundo); text-decoration:none; font-weight:500; font-size:.95rem; }
+.cta::before{ content:""; width:7px; height:7px; border-radius:50%; background:#7FA6CF; }
+.cta.claro{ background:var(--fundo); color:var(--tinta); }
+.cta.claro::before{ background:var(--acento); }
+.link{ display:inline-flex; align-items:center; min-height:48px; font-weight:500; text-decoration:none; border-bottom:1px solid currentColor; }
+
+/* esqueleto G: tela dividida */
+.dividida{ display:grid; grid-template-columns:1fr 1fr; padding-top:calc(var(--nav) + var(--faixa)); }
+.dividida .esq{ position:relative; }
+.dividida .troca-fotos{ top:calc(var(--nav) + var(--faixa)); height:calc(100vh - var(--nav) - var(--faixa)); }
+.troca-fotos > .moldura > img{ width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+.troca-fotos figcaption{ position:absolute; left:20px; bottom:16px; color:#fff; font-size:.82rem; text-shadow:0 1px 8px rgb(0 0 0 / .5); }
+.dir > article{ min-height:calc(100vh - var(--nav) - var(--faixa)); padding:clamp(48px,9vh,120px) clamp(24px,5vw,96px); display:flex; flex-direction:column; justify-content:center; gap:28px; border-bottom:1px solid var(--linha); }
+.dir > article:last-child{ border-bottom:0; }
+h1{ font-size:clamp(3rem,6.4vw,7.6rem); line-height:.96; }
+h2{ font-size:clamp(2.4rem,4.4vw,5.2rem); line-height:.98; }
+.apoio{ font-size:clamp(1.05rem,1.3vw,1.25rem); max-width:36ch; color:var(--tinta-2); }
+.acoes{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; }
+.assina{ font-size:.9rem; color:var(--tinta-2); }
+.hero{ justify-content:flex-end !important; }
+
+/* áreas como lançamentos de extrato */
+.extrato{ list-style:none; margin:0; padding:0; border-top:1px solid var(--tinta); }
+.extrato li{ border-bottom:1px solid var(--linha); }
+.extrato a, .fluir-faixa > div{ display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:baseline; padding:15px 4px; text-decoration:none; }
+.extrato b{ font-family:var(--fonte-titulo); font-weight:400; font-size:clamp(1.35rem,1.8vw,1.75rem); line-height:1.1; }
+.extrato span{ font-size:.86rem; color:var(--tinta-2); text-align:right; }
+.fluir-faixa{ background:var(--tinta); }
+.fluir-faixa span{ color:#AFC2D4; }
+.endereco{ font-size:1.05rem; line-height:1.5; }
+
+/* passos com linha do tempo */
+.passos{ position:relative; list-style:none; margin:0; padding:0 0 0 34px; display:grid; gap:26px; }
+.passos::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--linha); }
+.passos .fio{ position:absolute; left:5px; top:6px; bottom:6px; width:3px; background:var(--acento); }
+.passos li{ position:relative; }
+.passos li::before{ content:""; position:absolute; left:-33px; top:.45em; width:11px; height:11px; border-radius:50%; background:var(--fundo); border:1px solid var(--tinta); }
+.passos em{ font-style:normal; font-size:.82rem; color:var(--tinta-2); display:block; }
+.passos strong{ font-family:var(--fonte-titulo); font-weight:400; font-size:clamp(1.45rem,2vw,1.9rem); line-height:1.1; }
+
+/* manifesto sobre vídeo */
+.manifesto{ position:relative; min-height:110vh; display:grid; align-items:center; color:#EEF2F5; background:#121A22; overflow:hidden; }
+.manifesto video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.42; }
+.manifesto p{ position:relative; font-family:var(--fonte-titulo); font-size:clamp(2.2rem,5vw,5.6rem); line-height:1.02; max-width:17ch; padding:18vh max(20px,6vw); }
+
+/* documentos */
+.docs{ padding:clamp(96px,16vh,200px) max(20px,4vw) clamp(80px,12vh,140px); }
+.docs-topo{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:end; margin-bottom:56px; }
+.docs-topo p{ color:var(--tinta-2); max-width:34ch; justify-self:end; }
+.docs-grade{ display:grid; grid-template-columns:5fr 3fr 4fr 3fr; gap:16px; align-items:start; }
+.docs-grade figure{ margin:0; }
+.docs-grade .moldura{ border-radius:2px; }
+.docs-grade figure:nth-child(1) .moldura{ aspect-ratio:4/5; }
+.docs-grade figure:nth-child(2){ margin-top:22vh; } .docs-grade figure:nth-child(2) .moldura{ aspect-ratio:3/4; }
+.docs-grade figure:nth-child(3){ margin-top:8vh; } .docs-grade figure:nth-child(3) .moldura{ aspect-ratio:1/1; }
+.docs-grade figure:nth-child(4){ margin-top:30vh; } .docs-grade figure:nth-child(4) .moldura{ aspect-ratio:3/4; }
+.docs-grade figcaption{ padding-top:12px; font-size:.98rem; line-height:1.35; }
+
+/* galeria em mosaico */
+.galeria{ padding:clamp(64px,10vh,120px) max(20px,4vw) clamp(120px,20vh,240px); }
+.galeria h2{ margin-bottom:40px; max-width:12ch; }
+[data-mosaico]{ grid-template-columns:repeat(12,1fr); --mosaico-gap:14px; }
+[data-mosaico] figure{ position:relative; }
+[data-mosaico] figure:nth-child(1){ grid-column:1/6; aspect-ratio:4/5; }
+[data-mosaico] figure:nth-child(2){ grid-column:6/13; aspect-ratio:16/10; }
+[data-mosaico] figure:nth-child(3){ grid-column:2/5; aspect-ratio:3/4; }
+[data-mosaico] figure:nth-child(4){ grid-column:6/10; aspect-ratio:4/3; }
+[data-mosaico] figcaption{ position:absolute; left:14px; bottom:10px; color:#fff; font-size:.82rem; text-shadow:0 1px 8px rgb(0 0 0 / .55); }
+
+/* perguntas */
+.faq{ display:grid; grid-template-columns:4fr 6fr; gap:clamp(32px,6vw,110px); padding:clamp(80px,12vh,150px) max(20px,4vw); border-top:1px solid var(--linha); }
+.faq .moldura{ aspect-ratio:3/4; }
+.faq h2{ margin-bottom:32px; }
+.pergunta{ border-bottom:1px solid var(--linha); }
+.pergunta summary{ display:flex; justify-content:space-between; gap:20px; padding:22px 0; font-family:var(--fonte-titulo); font-size:clamp(1.3rem,1.8vw,1.7rem); line-height:1.15; }
+.pergunta summary::after{ content:"+"; font-family:var(--fonte-texto); color:var(--acento); transition:transform .5s; }
+.pergunta[open] summary::after{ transform:rotate(45deg); }
+.pergunta p{ padding-bottom:22px; color:var(--tinta-2); max-width:52ch; }
+
+/* contato em círculo */
+.contato{ position:relative; min-height:100vh; display:grid; align-items:end; color:#EEF2F5; background:var(--tinta); --luz:rgb(127 166 207 / .14); }
+.contato .fundo-foto{ position:absolute; inset:0; }
+.contato .fundo-foto img{ width:100%; height:100%; object-fit:cover; opacity:.32; }
+.contato .miolo{ position:relative; display:grid; grid-template-columns:7fr 5fr; gap:48px; align-items:end; padding:22vh max(20px,4vw) 12vh; }
+.contato h2{ font-size:clamp(3rem,7vw,8.4rem); }
+.contato dl{ margin:0; display:grid; gap:18px; font-size:1.02rem; }
+.contato dt{ font-size:.82rem; color:#A9B8C6; }
+.contato dd{ margin:0; }
+.contato a{ text-decoration:none; }
+.contato .acoes{ margin-top:36px; }
+
+/* rodapé */
+footer{ padding:clamp(72px,10vh,120px) max(20px,4vw) 40px; }
+.rod-nome{ font-family:var(--fonte-titulo); color:var(--tinta); }
+.rod-grade{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px; margin-top:44px; padding-top:28px; border-top:1px solid var(--tinta); font-size:.9rem; color:var(--tinta-2); }
+.rod-grade p + p{ margin-top:10px; }
+.rod-grade strong{ color:var(--tinta); font-weight:500; }
+.legal{ margin-top:36px; font-size:.8rem; color:var(--tinta-2); max-width:90ch; }
+.legal p + p{ margin-top:8px; }
+footer details summary{ cursor:pointer; text-decoration:underline; display:inline; }
+.zap-fixo{ display:none; }
+
+@media (max-width: 560px){ :root{ --faixa:46px; } }
+@media (max-width: 900px){
+  .nav nav{ display:none; }
+  .nav .cta{ display:none; }
+  .dividida{ grid-template-columns:1fr; }
+  .dividida .esq{ position:sticky; top:0; z-index:2; height:46vh; }
+  .dividida .troca-fotos{ position:relative; top:0; height:46vh; }
+  .dir{ position:relative; z-index:1; }
+  .dir > article{ min-height:auto; padding:56px 20px 64px; }
+  .hero{ min-height:auto !important; }
+  h1{ font-size:clamp(2.9rem,13vw,4.2rem); }
+  h2{ font-size:clamp(2.3rem,10.5vw,3.4rem); }
+  .extrato a, .fluir-faixa > div{ grid-template-columns:1fr; }
+  .extrato span{ text-align:left; }
+  .docs-topo{ grid-template-columns:1fr; }
+  .docs-topo p{ justify-self:start; }
+  .docs-grade{ grid-template-columns:1fr 1fr; }
+  .docs-grade figure:nth-child(n){ margin-top:0; }
+  .docs-grade figure:nth-child(even){ margin-top:56px; }
+  [data-mosaico]{ grid-template-columns:repeat(6,1fr); }
+  [data-mosaico] figure:nth-child(1){ grid-column:1/5; }
+  [data-mosaico] figure:nth-child(2){ grid-column:1/7; }
+  [data-mosaico] figure:nth-child(3){ grid-column:1/4; }
+  [data-mosaico] figure:nth-child(4){ grid-column:3/7; }
+  .faq{ grid-template-columns:1fr; }
+  .faq .moldura{ aspect-ratio:16/10; }
+  .contato .miolo{ grid-template-columns:1fr; padding:18vh 20px 12vh; }
+  .rod-grade{ grid-template-columns:1fr; }
+  .zap-fixo{ display:inline-flex; }
+  .manifesto p{ padding:14vh 20px; }
+}
+.is-estatico .dividida .esq{ position:relative; top:0; }
+</style>
+</head>
+<body>
+<header class="topo" data-nav>
+  <p class="previa">Prévia de site feita pela AlgUp Digital para Geovana Gomes Advocacia.</p>
+  <div class="nav">
+    <a class="marca" href="#inicio">Geovana Gomes</a>
+    <nav aria-label="Seções">
+      <a href="#atuacao" data-rolar>Atuação</a>
+      <a href="#quem" data-rolar>Quem atende</a>
+      <a href="#atendimento" data-rolar>Atendimento</a>
+      <a href="#contato" data-rolar>Contato</a>
+    </nav>
+    <a class="cta" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20Dra.%20Geovana.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <section class="dividida" data-troca id="inicio">
+    <div class="esq">
+      <div class="troca-fotos">
+        <div class="moldura" data-passo="0" data-fatias="7"><img src="img/geovana-em-pe.webp" alt="Dra. Geovana Gomes Mendes no escritório, de camisa branca" fetchpriority="high"></div>
+        <figure class="moldura" data-passo="1" style="margin:0"><img src="img/osasco-horizonte.webp" alt="Vista de Osasco do alto, com prédios e serra ao fundo" loading="lazy"><figcaption>Osasco</figcaption></figure>
+        <div class="moldura" data-passo="2"><img src="img/maquininha.webp" alt="Mão aproximando cartão de uma maquininha" loading="lazy"></div>
+        <div class="moldura" data-passo="3"><img src="img/geovana-sentada.webp" alt="Dra. Geovana Gomes Mendes sorrindo no escritório" loading="lazy"></div>
+        <div class="moldura" data-passo="4"><img src="img/assinatura.webp" alt="Caneta assinando uma folha" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dir">
+      <article class="hero" data-hero data-passo="0">
+        <h1 data-linhas>Advocacia bancária<br>em Osasco,<br>para todo o Brasil.</h1>
+        <p class="apoio" data-palavras>Para empresas e pessoas em conflito com bancos: dívidas, bloqueios, cobranças e fraudes.</p>
+        <div class="acoes">
+          <a class="cta" data-magnetico href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20Dra.%20Geovana.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="link" href="tel:+5511962826161" data-rolar>Ligar para o escritório</a>
+        </div>
+        <p class="assina">Dra. Geovana Gomes Mendes, <span class="sc">OAB</span>/SP <span class="tab">434.528</span></p>
+      </article>
+
+      <article data-passo="1">
+        <h2 data-linhas>Centro de Osasco,<br>Torre 2.</h2>
+        <p class="endereco tab">Av. Hilário Pereira de Souza, 406<br>Conjunto 2608, Centro, Osasco/SP</p>
+        <p class="apoio">Atendimento digital, com atuação em todo o país.</p>
+      </article>
+
+      <article id="atuacao" data-passo="2">
+        <h2 data-linhas>Onde atuamos</h2>
+        <ul class="extrato">
+          <li data-fluir><a href="#contato"><b>Consumidor bancário</b><span>juros, tarifas e contratos</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Consumidor bancário</b><span>juros, tarifas e contratos</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Fraudes bancárias</b><span>golpe do <span class="sc">PIX</span>, conta invadida</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Fraudes bancárias</b><span>golpe do PIX, conta invadida</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Busca e apreensão</b><span>defesa do veículo financiado</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Busca e apreensão</b><span>defesa do veículo financiado</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Execução de título extrajudicial</b><span>defesa na cobrança</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Execução de título extrajudicial</b><span>defesa na cobrança</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Superendividamento</b><span>reorganizar as dívidas</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Superendividamento</b><span>reorganizar as dívidas</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Negativação indevida</b><span>nome no cadastro sem razão</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Negativação indevida</b><span>nome no cadastro sem razão</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Contestação de chargeback</b><span>compra contestada no cartão</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Contestação de chargeback</b><span>compra contestada no cartão</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Danos morais</b><span>quando a falha do banco pesa</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Danos morais</b><span>quando a falha do banco pesa</span></div></div></li>
+        </ul>
+      </article>
+
+      <article id="quem" data-passo="3">
+        <h2 data-linhas>Geovana<br>Gomes Mendes</h2>
+        <p class="tab"><span class="sc">OAB</span>/SP <span class="tab">434.528</span></p>
+        <p class="apoio">Sócia fundadora. Advogada há mais de seis anos.</p>
+        <a class="link" href="#contato" data-rolar>Falar com a Dra. Geovana</a>
+      </article>
+
+      <article id="atendimento" data-passo="4">
+        <h2 data-linhas>Como funciona</h2>
+        <ol class="passos">
+          <span class="fio" data-linha-tempo aria-hidden="true"></span>
+          <li><em>Passo 1</em><strong>Você conta o caso pelo WhatsApp.</strong></li>
+          <li><em>Passo 2</em><strong>Análise do contrato e dos extratos.</strong></li>
+          <li><em>Passo 3</em><strong>Estratégia definida e notícia de cada etapa.</strong></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Manifesto">
+    <video src="img/farois.mp4" poster="img/video-poster.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <p data-acender>O banco tem contrato, sistema e departamento jurídico. Do seu lado, alguém lê cada linha com você.</p>
+  </section>
+
+  <section class="docs" aria-labelledby="docs-t">
+    <div class="docs-topo">
+      <h2 id="docs-t" data-linhas>Para a primeira<br>conversa</h2>
+      <p>Separe o que tiver. O que faltar, a gente pede depois.</p>
+    </div>
+    <div class="docs-grade">
+      <figure><div class="moldura parallax" data-revelar="baixo" data-parallax="6" data-inclinar><img src="img/contratos.webp" alt="Pilha de contratos sobre a mesa" loading="lazy"></div><figcaption>Contrato com o banco ou a financeira</figcaption></figure>
+      <figure><div class="moldura parallax" data-revelar="cima" data-parallax="8" data-inclinar><img src="img/extratos.webp" alt="Folhas de extratos empilhadas" loading="lazy"></div><figcaption>Extratos e faturas do período</figcaption></figure>
+      <figure><div class="moldura parallax" data-revelar="esquerda" data-parallax="6" data-inclinar><img src="img/cartao.webp" alt="Pagamento com cartão na maquininha" loading="lazy"></div><figcaption>Comprovantes, prints e boletim de ocorrência</figcaption></figure>
+      <figure><div class="moldura parallax" data-revelar="baixo" data-parallax="8" data-inclinar><img src="img/notebook.webp" alt="Caderno e notebook sobre mesa escura" loading="lazy"></div><figcaption>Cartas, e-mails e notificações recebidas</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="galeria" aria-labelledby="gal-t">
+    <h2 id="gal-t" data-linhas>O escritório<br>e a cidade</h2>
+    <div data-mosaico>
+      <figure class="moldura" data-velocidade="-5"><img src="img/escritorio.webp" alt="Mesa do escritório com notebook e pastas azuis" loading="lazy"><figcaption>O escritório</figcaption></figure>
+      <figure class="moldura" data-velocidade="4"><img src="img/osasco-avenida.webp" alt="Avenida de Osasco ao entardecer" loading="lazy"><figcaption>Osasco</figcaption></figure>
+      <figure class="moldura" data-velocidade="-8"><img src="img/torre-noite.webp" alt="Prédios iluminados à noite" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="6"><img src="img/porta-cartao.webp" alt="Duas mãos trocando um cartão diante de uma porta" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-t">
+    <div class="moldura parallax" data-revelar="direita" data-parallax="8"><img src="img/cafe-bloco.webp" alt="Xícara de café, bloco de notas e caneta sobre a mesa" loading="lazy"></div>
+    <div>
+      <h2 id="faq-t" data-linhas>Perguntas<br>frequentes</h2>
+      <details class="pergunta"><summary>O banco bloqueou a conta da empresa. E agora?</summary><div class="resposta"><div><p>Guarde os extratos e o aviso do bloqueio e fale com a advogada logo. O caminho depende do contrato e do motivo.</p></div></div></details>
+      <details class="pergunta"><summary><span>Caí no golpe do <span class="sc">PIX</span>. Por onde começo?</span></summary><div class="resposta"><div><p>Registre o boletim de ocorrência, avise o banco pelo canal oficial e guarde todos os prints e comprovantes.</p></div></div></details>
+      <details class="pergunta"><summary>Recebi aviso de busca e apreensão do carro.</summary><div class="resposta"><div><p>Não deixe o prazo correr. Traga o contrato do financiamento e a notificação para a primeira conversa.</p></div></div></details>
+      <details class="pergunta"><summary>Vocês atendem fora de Osasco?</summary><div class="resposta"><div><p>Sim. O atendimento é digital e a atuação vale para todo o território nacional.</p></div></div></details>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-cortina data-luz aria-labelledby="ct-t">
+    <div class="fundo-foto"><img src="img/osasco-alto.webp" alt="" loading="lazy"></div>
+    <div class="miolo">
+      <div>
+        <h2 id="ct-t" data-linhas>Fale com<br>o escritório.</h2>
+        <div class="acoes">
+          <a class="cta claro" data-magnetico href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20Dra.%20Geovana.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Hil%C3%A1rio%20Pereira%20de%20Souza%2C%20406%2C%20Osasco%20SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Telefone e WhatsApp</dt><dd class="tab"><a href="tel:+5511962826161">(11) 96282-6161</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:contato@geovanagomes.com">contato@geovanagomes.com</a></dd></div>
+        <div><dt>Endereço</dt><dd class="tab">Av. Hilário Pereira de Souza, 406, Torre 2, conjunto 2608, Centro, Osasco/SP, 06010-170</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rod-nome" data-encaixar>Geovana Gomes Advocacia</div>
+  <div class="rod-grade">
+    <div>
+      <p><strong>Dra. Geovana Gomes Mendes</strong>, <span class="sc">OAB</span>/SP <span class="tab">434.528</span></p>
+      <p class="tab">Av. Hilário Pereira de Souza, 406, Torre 2, conjunto 2608, Centro, Osasco/SP, 06010-170</p>
+    </div>
+    <div>
+      <p class="tab">(11) 96282-6161</p>
+      <p>contato@geovanagomes.com</p>
+    </div>
+    <div>
+      <p>Atendimento digital em todo o Brasil</p>
+      <p><a href="#inicio" data-rolar>Voltar ao topo</a></p>
+    </div>
+  </div>
+  <div class="legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos. Na dúvida, ligue para (11) 96282-6161.</p>
+    <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao seu contato e tratados com sigilo, conforme a LGPD.</p></details>
+    <p>Fotos: Pexels; Osasco por Carlos Ebert (CC BY 2.0) e Valtair Gomes (CC BY-SA 3.0), via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20Dra.%20Geovana.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
