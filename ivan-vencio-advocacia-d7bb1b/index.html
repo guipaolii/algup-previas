@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ivan Vencio Advocacia · Direito do trabalho em Sumaré</title>
+<meta name="description" content="Advocacia trabalhista no Centro de Sumaré desde 2001, para trabalhadores e empresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#1A1512; --fundo-2:#221C18; --tinta:#EAE3DA; --tinta-2:#9A8E82; --linha:#3A312B; --acento:#C9A66B;
+  --fonte-titulo:"Young Serif", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06; --corpo:1.0625rem;
+}
+body{font-variant-numeric:oldstyle-nums}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+figure{margin:0}
+img{background:#2a231f}
+.v{display:inline-block;width:.62em;height:.5em;background:var(--acento);clip-path:polygon(0 0,22% 0,50% 64%,78% 0,100% 0,50% 100%);vertical-align:.12em}
+
+/* faixa da prévia */
+.previa{position:relative;z-index:70;background:var(--acento);color:#1A1512;font-size:.82rem;font-weight:500;text-align:center;padding:.45rem 1rem}
+
+/* nav */
+[data-nav]{top:0;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.1rem max(20px,4vw);margin-top:32px}
+[data-nav].nav-solida{background:rgb(26 21 18 / .92);backdrop-filter:none;margin-top:0}
+[data-nav] .marca img{height:38px;width:auto;background:none}
+[data-nav] nav{display:flex;gap:2rem;font-size:.95rem}
+[data-nav] nav a{text-decoration:none;color:var(--tinta-2)}
+[data-nav] nav a:hover{color:var(--tinta)}
+.botao{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.8rem 1.4rem;border-radius:2px;text-decoration:none;font-weight:500}
+.botao-ouro{background:var(--acento);color:#1A1512}
+.botao-linha{border:1px solid var(--linha);color:var(--tinta)}
+.botao-linha:hover{border-color:var(--acento)}
+
+/* hero J */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:110px;padding-bottom:3vh;gap:3vh;overflow:hidden}
+.esteira .faixa-trilho{--faixa-gap:12px}
+.esteira figure{height:clamp(120px,19vh,210px);border-radius:3px;overflow:hidden}
+.esteira figure:nth-child(odd){aspect-ratio:4/3}
+.esteira figure:nth-child(even){aspect-ratio:3/4}
+.esteira figure:nth-child(3n){aspect-ratio:16/9}
+.esteira img{width:100%;height:100%;object-fit:cover}
+.esteira-de-cima{margin-left:-6vw}
+.hero-meio{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:3rem}
+.hero h1{font-size:clamp(2.8rem,6.6vw,7.4rem);letter-spacing:-.02em;line-height:1}
+.hero-apoio{display:grid;gap:1.6rem;max-width:30ch;padding-bottom:.6rem}
+.hero-apoio p{color:var(--tinta-2);font-size:1.15rem;line-height:1.45}
+
+/* fábrica que encolhe + manifesto */
+.fabrica{position:relative}
+.fabrica .tela{height:100vh;clip-path:inset(0)}
+.fabrica .tela img{width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.manifesto{padding:clamp(96px,14vw,200px) 0 clamp(96px,12vw,170px)}
+.manifesto p{font-family:var(--fonte-titulo);font-size:clamp(1.9rem,3.9vw,4rem);line-height:1.14;max-width:22ch;letter-spacing:-.01em}
+.manifesto .wrap{display:grid;grid-template-columns:1fr 3fr;gap:2rem}
+.manifesto .desde{color:var(--acento);font-size:1rem;padding-top:1rem}
+
+/* áreas: pilha */
+.areas{padding:clamp(80px,10vw,140px) 0 0}
+.titulo-secao{font-size:clamp(2.4rem,5.6vw,6rem);letter-spacing:-.02em;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.areas [data-empilhar]{padding-bottom:10vh}
+.pilha-item{border-radius:4px;background:var(--fundo-2)}
+.pilha-item img{filter:brightness(.7)}
+.pilha-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;background:linear-gradient(transparent,rgb(26 21 18 / .85))}
+.pilha-item h3{font-size:clamp(2rem,4.8vw,5rem);letter-spacing:-.015em;max-width:14ch}
+.pilha-item p{color:var(--tinta);max-width:28ch;font-size:1.05rem}
+.pilha-item::after{content:"";position:absolute;top:0;right:clamp(24px,4vw,56px);width:clamp(46px,5vw,72px);height:clamp(38px,4vw,58px);background:var(--acento);clip-path:polygon(0 0,22% 0,50% 64%,78% 0,100% 0,50% 100%)}
+
+.tambem{padding:clamp(40px,6vw,90px) 0 clamp(96px,12vw,180px)}
+.tambem-grade{display:grid;grid-template-columns:1fr 2.2fr;gap:2rem}
+.tambem h3{font-family:var(--fonte-texto);font-weight:500;font-size:1rem;color:var(--tinta-2)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista li a,.lista .fluir-faixa div{display:flex;align-items:center;gap:1rem;padding:1.05rem 0;text-decoration:none;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,2.2vw,2rem)}
+.lista .fluir-faixa{background:var(--acento);color:#1A1512}
+.lista .fluir-faixa div{padding-left:1.2rem}
+.lista li a .v{width:.5em;height:.4em}
+
+/* quem atende */
+.quem{background:var(--fundo-2);padding:clamp(110px,13vw,210px) 0}
+.quem .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,7rem);align-items:center}
+.retrato{aspect-ratio:4/5;border-radius:3px;margin-left:calc(-1 * max(20px,4vw))}
+.retrato img{object-position:50% 20%}
+.quem h2{font-size:clamp(3rem,7vw,7.5rem);letter-spacing:-.02em;margin-bottom:1.5rem}
+.quem .oab{font-size:1.3rem;color:var(--acento);margin-bottom:2.2rem}
+.fatos{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;color:var(--tinta-2);font-size:1.1rem;max-width:34ch}
+.fatos li{display:flex;gap:.8rem;align-items:baseline}
+.fatos .v{flex:none;width:.55em;height:.45em}
+
+/* atendimento */
+.atendimento{padding:clamp(96px,11vw,160px) 0}
+.atend-grade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.escada{aspect-ratio:3/4;border-radius:3px}
+.passos{list-style:none;padding:0;margin:0;position:relative;display:grid;gap:3.2rem;padding-left:2.4rem}
+.passos::before{content:"";position:absolute;left:6px;top:.5rem;bottom:.5rem;width:1px;background:var(--linha)}
+.passos .fio{position:absolute;left:6px;top:.5rem;bottom:.5rem;width:1px;background:var(--acento)}
+.passos li{position:relative}
+.passos li::before{content:"";position:absolute;left:calc(-2.4rem + 1px);top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--fundo);border:1px solid var(--acento)}
+.passos span{display:block;color:var(--acento);font-size:.95rem;margin-bottom:.4rem;font-variant-numeric:tabular-nums}
+.passos h3{font-size:clamp(1.6rem,2.6vw,2.4rem);margin-bottom:.5rem}
+.passos p{color:var(--tinta-2);max-width:34ch}
+.levar{margin-top:clamp(80px,10vw,150px);display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.levar figure{aspect-ratio:16/10;border-radius:3px}
+.levar h3{font-size:clamp(2rem,3.6vw,3.4rem);margin-bottom:1.6rem}
+.levar ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.levar li{padding:.75rem 0;border-bottom:1px solid var(--linha);display:flex;gap:.8rem;align-items:baseline}
+.levar li .v{flex:none;width:.5em;height:.4em}
+
+/* mosaico de Sumaré */
+.cidade{padding:clamp(120px,14vw,240px) 0 clamp(110px,12vw,200px);background:var(--fundo-2);overflow:hidden}
+.cidade .wrap{display:grid;grid-template-columns:4fr 7fr;gap:clamp(2rem,5vw,6rem);align-items:start}
+.cidade h2{font-size:clamp(3rem,7vw,7.5rem);letter-spacing:-.02em;margin-bottom:1.6rem}
+.cidade address{font-style:normal;color:var(--tinta-2);font-size:1.2rem;line-height:1.5;margin-bottom:2rem}
+.cidade .texto{position:sticky;top:18vh}
+.mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,17vw,260px);--mosaico-gap:14px}
+.mosaico figure{border-radius:3px;overflow:hidden;position:relative}
+.mosaico figure img{width:100%;height:100%;object-fit:cover}
+.mosaico .alta{grid-row:span 2}
+.mosaico figcaption{position:absolute;left:12px;bottom:10px;font-size:.85rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .7)}
+
+/* perguntas */
+.perguntas{padding:clamp(96px,11vw,170px) 0}
+.perg-grade{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,7rem);align-items:start}
+.sentado{aspect-ratio:1/1;border-radius:3px}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1.4rem 0;font-family:var(--fonte-titulo);font-size:clamp(1.25rem,2vw,1.7rem);min-height:48px}
+.pergunta summary::after{content:"";flex:none;width:14px;height:11px;background:var(--acento);clip-path:polygon(0 0,22% 0,50% 64%,78% 0,100% 0,50% 100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(180deg)}
+.pergunta .resposta p{color:var(--tinta-2);padding-bottom:1.4rem;max-width:52ch}
+.contato-linha{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem}
+
+/* rodapé */
+footer{border-top:1px solid var(--linha);padding:clamp(80px,9vw,130px) max(20px,4vw) 2.5rem;--luz:rgb(201 166 107 / .10)}
+.rodape-topo{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:clamp(3rem,6vw,5rem);font-size:1rem}
+.rodape-topo h4{font-family:var(--fonte-texto);font-weight:500;color:var(--tinta-2);font-size:.95rem;margin-bottom:.7rem}
+.rodape-topo a{text-decoration:none}
+.rodape-topo p{line-height:1.7}
+.nome-grande{font-family:var(--fonte-titulo);color:var(--tinta);letter-spacing:-.02em}
+.legal{display:grid;gap:.4rem;color:var(--tinta-2);font-size:.85rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--linha)}
+.legal a{color:var(--tinta-2)}
+
+.zap-fixo{display:none}
+
+@media (max-width:860px){
+  [data-nav] nav{display:none}
+  [data-nav] .botao{display:none}
+  [data-nav] .marca img{height:32px}
+  .previa{font-size:.72rem;padding:.4rem .8rem;line-height:1.35}
+  [data-nav]{margin-top:44px;padding-top:.8rem;padding-bottom:.8rem}
+  .hero{padding-top:100px;gap:4vh;min-height:auto}
+  .hero-meio{grid-template-columns:1fr;gap:1.6rem}
+  .hero h1{font-size:12.6vw}
+  .esteira figure{height:120px}
+  .fabrica .tela{height:70vh}
+  .manifesto .wrap{grid-template-columns:1fr}
+  .manifesto p{font-size:1.85rem}
+  .pilha-item figcaption{grid-template-columns:1fr;gap:.6rem}
+  .tambem-grade,.quem .wrap,.atend-grade,.levar,.cidade .wrap,.perg-grade,.rodape-topo{grid-template-columns:1fr}
+  .retrato{margin-left:0}
+  .escada{aspect-ratio:16/10}
+  .cidade .texto{position:static}
+  .mosaico{grid-auto-rows:44vw}
+  .sentado{aspect-ratio:4/3}
+  .sentado img{object-position:50% 25%}
+  .zap-fixo{display:inline-flex;box-shadow:0 6px 24px rgb(0 0 0 / .4)}
+  footer{padding-bottom:6rem}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de site feita pela AlgUp Digital para Ivan Vencio Advocacia.</div>
+
+<header data-nav>
+  <a class="marca" href="#topo" aria-label="Ivan Vencio Advocacia, início"><img src="img/logo.webp" alt="Ivan Vencio Advocacia" width="1024" height="478"></a>
+  <nav aria-label="Seções">
+    <a href="#areas" data-rolar>Áreas</a>
+    <a href="#atendimento" data-rolar>Atendimento</a>
+    <a href="#escritorio" data-rolar>Escritório</a>
+    <a href="#contato" data-rolar>Contato</a>
+  </nav>
+  <a class="botao botao-linha" href="https://wa.me/5519991045199?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <div class="esteira esteira-de-cima" data-faixa-fotos="-22">
+      <div class="faixa-trilho">
+        <figure><img src="img/f-galpao.webp" alt="Corredor de um galpão industrial com caixas e máquinas" fetchpriority="high"></figure>
+        <figure><img src="img/f-maos.webp" alt="Mãos de um trabalhador segurando uma ferramenta"></figure>
+        <figure><img src="img/f-pastas.webp" alt="Pilha de pastas de documentos antigas"></figure>
+        <figure><img src="img/f-motor.webp" alt="Mãos ajustando as peças de um motor"></figure>
+        <figure aria-hidden="true"><img src="img/f-estoque.webp" alt=""></figure>
+        <figure aria-hidden="true"><img src="img/f-galpao.webp" alt=""></figure>
+        <figure aria-hidden="true"><img src="img/f-maos.webp" alt=""></figure>
+        <figure aria-hidden="true"><img src="img/f-pastas.webp" alt=""></figure>
+      </div>
+    </div>
+    <div class="wrap hero-meio">
+      <h1 data-linhas>Advocacia trabalhista<br>no Centro de Sumaré.</h1>
+      <div class="hero-apoio">
+        <p data-palavras data-atraso=".3">Desde 2001, para trabalhadores e empresas de Sumaré e região.</p>
+        <div><a class="botao botao-ouro" href="https://wa.me/5519991045199?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="esteira" data-faixa-fotos="22">
+      <div class="faixa-trilho">
+        <figure><img src="img/f-estoque.webp" alt="Corredor de estoque com prateleiras altas"></figure>
+        <figure><img src="img/f-luva.webp" alt="Mão com luva de trabalho montando uma estrutura" loading="lazy"></figure>
+        <figure><img src="img/f-papeis.webp" alt="Papéis antigos empilhados" loading="lazy"></figure>
+        <figure aria-hidden="true"><img src="img/f-motor.webp" alt="" loading="lazy"></figure>
+        <figure aria-hidden="true"><img src="img/f-maos.webp" alt="" loading="lazy"></figure>
+        <figure aria-hidden="true"><img src="img/f-estoque.webp" alt="" loading="lazy"></figure>
+        <figure aria-hidden="true"><img src="img/f-luva.webp" alt="" loading="lazy"></figure>
+        <figure aria-hidden="true"><img src="img/f-papeis.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="fabrica" aria-label="Como o escritório trabalha">
+    <div class="tela" data-encolher><img src="img/f-fabrica.webp" alt="Chão de fábrica amplo e iluminado" loading="lazy"></div>
+    <div class="manifesto">
+      <div class="wrap">
+        <p class="desde"><span class="v"></span>&nbsp; Desde 2001</p>
+        <p data-acender>Cada caso começa do mesmo jeito: os documentos lidos com cuidado antes de qualquer medida, e retorno pessoal a cada fase do processo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <h2 class="titulo-secao" data-linhas>Direito do trabalho,<br>do contrato à rescisão.</h2>
+      <div data-empilhar>
+        <figure class="pilha-item moldura"><img src="img/a-rescisao.webp" alt="Pilha de papéis e óculos sobre a mesa" loading="lazy">
+          <figcaption><h3>Rescisão e verbas rescisórias</h3><p>Conferência do termo, das guias e dos valores.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/a-jornada.webp" alt="Galpão de logística com trabalhadores ao fundo" loading="lazy">
+          <figcaption><h3>Horas extras e banco de horas</h3><p>Jornada, intervalo e descanso semanal.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/a-acidente.webp" alt="Trabalhador de capacete caminhando em área de obra" loading="lazy">
+          <figcaption><h3>Acidente de trabalho e doença ocupacional</h3><p>Afastamento, estabilidade e documentos médicos.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/a-vinculo.webp" alt="Caneta assinando uma folha em branco" loading="lazy">
+          <figcaption><h3>Reconhecimento de vínculo</h3><p>Trabalho sem registro na carteira.</p></figcaption></figure>
+        <figure class="pilha-item moldura"><img src="img/a-empresas.webp" alt="Mão escrevendo com caneta sobre um contrato" loading="lazy">
+          <figcaption><h3>Consultoria para empresas</h3><p>Contratos, auditorias e prevenção de reclamações.</p></figcaption></figure>
+      </div>
+    </div>
+    <div class="tambem">
+      <div class="wrap tambem-grade">
+        <h3>Também</h3>
+        <ul class="lista">
+          <li data-fluir><a href="#contato"><span class="v"></span>Assédio moral e sexual no trabalho</a><div class="fluir-faixa"><div>Assédio moral e sexual no trabalho</div></div></li>
+          <li data-fluir><a href="#contato"><span class="v"></span>Férias, 13º salário e <span class="sc">FGTS</span></a><div class="fluir-faixa"><div>Férias, 13º salário e FGTS</div></div></li>
+          <li data-fluir><a href="#contato"><span class="v"></span>Estabilidade provisória e licenças</a><div class="fluir-faixa"><div>Estabilidade provisória e licenças</div></div></li>
+          <li data-fluir><a href="#contato"><span class="v"></span>Acordos extrajudiciais</a><div class="fluir-faixa"><div>Acordos extrajudiciais</div></div></li>
+          <li data-fluir><a href="#contato"><span class="v"></span>Ações coletivas e sindicais</a><div class="fluir-faixa"><div>Ações coletivas e sindicais</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="quem" aria-label="Quem atende">
+    <div class="wrap">
+      <figure class="retrato moldura" data-fatias="7" data-inclinar><img src="img/ivan-em-pe.webp" alt="Retrato do advogado Ivan Vencio, de terno escuro" loading="lazy"></figure>
+      <div>
+        <h2 data-linhas>Ivan<br>Vencio</h2>
+        <p class="oab"><span class="sc">OAB</span>/<span class="sc">SP</span> 183.870</p>
+        <ul class="fatos">
+          <li><span class="v"></span>Formado em 2000. Direito do trabalho desde 2001.</li>
+          <li><span class="v"></span>Processos no <span class="sc">TRT</span> da 15ª Região e no <span class="sc">TST</span>.</li>
+          <li><span class="v"></span>Atendimento pessoal, com sigilo profissional.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="atendimento" id="atendimento">
+    <div class="wrap">
+      <h2 class="titulo-secao" data-linhas>Como funciona<br>o atendimento.</h2>
+      <div class="atend-grade">
+        <figure class="escada moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/p-escada.webp" alt="Escada de concreto iluminada pela luz do dia" loading="lazy"></figure>
+        <ol class="passos">
+          <i class="fio" data-linha-tempo aria-hidden="true"></i>
+          <li><span>1</span><h3>A primeira conversa</h3><p>Pelo WhatsApp ou no escritório, no Centro de Sumaré.</p></li>
+          <li><span>2</span><h3>A leitura dos documentos</h3><p>Tudo analisado antes de qualquer medida.</p></li>
+          <li><span>3</span><h3>O retorno a cada fase</h3><p>O senhor sabe em que pé está o processo.</p></li>
+        </ol>
+      </div>
+      <div class="levar">
+        <figure class="moldura" data-revelar="esquerda"><img src="img/p-levar.webp" alt="Fichários cheios de documentos empilhados" loading="lazy"></figure>
+        <div>
+          <h3 data-linhas>Para a primeira conversa</h3>
+          <ul>
+            <li><span class="v"></span>Carteira de trabalho</li>
+            <li><span class="v"></span>Contracheques e cartões de ponto</li>
+            <li><span class="v"></span>Termo de rescisão e extrato do <span class="sc">FGTS</span></li>
+            <li><span class="v"></span>Atestados e laudos, se houver</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cidade" id="escritorio">
+    <div class="wrap">
+      <div class="texto">
+        <h2 data-linhas>No Centro<br>de Sumaré.</h2>
+        <address>Rua Máximo Biondo, 522<br>Centro, Sumaré/<span class="sc">SP</span></address>
+        <a class="botao botao-linha" href="https://www.google.com/maps/search/?api=1&query=Rua+M%C3%A1ximo+Biondo%2C+522%2C+Sumar%C3%A9+SP" target="_blank" rel="noopener">Ver como chegar</a>
+      </div>
+      <div class="mosaico" data-mosaico>
+        <figure class="alta" data-velocidade="-6"><img src="img/s-matriz.webp" alt="Igreja Matriz de Sumaré vista da praça central" loading="lazy"><figcaption>Igreja Matriz</figcaption></figure>
+        <figure data-velocidade="5"><img src="img/s-estacao.webp" alt="Antiga estação ferroviária de Sumaré, de paredes amarelas" loading="lazy"><figcaption>Estação ferroviária</figcaption></figure>
+        <figure data-velocidade="5"><img src="img/s-praca.webp" alt="Rua arborizada com palmeiras no centro de Sumaré" loading="lazy"><figcaption>Praça central</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="perguntas" id="contato">
+    <div class="wrap perg-grade">
+      <figure class="sentado moldura parallax" data-revelar="cima" data-parallax="6"><img src="img/ivan-sentado.webp" alt="Ivan Vencio sentado, sorrindo, de terno e gravata" loading="lazy"></figure>
+      <div>
+        <h2 class="titulo-secao" data-linhas>Perguntas<br>comuns.</h2>
+        <details class="pergunta"><summary>O escritório atende empresas?</summary><div class="resposta"><div><p>Sim. Trabalhadores e empresas, na consultoria preventiva e nos processos.</p></div></div></details>
+        <details class="pergunta"><summary>Atende fora de Sumaré?</summary><div class="resposta"><div><p>Sim. Sumaré, Campinas e região, presencialmente ou pelo WhatsApp.</p></div></div></details>
+        <details class="pergunta"><summary>O que acontece na primeira conversa?</summary><div class="resposta"><div><p>O senhor conta o caso, mostra os documentos e entende os caminhos possíveis.</p></div></div></details>
+        <details class="pergunta"><summary>Fui demitido. Existe prazo?</summary><div class="resposta"><div><p>Sim, a lei fixa prazos para reclamar na Justiça do Trabalho. Vale conversar logo depois da saída.</p></div></div></details>
+        <div class="contato-linha">
+          <a class="botao botao-ouro" href="https://wa.me/5519991045199?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="botao botao-linha" href="tel:+5519991045199">Ligar para o escritório</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-luz>
+  <div class="rodape-topo">
+    <div>
+      <h4>Escritório</h4>
+      <p>Rua Máximo Biondo, 522, Centro, Sumaré/SP<br>Sumaré, Campinas e região</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p><a href="tel:+5519991045199" data-rolar>(19) 99104-5199</a><br><a href="mailto:contato@ivanvencio.adv.br" data-rolar>contato@ivanvencio.adv.br</a></p>
+    </div>
+    <div>
+      <h4>Responsável técnico</h4>
+      <p>Ivan Vencio<br><span class="sc">OAB</span>/<span class="sc">SP</span> 183.870</p>
+    </div>
+  </div>
+  <div class="nome-grande" data-encaixar>Ivan Vencio</div>
+  <div class="legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+    <p><a href="#topo">Política de privacidade</a> · Fotos: Pexels e Wikimedia Commons (CC BY-SA 3.0: Manoel Messias de Souza, Leonardo Araras-SP, Rafael Laurindo dos Santos)</p>
+  </div>
+</footer>
+
+<a class="botao botao-ouro zap-fixo" href="https://wa.me/5519991045199?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
