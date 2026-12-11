@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christiane Vital Advocacia · Família e sucessões em São José dos Campos</title>
+<meta name="description" content="Christiane Vital Advocacia: divórcio, guarda, pensão, inventário e testamento em São José dos Campos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Schibsted+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --fundo:#12161D; --fundo-2:#181D26; --tinta:#E4E8EE; --tinta-2:#8591A3; --linha:#283040; --acento:#6E8FD6;
+          --fonte-titulo:"Hedvig Letters Serif", "Iowan Old Style", Georgia, serif; --fonte-texto:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+          --grao:.06; --corpo:1.0625rem; }
+  body { font-variant-numeric: oldstyle-nums; }
+  h1,h2,h3 { letter-spacing:-.02em; font-weight:400; }
+  figure { margin:0; }
+  .sigla { font-variant-caps: all-small-caps; letter-spacing:.02em; }
+
+  .faixa-previa { position:relative; z-index:60; background:#0C0F14; color:var(--tinta-2); font-size:.8125rem; text-align:center; padding:.55rem 1rem; border-bottom:1px solid var(--linha); }
+  .faixa-previa b { color:var(--tinta); font-weight:600; }
+
+  [data-nav] { top:var(--faixa, 34px); display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1rem max(20px,4vw); color:var(--tinta); }
+  [data-nav].nav-solida { top:0; background:rgb(18 22 29 / .95); border-bottom:1px solid var(--linha); }
+  .marca { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+  .marca img { width:42px; height:42px; }
+  .marca span { font-family:var(--fonte-titulo); font-size:1.12rem; line-height:1.05; }
+  .nav-links { display:flex; gap:2rem; align-items:center; font-size:.95rem; }
+  .nav-links a { text-decoration:none; color:var(--tinta); }
+  .btn { display:inline-flex; align-items:center; gap:.7rem; min-height:48px; padding:0 1.35rem; border:1px solid var(--tinta); border-radius:3px; text-decoration:none; font-size:.98rem; background:transparent; color:var(--tinta); transition:background .4s, color .4s; }
+  .btn::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--acento); }
+  .btn:hover { background:var(--tinta); color:var(--fundo); }
+  .btn.cheio { background:var(--tinta); color:var(--fundo); }
+  .btn.cheio:hover { background:#fff; }
+
+  /* hero */
+  .hero { position:relative; height:100svh; min-height:640px; }
+  .hero-foto { position:absolute; inset:0; }
+  .hero-foto img { object-position:50% 60%; }
+  .hero-foto::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgb(12 15 20 / .55) 0%, rgb(12 15 20 / .05) 30%, rgb(12 15 20 / .2) 55%, rgb(12 15 20 / .85) 100%); }
+  .hero-texto { position:absolute; z-index:3; inset:auto 0 0 0; padding:0 max(20px,4vw) 7vh; display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem; }
+  .hero h1 { font-size:clamp(3.4rem, 8.4vw, 9.6rem); line-height:.94; }
+  .hero-lado { display:grid; gap:1.3rem; justify-items:start; padding:1.4rem 0 .5rem 1.6rem; border-left:1px solid rgb(228 232 238 / .35); max-width:21rem; }
+  .hero-lado p { font-size:1.05rem; }
+  .hero-lado small { display:block; color:var(--tinta-2); font-size:.92rem; margin-top:.2rem; }
+
+  /* manifesto */
+  .manifesto { position:relative; min-height:96vh; display:grid; align-items:center; overflow:hidden; padding:16vh 0; }
+  .manifesto-video { position:absolute; inset:0; opacity:.42; }
+  .manifesto-video::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--fundo) 10%, rgb(18 22 29 / .55) 55%, rgb(18 22 29 / .2)); }
+  .manifesto p { position:relative; font-family:var(--fonte-titulo); font-size:clamp(2.1rem, 5vw, 5.4rem); line-height:1.06; max-width:16ch; text-wrap:balance; }
+
+  /* áreas */
+  .areas { padding:clamp(110px,16vh,190px) 0 130px; background:var(--fundo-2); }
+  .areas-topo { display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:end; margin-bottom:9vh; }
+  .areas-topo h2 { font-size:clamp(2.8rem, 6.4vw, 6.8rem); line-height:.95; }
+  .indice { list-style:none; margin:0; padding:0; border-top:1px solid var(--linha); }
+  .indice li { border-bottom:1px solid var(--linha); }
+  .indice a { display:flex; justify-content:space-between; padding:.95rem 0; text-decoration:none; font-size:1.05rem; }
+  .indice a small { color:var(--tinta-2); font-size:.9rem; }
+  .fluir-faixa { background:var(--tinta); color:var(--fundo); }
+  .fluir-faixa > div { display:flex; align-items:center; font-family:var(--fonte-titulo); font-size:1.4rem; }
+  .pilha-item { border-radius:4px; }
+  .pilha-item::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(0deg, rgb(12 15 20 / .85), rgb(12 15 20 / 0) 60%); }
+  .pilha-item figcaption { position:absolute; z-index:3; left:clamp(22px,4vw,64px); right:clamp(22px,4vw,64px); bottom:clamp(26px,6vh,64px); display:flex; justify-content:space-between; align-items:end; gap:2rem; }
+  .pilha-item h3 { font-size:clamp(2.6rem, 7vw, 7.4rem); line-height:.95; }
+  .pilha-item figcaption p { max-width:18rem; font-size:1.05rem; }
+
+  /* quem */
+  .quem { padding:clamp(130px,22vh,240px) 0 clamp(100px,14vh,170px); position:relative; overflow:hidden; }
+  .quem-grade { display:grid; grid-template-columns:2fr 4fr 4fr; gap:clamp(24px,4vw,80px); align-items:end; }
+  .quem-mono { width:min(100%, 11rem); opacity:.9; align-self:start; }
+  .quem-foto { aspect-ratio:3/4.3; border-radius:3px; width:100%; max-width:30rem; }
+  .quem-foto img { object-position:50% 20%; }
+  .quem h2 { font-size:clamp(2.3rem, 4.2vw, 4.2rem); margin-bottom:.6rem; }
+  .quem .oab { color:var(--tinta-2); margin-bottom:2rem; font-variant-numeric: lining-nums; }
+  .quem ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--linha); }
+  .quem li { padding:.85rem 0; border-bottom:1px solid var(--linha); color:var(--tinta); font-size:1rem; }
+
+  /* atendimento (assinatura) */
+  .passos { padding:clamp(100px,14vh,170px) 0 clamp(80px,10vh,120px); background:var(--fundo-2); }
+  .passos-grade { display:grid; grid-template-columns:6fr 5fr; gap:clamp(30px,6vw,110px); }
+  .troca-fotos { border-radius:4px; }
+  .passos h2 { font-size:clamp(2.6rem, 5.4vw, 5.6rem); line-height:.95; margin-bottom:12vh; }
+  .passos ol { list-style:none; margin:0; padding:0 0 20vh; display:grid; gap:24vh; }
+  .passos li { border-top:1px solid var(--linha); padding-top:1.4rem; opacity:.38; transition:opacity .6s; }
+  .passos li.ativo, .is-estatico .passos li { opacity:1; }
+  .passo-num { font-family:var(--fonte-titulo); font-size:1.2rem; color:var(--tinta-2); font-variant-numeric: lining-nums; transition:color .6s; }
+  .passos li.ativo .passo-num { color:var(--acento); }
+  .passos h3 { font-size:clamp(1.9rem, 3.2vw, 3.1rem); margin:.5rem 0 .9rem; }
+  .passos li p { color:var(--tinta-2); max-width:30ch; }
+
+  /* levar */
+  .levar { padding:clamp(120px,18vh,210px) 0 clamp(100px,12vh,150px); }
+  .levar-topo { display:grid; grid-template-columns:1fr auto; align-items:end; gap:2rem; margin-bottom:7vh; }
+  .levar h2 { font-size:clamp(2.4rem, 5vw, 5.2rem); line-height:.98; }
+  .levar-topo p { color:var(--tinta-2); max-width:19rem; }
+  .levar-grade { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; align-items:start; }
+  .levar-grade .moldura { aspect-ratio:3/4.3; border-radius:3px; }
+  .levar-grade figure:nth-child(2) { margin-top:7vh; } .levar-grade figure:nth-child(4) { margin-top:3vh; }
+  .levar-grade figcaption { font-family:var(--fonte-titulo); font-size:clamp(1.4rem, 2.1vw, 2.1rem); margin-top:.9rem; }
+
+  /* cidade */
+  .cidade { padding:clamp(100px,14vh,170px) 0 clamp(120px,18vh,220px); background:#0E1117; overflow:hidden; }
+  .cidade-topo { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:end; margin-bottom:8vh; }
+  .cidade h2 { font-size:clamp(2.6rem, 6vw, 6.4rem); line-height:.95; }
+  .cidade-topo p { color:var(--tinta-2); max-width:24rem; justify-self:end; }
+  [data-mosaico] { grid-template-columns:1.25fr 1fr 1fr; gap:12px; align-items:start; }
+  [data-mosaico] .moldura { border-radius:3px; }
+  .m1 { grid-row:span 2; } .m1 .moldura { aspect-ratio:4/5.6; }
+  .m2 .moldura { aspect-ratio:4/3; margin-top:10vh; } .m3 .moldura { aspect-ratio:3/4; }
+  .m4 { grid-column:2 / 4; } .m4 .moldura { aspect-ratio:21/9; }
+  [data-mosaico] figcaption { font-size:.9rem; color:var(--tinta-2); margin-top:.6rem; }
+
+  /* perguntas */
+  .perguntas { padding:clamp(120px,18vh,200px) 0; }
+  .perguntas-grade { display:grid; grid-template-columns:7fr 4fr; gap:clamp(30px,6vw,110px); align-items:start; }
+  .perguntas-foto { aspect-ratio:3/4.2; border-radius:3px; position:sticky; top:12vh; }
+  .perguntas h2 { font-size:clamp(2.4rem, 5vw, 5rem); margin-bottom:5vh; }
+  details.pergunta { border-top:1px solid var(--linha); }
+  details.pergunta:last-of-type { border-bottom:1px solid var(--linha); }
+  details.pergunta summary { display:flex; justify-content:space-between; gap:1.5rem; padding:1.5rem 0; font-family:var(--fonte-titulo); font-size:clamp(1.25rem,1.9vw,1.8rem); line-height:1.2; }
+  details.pergunta summary::after { content:"+"; font-family:var(--fonte-texto); transition:transform .5s cubic-bezier(.16,1,.3,1); }
+  details.pergunta[open] summary::after { transform:rotate(45deg); }
+  .resposta p { padding-bottom:1.6rem; color:var(--tinta-2); max-width:50ch; }
+
+  /* contato */
+  .contato { position:relative; min-height:94vh; display:grid; align-items:end; overflow:hidden; --luz: rgb(110 143 214 / .14); }
+  .contato-foto { position:absolute; inset:0; }
+  .contato-foto::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgb(12 15 20 / .92) 25%, rgb(12 15 20 / .35)); }
+  .contato .wrap { position:relative; z-index:2; padding-block:16vh 12vh; }
+  .contato h2 { font-size:clamp(3rem, 7.6vw, 8.4rem); line-height:.95; margin-bottom:5vh; }
+  .contato-linhas { display:flex; flex-wrap:wrap; gap:1rem 2.6rem; align-items:center; }
+  .contato-linhas a:not(.btn) { font-size:1.05rem; }
+  .contato-onde { margin-top:3.5vh; color:var(--tinta-2); }
+
+  footer { padding:12vh max(20px,4vw) 3rem; border-top:1px solid var(--linha); }
+  .rodape-nome { font-family:var(--fonte-titulo); color:var(--tinta); }
+  .rodape-grade { display:grid; grid-template-columns:2fr 1.2fr 1fr; gap:2rem; margin-top:5vh; font-size:.9rem; color:var(--tinta-2); }
+  .rodape-grade p + p { margin-top:.5rem; }
+  .rodape-grade a { color:var(--tinta); }
+  .aviso { visibility:hidden; position:fixed; left:50%; bottom:28px; transform:translate(-50%, 140%); z-index:80; background:var(--tinta); color:var(--fundo); padding:.9rem 1.3rem; font-size:.92rem; border-radius:3px; transition:transform .6s cubic-bezier(.16,1,.3,1); max-width:90vw; }
+  .aviso.mostra { visibility:visible; transform:translate(-50%, 0); }
+  .zap-fixo { display:none; }
+
+  @media (max-width: 860px) {
+    [data-nav] { padding:.8rem 18px; }
+    .nav-links a:not(.btn), .nav-links .btn { display:none; }
+    .hero { min-height:580px; }
+    .hero-texto { grid-template-columns:1fr; gap:1.6rem; padding-bottom:11vh; }
+    .hero h1 { font-size:13vw; }
+    .hero-lado { padding:.4rem 0 0 1.1rem; }
+    .faixa-previa { font-size:.78rem; line-height:1.35; }
+    .areas-topo, .quem-grade, .passos-grade, .perguntas-grade, .levar-topo, .cidade-topo { grid-template-columns:1fr; }
+    .cidade-topo p { justify-self:start; }
+    .quem-mono { width:6.5rem; }
+    .quem-foto { max-width:none; aspect-ratio:4/5; }
+    .pilha-item { height:72vh; }
+    .pilha-item figcaption { flex-direction:column; align-items:start; gap:.7rem; }
+    .pilha-item h3 { font-size:12.5vw; }
+    .troca-fotos { top:calc(var(--faixa,0px) + 64px); height:42vh; z-index:2; }
+    .passos h2 { margin-bottom:5vh; }
+    .passos ol { gap:16vh; padding-bottom:10vh; }
+    .levar-grade { grid-template-columns:1fr 1fr; }
+    .levar-grade figure:nth-child(4) { margin-top:7vh; } .levar-grade figure:nth-child(3) { margin-top:0; }
+    [data-mosaico] { grid-template-columns:1fr 1fr; }
+    .m1 { grid-row:auto; grid-column:1 / -1; } .m1 .moldura { aspect-ratio:4/3.4; }
+    .m2 .moldura { margin-top:0; } .m4 { grid-column:1 / -1; }
+    .perguntas-foto { position:relative; top:0; aspect-ratio:16/10; order:-1; }
+    .rodape-grade { grid-template-columns:1fr; }
+    .zap-fixo { display:inline-flex; opacity:0; pointer-events:none; transition:opacity .4s; background:var(--tinta); color:var(--fundo); border-color:var(--tinta); box-shadow:0 8px 30px rgb(0 0 0 / .4); }
+    .zap-fixo.visivel { opacity:1; pointer-events:auto; }
+    .contato { min-height:82vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="faixa-previa">Prévia de site feita pela <b>AlgUp Digital</b> para Christiane Vital Advocacia.</div>
+
+  <header data-nav>
+    <a class="marca" href="#topo" aria-label="Início"><img src="img/logo-cv.png" alt="Monograma CV"><span>Christiane<br>Vital</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a>
+      <a href="#atendimento" data-rolar>Atendimento</a>
+      <a href="#perguntas" data-rolar>Perguntas</a>
+      <a class="btn" href="https://wa.me/5512996806456?text=Ol%C3%A1%2C%20Dra.%20Christiane.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero" data-hero>
+      <div class="hero-foto moldura" data-encolher>
+        <img src="img/hero.webp" alt="Silhueta de mãe e filho de mãos dadas" fetchpriority="high">
+      </div>
+      <div class="hero-texto">
+        <h1 data-linhas>Família<br>e sucessões<br>em São José<br>dos Campos.</h1>
+        <div class="hero-lado">
+          <p data-palavras data-atraso=".3">Dra. Christiane Vital<small><span class="sigla">OAB</span>/<span class="sigla">SP</span> 293.519 · mais de 10 anos</small></p>
+          <a class="btn cheio" href="https://wa.me/5512996806456?text=Ol%C3%A1%2C%20Dra.%20Christiane.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-video moldura">
+        <video src="img/manifesto.mp4" poster="img/manifesto-poster.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      </div>
+      <div class="wrap">
+        <p data-acender>Antes do processo, a&nbsp;conversa. Cada passo explicado, sem juridiquês, para a família decidir com calma.</p>
+      </div>
+    </section>
+
+    <section class="areas" id="areas">
+      <div class="wrap">
+        <div class="areas-topo">
+          <h2 data-linhas>Onde<br>atuamos</h2>
+          <ul class="indice">
+            <li data-fluir><a href="#divorcio"><span>Divórcio e união estável</span><small>família</small></a><div class="fluir-faixa"><div>Divórcio e união estável</div></div></li>
+            <li data-fluir><a href="#guarda"><span>Guarda, visitas e pensão</span><small>família</small></a><div class="fluir-faixa"><div>Guarda, visitas e pensão</div></div></li>
+            <li data-fluir><a href="#guarda"><span>Interdição, tutela e curatela</span><small>família</small></a><div class="fluir-faixa"><div>Interdição, tutela e curatela</div></div></li>
+            <li data-fluir><a href="#inventario"><span>Inventário e partilha</span><small>sucessões</small></a><div class="fluir-faixa"><div>Inventário e partilha</div></div></li>
+            <li data-fluir><a href="#testamento"><span>Testamento, doação e planejamento</span><small>sucessões</small></a><div class="fluir-faixa"><div>Testamento, doação e planejamento</div></div></li>
+          </ul>
+        </div>
+        <div data-empilhar>
+          <figure class="pilha-item moldura" id="divorcio" data-inclinar>
+            <img src="img/area-divorcio.webp" alt="Cadeira vazia perto de uma janela com cortina" loading="lazy">
+            <figcaption><h3>Divórcio</h3><p>Em cartório ou na Justiça, com a partilha dos bens.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura" id="guarda" data-inclinar>
+            <img src="img/area-guarda.webp" alt="Pai de mãos dadas com dois filhos, de costas" loading="lazy">
+            <figcaption><h3>Guarda<br>e pensão</h3><p>Rotina das crianças definida com clareza.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura" id="inventario" data-inclinar>
+            <img src="img/area-inventario.webp" alt="Pilha de papéis antigos" loading="lazy">
+            <figcaption><h3>Inventário</h3><p>Judicial ou em cartório, do início à partilha.</p></figcaption>
+          </figure>
+          <figure class="pilha-item moldura" id="testamento" data-inclinar>
+            <img src="img/area-testamento.webp" alt="Caneta-tinteiro sobre uma folha em branco" loading="lazy">
+            <figcaption><h3>Testamento<br>e doação</h3><p>Planejar hoje o que fica para quem.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="quem">
+      <div class="wrap quem-grade">
+        <img class="quem-mono" src="img/logo-cv.png" alt="Monograma CV, assinatura do escritório" loading="lazy">
+        <figure class="quem-foto moldura parallax" data-revelar="cima" data-parallax="5"><img src="img/christiane.webp" alt="Retrato da advogada Christiane Vital" loading="lazy"></figure>
+        <div>
+          <h2 data-linhas>Dra. Christiane<br>Vital</h2>
+          <p class="oab"><span class="sigla">OAB</span>/<span class="sigla">SP</span> 293.519</p>
+          <ul>
+            <li>Pós-graduada em Direito Civil e Processo Civil</li>
+            <li>Conciliadora e mediadora certificada pelo <span class="sigla">CNJ</span></li>
+            <li>Atendimento no Jardim São Dimas e online</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="passos" id="atendimento" data-troca>
+      <div class="wrap passos-grade">
+        <div class="troca-fotos">
+          <img data-passo="0" src="img/passo-conversa.webp" alt="Mãos sobre um caderno aberto, com uma xícara de café" loading="lazy">
+          <img data-passo="1" src="img/passo-caminho.webp" alt="Mão escrevendo em um caderno ao lado de um livro aberto" loading="lazy">
+          <img data-passo="2" src="img/passo-acordo.webp" alt="Caneta assinando uma folha" loading="lazy">
+        </div>
+        <div>
+          <h2 data-linhas>Como funciona<br>o atendimento</h2>
+          <ol>
+            <li data-passo="0"><span class="passo-num">1</span><h3>A primeira conversa</h3><p>No escritório ou por vídeo. Você conta o caso, sem pressa.</p></li>
+            <li data-passo="1"><span class="passo-num">2</span><h3>O caminho explicado</h3><p>Cartório ou Justiça, documentos e etapas, antes de começar.</p></li>
+            <li data-passo="2"><span class="passo-num">3</span><h3>Acordo, quando possível</h3><p>A mediação vem primeiro. Cada etapa avisada pelo WhatsApp.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="levar">
+      <div class="wrap">
+        <div class="levar-topo">
+          <h2 data-linhas>Para a primeira<br>conversa</h2>
+          <p>Não precisa ter tudo. O que tiver em mãos já ajuda.</p>
+        </div>
+        <div class="levar-grade">
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-certidoes.webp" alt="Folhas de documentos com carimbos" loading="lazy"></div><figcaption>Certidões</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-comprovantes.webp" alt="Fichários cheios de papéis" loading="lazy"></div><figcaption>Comprovantes</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-escrituras.webp" alt="Chave na fechadura de uma porta" loading="lazy"></div><figcaption>Escrituras</figcaption></figure>
+          <figure><div class="moldura" data-fatias="5"><img src="img/levar-duvidas.webp" alt="Bloco de notas e xícara de café sobre a mesa" loading="lazy"></div><figcaption>Dúvidas</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cidade">
+      <div class="wrap">
+        <div class="cidade-topo">
+          <h2 data-linhas>São José<br>dos Campos</h2>
+          <p>Atendimento presencial no Jardim São Dimas e online para quem está longe.</p>
+        </div>
+        <div data-mosaico>
+          <figure class="m1" data-velocidade="-4"><div class="moldura"><img src="img/sjc-praca-pedra.webp" alt="Praça do centro de São José dos Campos com piso de pedra portuguesa" loading="lazy"></div><figcaption>A praça do centro.</figcaption></figure>
+          <figure class="m2" data-velocidade="5"><div class="moldura"><img src="img/sjc-matriz.webp" alt="Igreja Matriz de São José dos Campos" loading="lazy"></div><figcaption>A Matriz.</figcaption></figure>
+          <figure class="m3" data-velocidade="-2"><div class="moldura"><img src="img/sjc-cidade-mirante.webp" alt="Monumento com vista para o vale" loading="lazy"></div><figcaption>A vista do vale.</figcaption></figure>
+          <figure class="m4" data-velocidade="3"><div class="moldura"><img src="img/sjc-cidade-igreja.webp" alt="Igreja antiga de São José dos Campos com palmeira em frente" loading="lazy"></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="perguntas" id="perguntas">
+      <div class="wrap perguntas-grade">
+        <div>
+          <h2 data-linhas>Perguntas<br>frequentes</h2>
+          <details class="pergunta"><summary>Posso me divorciar se o outro não concordar?</summary><div class="resposta"><div><p>Pode. Desde 2010 o divórcio não depende da concordância do outro. Sem acordo, ele é feito na Justiça.</p></div></div></details>
+          <details class="pergunta"><summary>Como funciona a guarda compartilhada?</summary><div class="resposta"><div><p>É a regra desde 2014. Os dois decidem juntos sobre a vida dos filhos, mesmo que a criança more com um deles.</p></div></div></details>
+          <details class="pergunta"><summary>Preciso de advogado para fazer inventário?</summary><div class="resposta"><div><p>Sim. Na Justiça ou em cartório, a presença de advogado é obrigatória.</p></div></div></details>
+          <details class="pergunta"><summary>O atendimento pode ser online?</summary><div class="resposta"><div><p>Pode. A conversa e boa parte dos documentos são tratados por vídeo e WhatsApp.</p></div></div></details>
+        </div>
+        <figure class="perguntas-foto moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/perguntas.webp" alt="Luz da janela desenhada no chão de uma sala" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" data-luz>
+      <div class="contato-foto moldura parallax" data-parallax="8"><img src="img/contato.webp" alt="Cortina iluminada pela luz da tarde" loading="lazy"></div>
+      <div class="wrap">
+        <h2 data-linhas>Vamos<br>conversar?</h2>
+        <div class="contato-linhas">
+          <a class="btn cheio" href="https://wa.me/5512996806456?text=Ol%C3%A1%2C%20Dra.%20Christiane.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a href="tel:+5512996806456" data-rolar>(12) 99680-6456</a>
+          <a href="mailto:contato@christianevitaladv.com.br" data-rolar>contato@christianevitaladv.com.br</a>
+          <a href="https://www.instagram.com/christianevital.adv/" target="_blank" rel="noopener" data-rolar>Instagram</a>
+        </div>
+        <p class="contato-onde">Jardim São Dimas, São José dos Campos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="rodape-nome-box"><div class="rodape-nome" data-encaixar>Christiane Vital</div></div>
+    <div class="rodape-grade">
+      <div>
+        <p>Christiane Vital Advocacia · Christiane Vital, OAB/SP 293.519 · São José dos Campos, SP.</p>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      </div>
+      <div>
+        <p>WhatsApp (12) 99680-6456</p>
+        <p><a href="#" class="travado">Política de privacidade</a></p>
+      </div>
+      <div>
+        <p>Fotos: Pexels e Wikimedia Commons (xiquinhosilva, CC BY 4.0). Retrato: acervo do escritório.</p>
+        <p>Prévia: AlgUp Digital.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="btn zap-fixo" href="https://wa.me/5512996806456?text=Ol%C3%A1%2C%20Dra.%20Christiane.%20Gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="aviso" role="status" aria-live="polite">Disponível na versão oficial do site.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+  const fx = () => document.documentElement.style.setProperty('--faixa', document.querySelector('.faixa-previa').offsetHeight + 'px');
+  fx(); addEventListener('resize', fx);
+  const zap = document.querySelector('.zap-fixo');
+  const vz = () => zap.classList.toggle('visivel', scrollY > innerHeight * .8 || /estatico/.test(location.search));
+  vz(); addEventListener('scroll', vz, { passive:true });
+  document.querySelectorAll('.travado').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const t = document.querySelector('.aviso'); t.classList.add('mostra');
+    clearTimeout(window._av); window._av = setTimeout(() => t.classList.remove('mostra'), 2600);
+  }));
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
