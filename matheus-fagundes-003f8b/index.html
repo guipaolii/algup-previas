@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Matheus Fagundes · prévia de site</title>
+<meta name="description" content="Prévia de site de Matheus Fagundes. Atuação e cidade a confirmar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Host+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root {
+    --fundo: #F1F1EF; --tinta: #2A0F17; --tinta-2: #7A6A6E; --linha: #D9D4D5; --noite: #1B0A10; --acento: #7B1E32;
+    --fonte-titulo: "Ancizar Serif", "Iowan Old Style", Georgia, serif;
+    --fonte-texto: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --grao: .06;
+  }
+  body { font-variant-numeric: oldstyle-nums; }
+  h1, h2, h3 { font-weight: 300; letter-spacing: -0.02em; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .confirmar { color: var(--tinta-2); border-bottom: 1px dashed currentColor; }
+
+  /* Faixa da prévia */
+  .faixa-previa { position: relative; z-index: 70; background: var(--noite); color: #E9E2E4; font-size: .8125rem; padding: 8px max(20px, 4vw); }
+
+  /* Nav */
+  [data-nav] { top: 34px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 18px max(20px, 4vw); color: #fff; }
+  [data-nav].nav-solida { top: 0; background: rgb(241 241 239 / .94); color: var(--tinta); backdrop-filter: none; }
+  .marca { font-family: var(--fonte-titulo); font-size: 1.35rem; text-decoration: none; }
+  .marca b { color: var(--acento); font-weight: 700; }
+  [data-nav] nav { display: flex; gap: 1.8rem; font-size: .9375rem; }
+  [data-nav] nav a { text-decoration: none; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.4rem; border-radius: 2px; background: var(--acento); color: #fff; text-decoration: none; font-weight: 500; }
+  .cta.pequeno { min-height: 40px; padding: 0 1rem; font-size: .9rem; }
+
+  /* Hero C: nome nas bordas */
+  .hero { position: relative; height: calc(100svh - 34px); min-height: 560px; color: #fff; }
+  .hero-foto { position: absolute; inset: 0; }
+  .hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(27 10 16 / .55), rgb(27 10 16 / .25) 45%, rgb(27 10 16 / .6)); }
+  .canto { position: absolute; z-index: 2; }
+  .canto.nome { font-family: var(--fonte-titulo); font-weight: 300; font-size: clamp(4rem, 13vw, 14rem); line-height: .95; letter-spacing: -0.035em; }
+  .canto.tl { left: max(20px, 4vw); top: 90px; }
+  .canto.br { right: max(20px, 4vw); bottom: 4vh; text-align: right; }
+  .canto.br .ponto { color: #C9707F; }
+  .canto.tr, .canto.bl { font-size: 1rem; max-width: 22ch; line-height: 1.45; }
+  .canto.tr { right: max(20px, 4vw); top: 104px; text-align: right; }
+  .canto.bl { left: max(20px, 4vw); bottom: 5vh; }
+  .canto small { display: block; opacity: .72; font-size: .875rem; }
+  .hero h1 { position: absolute; left: max(20px, 4vw); top: 50%; transform: translateY(-50%); z-index: 2; font-family: var(--fonte-texto); font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: 0; max-width: 24ch; line-height: 1.35; }
+
+  section { position: relative; }
+  .sec-titulo { font-size: clamp(2.4rem, 6vw, 6rem); line-height: 1; }
+
+  /* Manifesto */
+  .manifesto { padding: 200px 0 160px; display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; align-items: center; }
+  .manifesto figure { margin: 0; aspect-ratio: 3/4; }
+  .manifesto p { font-family: var(--fonte-titulo); font-size: clamp(1.8rem, 3.6vw, 3.6rem); line-height: 1.12; max-width: 20ch; }
+  .manifesto p em { font-style: italic; }
+
+  /* Atuação */
+  .atuacao { padding: 120px 0 140px; }
+  .atuacao-grade { display: grid; grid-template-columns: 4fr 8fr; gap: 5vw; margin-top: 56px; }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .lista li { border-bottom: 1px solid var(--linha); }
+  .lista li a { display: grid; grid-template-columns: 120px 1fr auto; gap: 2rem; align-items: center; padding: 20px 0; text-decoration: none; }
+  .lista .mini { width: 120px; aspect-ratio: 4/3; }
+  .lista h3 { font-size: clamp(1.6rem, 3vw, 2.8rem); }
+  .lista .obs { color: var(--tinta-2); font-size: .9375rem; }
+  .fluir-faixa > div { display: flex; align-items: center; padding-left: 152px; font-family: var(--fonte-titulo); font-size: clamp(1.6rem, 3vw, 2.8rem); font-weight: 300; }
+  .atuacao-foto { margin: 0; aspect-ratio: 3/4; position: sticky; top: 12vh; }
+
+  /* Quem atende */
+  .quem { padding: 180px 0 220px; display: grid; grid-template-columns: 5fr 6fr; gap: 6vw; align-items: end; }
+  .quem .retrato { margin: 0; aspect-ratio: 4/5; }
+  .quem .retrato figcaption { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: .8125rem; z-index: 3; }
+  .quem dl { margin: 40px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 28px; border-top: 1px solid var(--linha); padding-top: 24px; }
+  .quem dt { color: var(--tinta-2); }
+  .quem dd { margin: 0; }
+
+  /* Passos */
+  .passos { background: #E6E4E3; padding: 140px 0 160px; }
+  .passos-grade { position: relative; display: grid; gap: 96px; margin-top: 72px; padding-left: 56px; }
+  .trilho { position: absolute; left: 12px; top: 0; bottom: 0; width: 1px; background: var(--linha); }
+  .trilho i { position: absolute; inset: 0; background: var(--acento); display: block; }
+  .passo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5vw; align-items: center; }
+  .passo:nth-child(odd of .passo) figure { order: 2; }
+  .passo figure { margin: 0; aspect-ratio: 16/10; }
+  .passo .n { font-family: var(--fonte-titulo); color: var(--acento); font-size: 1.1rem; }
+  .passo h3 { font-size: clamp(1.8rem, 3.4vw, 3.2rem); margin-top: 8px; }
+  .passo p { color: var(--tinta-2); margin-top: 14px; max-width: 34ch; }
+
+  /* Expandir */
+  .expandir-titulo { font-size: clamp(2.6rem, 6.5vw, 7rem); max-width: 13ch; text-shadow: 0 2px 30px rgb(0 0 0 / .35); }
+  [data-expandir] .expandir-foto::after { content: ""; position: absolute; inset: 0; background: rgb(27 10 16 / .32); }
+
+  /* Galeria */
+  .galeria { padding: 200px 0 160px; }
+  .galeria header { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 56px; }
+  .galeria header p { color: var(--tinta-2); max-width: 30ch; }
+  [data-mosaico] { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; --mosaico-gap: 14px; }
+  [data-mosaico] figure:nth-child(1) { grid-row: span 2; aspect-ratio: 3/4.2; }
+  [data-mosaico] figure:nth-child(2) { aspect-ratio: 4/3; }
+  [data-mosaico] figure:nth-child(3) { grid-row: span 2; aspect-ratio: 3/4.2; }
+  [data-mosaico] figure:nth-child(4) { aspect-ratio: 4/3; }
+  [data-mosaico] figure:nth-child(5) { grid-column: span 2; aspect-ratio: 21/9; }
+  [data-mosaico] figure:nth-child(6) { aspect-ratio: 1; }
+  [data-mosaico] figure:nth-child(7) { grid-column: span 3; aspect-ratio: 21/7; }
+
+  /* Perguntas */
+  .faq { padding: 120px 0 140px; display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; }
+  .faq figure { margin: 0; aspect-ratio: 4/5; }
+  .pergunta { border-bottom: 1px solid var(--linha); }
+  .pergunta summary { display: flex; justify-content: space-between; gap: 1rem; padding: 26px 0; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 2.2vw, 2rem); }
+  .pergunta summary::after { content: "+"; font-family: var(--fonte-texto); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .pergunta[open] summary::after { transform: rotate(45deg); }
+  .pergunta .resposta p { padding: 0 0 26px; color: var(--tinta-2); max-width: 48ch; }
+
+  /* Contato */
+  .contato { background: var(--noite); color: #EEE8EA; padding: 160px 0 120px; --luz: rgb(201 112 127 / .14); }
+  .contato-grade { display: grid; grid-template-columns: 7fr 5fr; gap: 6vw; align-items: end; }
+  .contato h2 { font-size: clamp(2.8rem, 7vw, 7.5rem); }
+  .contato figure { margin: 0; aspect-ratio: 4/5; }
+  .contato .linhas { margin-top: 48px; display: grid; gap: 10px; font-size: 1.0625rem; }
+  .contato .linhas a { text-decoration: none; }
+  .contato .acoes { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center; margin-top: 40px; }
+
+  footer { background: var(--noite); color: #B8ACB0; padding: 40px 0 28px; font-size: .875rem; border-top: 1px solid rgb(255 255 255 / .08); }
+  footer .grande { font-family: var(--fonte-titulo); font-weight: 300; color: #EEE8EA; letter-spacing: -0.03em; }
+  footer .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: 18px; }
+
+  .zap-fixo { display: none; }
+
+  @media (max-width: 820px) {
+    [data-nav] nav { display: none; }
+    .canto.nome { font-size: 18vw; }
+    .hero { height: calc(100svh - 58px); }
+    .canto.tl { top: 120px; }
+    .canto.tr { top: auto; bottom: calc(5vh + 64px + 19vw + 24px); right: auto; left: max(20px, 4vw); text-align: left; }
+    .canto.br { bottom: calc(5vh + 64px); }
+    [data-nav] { top: 58px; }
+    .canto.bl { display: none; }
+    .hero h1 { top: 44%; }
+    .manifesto, .atuacao-grade, .quem, .faq, .contato-grade { grid-template-columns: 1fr; }
+    .manifesto { padding: 120px 0 100px; }
+    .atuacao-foto { display: none; }
+    .lista li a { grid-template-columns: 84px 1fr; gap: 1rem; }
+    .lista .mini { width: 84px; }
+    .lista .obs { grid-column: 2; }
+    .quem { padding: 110px 0 140px; }
+    .passo { grid-template-columns: 1fr; gap: 24px; }
+    .passo:nth-child(odd of .passo) figure { order: 0; }
+    .passos-grade { padding-left: 36px; gap: 72px; }
+    [data-mosaico] { grid-template-columns: 1fr 1fr; }
+    [data-mosaico] figure:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 3/4; }
+    [data-mosaico] figure:nth-child(5), [data-mosaico] figure:nth-child(7) { grid-column: span 2; aspect-ratio: 16/9; }
+    .galeria header { flex-direction: column; align-items: start; }
+    .faq figure { aspect-ratio: 16/10; }
+    .zap-fixo { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+  <div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Matheus Fagundes. Textos e fotos para aprovação.</div>
+
+  <header data-nav>
+    <a class="marca" href="#topo">M. Fagundes<b>.</b></a>
+    <nav aria-label="Seções">
+      <a href="#atuacao" data-rolar>Atuação</a>
+      <a href="#quem" data-rolar>Quem atende</a>
+      <a href="#como" data-rolar>Como funciona</a>
+      <a href="#contato" data-rolar>Contato</a>
+    </nav>
+    <a class="cta pequeno" href="#contato">Falar pelo WhatsApp</a>
+  </header>
+
+  <main id="topo">
+    <!-- HERO · esqueleto C: nome nas bordas -->
+    <section class="hero" data-hero>
+      <div class="hero-foto moldura" data-encolher>
+        <img src="img/hero.webp" alt="Luz da janela desenhando dois quadrados no chão de uma sala clara" fetchpriority="high">
+      </div>
+      <div class="canto nome tl" data-linhas>Matheus</div>
+      <p class="canto tr" data-palavras>Atuação a confirmar<small>Presencial ou online: a confirmar</small></p>
+      <!-- confirmar: profissão, área e modalidade de atendimento -->
+      <h1 data-palavras data-atraso=".3">Matheus Fagundes. Clareza do primeiro contato à decisão.</h1>
+      <p class="canto bl" data-palavras>Cidade a confirmar<small>Horário a confirmar</small></p>
+      <div class="canto nome br" data-linhas data-atraso=".15">Fagundes<span class="ponto">.</span></div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="wrap manifesto" id="sobre">
+      <figure class="moldura parallax" data-revelar="esquerda" data-parallax="8">
+        <img src="img/manifesto.webp" alt="Luz da persiana em faixas sobre uma parede clara" loading="lazy">
+      </figure>
+      <p data-acender>Fagundes vem do latim <em>facundus</em>: quem fala com clareza. É o que este site faz por quem chega: entender, em um minuto, o que você faz e como começar.</p>
+    </section>
+
+    <!-- ATUAÇÃO -->
+    <section class="wrap atuacao" id="atuacao">
+      <h2 class="sec-titulo" data-linhas>O que<br>faço</h2>
+      <div class="atuacao-grade">
+        <figure class="atuacao-foto moldura" data-revelar="baixo">
+          <img src="img/p1.webp" alt="Sala vazia com janela e faixas de sol no piso" loading="lazy">
+        </figure>
+        <ul class="lista">
+          <!-- confirmar: os serviços reais do Matheus -->
+          <li data-fluir><a href="#contato"><span class="mini moldura"><img src="img/a1.webp" alt="Mão escrevendo com caneta em folha branca" loading="lazy"></span><h3>Serviço principal</h3><span class="obs">a confirmar</span></a><div class="fluir-faixa"><div>Serviço principal</div></div></li>
+          <li data-fluir><a href="#contato"><span class="mini moldura"><img src="img/a2.webp" alt="Bloco de notas, caneta e café sobre a mesa" loading="lazy"></span><h3>Segundo serviço</h3><span class="obs">a confirmar</span></a><div class="fluir-faixa"><div>Segundo serviço</div></div></li>
+          <li data-fluir><a href="#contato"><span class="mini moldura"><img src="img/a3.webp" alt="Livro aberto em pé sobre uma mesa de madeira" loading="lazy"></span><h3>Terceiro serviço</h3><span class="obs">a confirmar</span></a><div class="fluir-faixa"><div>Terceiro serviço</div></div></li>
+          <li data-fluir><a href="#contato"><span class="mini moldura"><img src="img/a4.webp" alt="Caderno e notebook sobre mesa escura" loading="lazy"></span><h3>Atendimento online</h3><span class="obs">a confirmar</span></a><div class="fluir-faixa"><div>Atendimento online</div></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUEM ATENDE -->
+    <section class="wrap quem" id="quem">
+      <figure class="retrato moldura" data-fatias="7">
+        <img src="img/retrato.webp" alt="Sombra de persiana em parede clara, no lugar da foto do Matheus" loading="lazy">
+        <figcaption>Foto do Matheus a confirmar</figcaption>
+      </figure>
+      <div>
+        <h2 class="sec-titulo" data-linhas>Matheus<br>Fagundes</h2>
+        <dl>
+          <dt>Atuação</dt><dd class="confirmar">a confirmar</dd>
+          <dt>Registro</dt><dd class="confirmar">a confirmar</dd>
+          <dt>Formação</dt><dd class="confirmar">a confirmar</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="passos" id="como">
+      <div class="wrap">
+        <h2 class="sec-titulo" data-linhas>Como<br>funciona</h2>
+        <div class="passos-grade">
+          <div class="trilho" aria-hidden="true"><i data-linha-tempo></i></div>
+          <article class="passo">
+            <figure class="moldura" data-revelar="direita"><img src="img/p2.webp" alt="Degraus largos de pedra clara" loading="lazy"></figure>
+            <div><span class="n num">1</span><h3 data-linhas>Você manda<br>uma mensagem</h3><p>Pelo WhatsApp, no horário que for melhor para você.</p></div>
+          </article>
+          <article class="passo">
+            <figure class="moldura" data-revelar="esquerda"><img src="img/p3.webp" alt="Mãos anotando em caderno ao lado de uma xícara de café" loading="lazy"></figure>
+            <div><span class="n num">2</span><h3 data-linhas>Uma primeira<br>conversa</h3><p>Entender o que você precisa antes de qualquer proposta.</p></div>
+          </article>
+          <article class="passo">
+            <figure class="moldura" data-revelar="direita"><img src="img/m5.webp" alt="Porta de vidro com a luz da tarde entrando no corredor" loading="lazy"></figure>
+            <div><span class="n num">3</span><h3 data-linhas>O próximo passo,<br>por escrito</h3><p>Você sai sabendo o que vem a seguir e quando.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOMENTO-ASSINATURA: foto que abre até a tela cheia -->
+    <section data-expandir>
+      <div class="expandir-foto moldura">
+        <img src="img/expandir.webp" alt="Escadaria larga de concreto claro com sombras retas" loading="lazy">
+      </div>
+      <!-- confirmar: trocar pela foto da cidade do Matheus -->
+      <h2 class="expandir-titulo">Falar claro é o primeiro degrau.</h2>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="wrap galeria">
+      <header>
+        <h2 class="sec-titulo" data-linhas>O espaço</h2>
+        <p>Fotos de referência. Entram as do espaço real.</p>
+      </header>
+      <div data-mosaico>
+        <figure class="moldura" data-velocidade="-6"><img src="img/m1.webp" alt="Parede alta de concreto com luz lateral" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="4"><img src="img/m2.webp" alt="Faixa de sol sobre um muro de pedra" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-3"><img src="img/m4.webp" alt="Escada de concreto em um saguão" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="5"><img src="img/m3.webp" alt="Pilares de concreto em relevo" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-4"><img src="img/m7.webp" alt="Volumes de concreto de um prédio brutalista" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="3"><img src="img/m6.webp" alt="Cadeira branca ao lado de uma janela com cortina" loading="lazy"></figure>
+        <figure class="moldura" data-velocidade="-2"><img src="img/contato.webp" alt="Sol da tarde sobre parede e guarda-corpo" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS -->
+    <section class="wrap faq">
+      <figure class="moldura parallax" data-revelar="cima" data-parallax="6">
+        <img src="img/a2.webp" alt="Café e bloco de notas sobre mesa clara" loading="lazy">
+      </figure>
+      <div>
+        <h2 class="sec-titulo" data-linhas>Perguntas</h2>
+        <div style="margin-top:40px">
+          <details class="pergunta"><summary>Atende online?</summary><div class="resposta"><div><p>A confirmar com o Matheus.</p></div></div></details>
+          <details class="pergunta"><summary>Como marco o primeiro contato?</summary><div class="resposta"><div><p>Pelo WhatsApp. A resposta sai no horário de atendimento.</p></div></div></details>
+          <details class="pergunta"><summary>O que levo para a primeira conversa?</summary><div class="resposta"><div><p>A confirmar com o Matheus.</p></div></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato" data-luz>
+      <div class="wrap contato-grade">
+        <div>
+          <h2 data-linhas>Vamos<br>conversar?</h2>
+          <div class="linhas">
+            <!-- confirmar: WhatsApp, endereço e horário reais -->
+            <span>WhatsApp: <span class="confirmar">a confirmar</span></span>
+            <span>Endereço: <span class="confirmar">a confirmar</span></span>
+            <span>Horário: <span class="confirmar">a confirmar</span></span>
+          </div>
+          <div class="acoes">
+            <a class="cta" href="#contato" data-magnetico>Falar pelo WhatsApp</a>
+            <a href="#contato" data-rolar>Ver como chegar</a>
+          </div>
+        </div>
+        <figure class="moldura parallax" data-revelar="baixo" data-parallax="8">
+          <img src="img/m5.webp" alt="Corredor com porta de vidro e luz da tarde" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="grande" data-encaixar>Matheus Fagundes</div>
+      <div class="base">
+        <span>Registro profissional, endereço e horário a confirmar.</span>
+        <span>Fotos: Pexels. Prévia não publicada, para aprovação.</span>
+        <a href="#topo">Política de privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="cta zap-fixo" href="#contato">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
