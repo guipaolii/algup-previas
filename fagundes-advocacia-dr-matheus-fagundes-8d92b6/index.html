@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Fagundes Advocacia · Advocacia civil e imobiliária em Taubaté</title>
+<meta name="description" content="Advocacia civil, imobiliária, notarial e registral em Taubaté, com o Dr. Matheus Fagundes, OAB/SP 390.704.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#ECEFEC; --tinta:#0F2A22; --tinta-2:#5E7369; --linha:#C9D1CC; --noite:#0B1F19; --acento:#1F6B4F;
+  --fonte-titulo:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --fonte-texto:"Gambetta",Georgia,"Times New Roman",serif;
+  --corpo:1.125rem; --grao:.06;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:lining-nums proportional-nums}
+figure{margin:0}
+figcaption{font-family:var(--fonte-titulo);font-weight:500;font-size:.8rem;color:var(--tinta-2);margin-top:.6rem}
+
+/* faixa da prévia */
+.faixa-previa{background:var(--tinta);color:#DCE5E0;font-family:var(--fonte-titulo);font-weight:500;font-size:.78rem;text-align:center;padding:.5rem 1rem;position:relative;z-index:55}
+
+/* nav */
+[data-nav]{top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.1rem max(20px,4vw);font-family:var(--fonte-titulo);font-weight:500;font-size:.95rem}
+[data-nav].nav-solida{background:rgb(236 239 236 / .94);backdrop-filter:none;border-bottom:1px solid var(--linha)}
+.marca{font-weight:800;text-decoration:none;letter-spacing:-.02em;font-size:1.05rem}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.85rem 1.4rem;background:var(--tinta);color:var(--fundo);text-decoration:none;font-family:var(--fonte-titulo);font-weight:500;border-radius:3px}
+.cta::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#5FBF94}
+.cta.claro{background:var(--fundo);color:var(--tinta)}
+.cta.claro::before{background:var(--acento)}
+
+/* hero A */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 33%;gap:4vw;align-items:end;padding:10rem max(20px,4vw) 4.5rem}
+.hero h1{font-size:clamp(3rem,6.5vw,8.2rem);line-height:.92;padding-bottom:.05em}
+.hero .apoio{max-width:30ch;font-size:clamp(1.15rem,1.5vw,1.45rem);margin:2.2rem 0 2.2rem;color:var(--tinta)}
+.hero .linha-cta{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.hero .linha-cta small{font-family:var(--fonte-titulo);font-size:.85rem;color:var(--tinta-2)}
+.hero figure .moldura{aspect-ratio:3/4.3;border-radius:2px}
+
+/* manifesto sobre vídeo (assinatura) */
+.manifesto{position:relative;background:var(--noite);color:#E7EDE9;padding:clamp(140px,22vh,240px) max(20px,4vw);overflow:hidden}
+.manifesto video,.manifesto .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.manifesto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(11 31 25 / .92) 0%,rgb(11 31 25 / .55) 70%,rgb(11 31 25 / .3));z-index:1}
+.manifesto p{position:relative;z-index:2;font-weight:300;font-size:clamp(1.9rem,3.9vw,4rem);line-height:1.14;max-width:22ch;letter-spacing:-.01em}
+.manifesto .assina{position:relative;z-index:2;display:block;margin-top:3rem;font-family:var(--fonte-titulo);font-weight:500;font-size:.9rem;color:#A9BDB3}
+
+/* áreas */
+.areas{display:grid;grid-template-columns:28% 1fr;gap:5vw;padding:150px max(20px,4vw) 130px;align-items:start}
+.areas h2{font-size:clamp(2.2rem,4.8vw,4.8rem);margin-bottom:2.5rem}
+.areas .moldura{aspect-ratio:4/5;position:sticky;top:14vh}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:baseline;padding:1.35rem .2rem;text-decoration:none}
+.lista b{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(1.25rem,2.1vw,2rem);letter-spacing:-.02em;line-height:1.05}
+.lista span{color:var(--tinta-2)}
+.fluir-faixa{background:var(--acento);color:#F1F5F2}
+.fluir-faixa>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center;padding:0 .2rem}
+.fluir-faixa b{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(1.25rem,2.1vw,2rem);letter-spacing:-.02em}
+
+/* quem atende */
+.quem{display:grid;grid-template-columns:5fr 4fr 3fr;gap:4vw;padding:110px max(20px,4vw) 170px;align-items:end;border-top:1px solid var(--linha)}
+.quem .retrato{aspect-ratio:4/5}
+.quem h2{font-size:clamp(2rem,3.6vw,3.6rem);line-height:1}
+.quem .oab{display:inline-block;margin:1.2rem 0 2rem;font-family:var(--fonte-titulo);font-weight:500;padding:.35rem .7rem;border:1px solid var(--tinta)}
+.quem ul{list-style:none;margin:0;padding:0}
+.quem li{padding:.9rem 0;border-top:1px solid var(--linha)}
+.quem .obra .moldura{aspect-ratio:3/4.6}
+
+/* expandir */
+.expandir-titulo{font-size:clamp(2.4rem,6vw,6.4rem);max-width:13ch;line-height:.98;text-shadow:0 2px 30px rgb(0 0 0 / .35)}
+.expandir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(8 20 16 / .62),transparent 60%)}
+
+/* atendimento */
+.atend{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:200px max(20px,4vw) 140px}
+.atend h2{font-size:clamp(2.2rem,4.8vw,4.8rem);margin-bottom:4rem}
+.atos{position:relative}.atos ol{list-style:none;margin:0;padding:0}
+.atos .fio{position:absolute;left:1.55rem;top:.6rem;bottom:.6rem;width:1px;background:var(--acento)}
+.atos li{position:relative;display:grid;grid-template-columns:3.2rem 1fr;gap:1.6rem;padding-bottom:3.4rem}
+.atos li:last-child{padding-bottom:0}
+.atos .r{font-family:var(--fonte-titulo);font-weight:800;color:var(--acento);background:var(--fundo);text-align:center;padding:.2rem 0;font-size:1.05rem}
+.atos p{font-size:clamp(1.25rem,1.8vw,1.7rem);line-height:1.25}
+.atend .fotos{display:grid;grid-template-columns:1fr .55fr;gap:14px;align-items:end}
+.atend .fotos .moldura:first-child{aspect-ratio:4/5.2}
+.atend .fotos .moldura:last-child{aspect-ratio:1/1.3;margin-bottom:-60px}
+
+/* ficha (documentos) */
+.docs{display:grid;grid-template-columns:4fr 5fr;gap:5vw;padding:120px max(20px,4vw) 200px;align-items:center}
+.docs .moldura{aspect-ratio:16/11}
+.ficha{background:#F6F8F6;border:1px solid var(--linha);box-shadow:0 1px 0 var(--linha),0 18px 40px -28px rgb(15 42 34 / .35);padding:2.4rem 2.4rem 2rem 4.2rem;position:relative;border-radius:1px}
+.ficha::before{content:"";position:absolute;left:2.6rem;top:0;bottom:0;width:2px;background:var(--acento);opacity:.8}
+.ficha h2{font-size:clamp(1.8rem,3vw,3rem);margin-bottom:1.6rem}
+.ficha ol{list-style:none;margin:0;padding:0;counter-reset:d}
+.ficha li{counter-increment:d;padding:.85rem 0;border-bottom:1px solid var(--linha);display:flex;gap:1rem}
+.ficha li::before{content:"AV." counter(d);font-family:var(--fonte-titulo);font-weight:500;color:var(--tinta-2);font-size:.85rem;min-width:2.6rem;padding-top:.2rem}
+
+/* galeria */
+.galeria{padding:60px max(20px,4vw) 40px;overflow:hidden}
+.galeria h2{font-size:clamp(2.2rem,4.8vw,4.8rem);max-width:12ch;margin-bottom:3.5rem}
+[data-mosaico]{grid-template-columns:repeat(12,1fr);--mosaico-gap:14px;align-items:start}
+[data-mosaico] .moldura{border-radius:2px}
+.m1{grid-column:1/6;aspect-ratio:4/3}.m2{grid-column:6/9;aspect-ratio:3/4;margin-top:12vh}.m3{grid-column:9/13;aspect-ratio:4/5}
+.m4{grid-column:2/5;aspect-ratio:3/4}.m5{grid-column:5/10;aspect-ratio:16/10;margin-top:6vh}.m6{grid-column:10/13;aspect-ratio:3/4.4;margin-top:-8vh}
+.m7{grid-column:1/4;aspect-ratio:1/1}.m8{grid-column:4/8;aspect-ratio:4/5;margin-top:4vh}.m9{grid-column:8/13;aspect-ratio:16/9}
+.mosaico-leg{grid-column:1/-1}
+.cidade{padding:40px max(20px,2vw) 120px;text-align:left}
+.cidade h2{letter-spacing:-.045em;background-size:cover}
+.cidade p{font-family:var(--fonte-titulo);font-weight:500;color:var(--tinta-2);padding-left:max(0px,2vw)}
+
+/* perguntas */
+.faq{display:grid;grid-template-columns:1fr 1.25fr;gap:6vw;padding:130px max(20px,4vw) 150px;border-top:1px solid var(--linha)}
+.faq .moldura{aspect-ratio:4/5}
+.faq h2{font-size:clamp(2.2rem,4.8vw,4.8rem);margin-bottom:2.4rem}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta:last-of-type{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.4rem 0;font-family:var(--fonte-titulo);font-weight:500;font-size:clamp(1.1rem,1.5vw,1.35rem);min-height:48px}
+.pergunta summary::after{content:"+";font-weight:400;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding:0 0 1.5rem;max-width:52ch;color:var(--tinta-2)}
+
+/* contato */
+.contato{position:relative;background:var(--noite);color:#E7EDE9;padding:clamp(120px,18vh,200px) max(20px,4vw);overflow:hidden;--luz:rgb(95 191 148 / .10)}
+.contato .fundo{position:absolute;inset:0;z-index:-2;opacity:.28}
+.contato .fundo img{width:100%;height:100%;object-fit:cover}
+.contato-grade{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end}
+.contato h2{font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:.95;max-width:12ch}
+.contato .canais{display:grid;gap:1.1rem;font-family:var(--fonte-titulo);font-weight:500;font-size:clamp(1.05rem,1.4vw,1.25rem)}
+.contato .canais a{text-decoration:none;border-bottom:1px solid rgb(231 237 233 / .25);padding-bottom:.9rem;min-height:48px;display:block}
+.contato .canais small{display:block;color:#93A89D;font-weight:500;font-size:.8rem;margin-bottom:.2rem}
+.contato .cta{margin-top:3rem}
+
+/* rodapé */
+footer{padding:80px max(20px,4vw) 40px;font-family:var(--fonte-titulo);font-weight:500;font-size:.88rem;color:var(--tinta-2)}
+.nome-gigante{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.04em;color:var(--tinta);margin-bottom:3rem}
+.rod-grade{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:3rem;border-top:1px solid var(--tinta);padding-top:1.6rem}
+.rod-grade p{margin-bottom:.6rem}
+.rod-grade strong{color:var(--tinta)}
+.legal{margin-top:2.4rem;font-size:.78rem;max-width:90ch;line-height:1.55}
+footer details{margin-top:.6rem}
+footer details summary{cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+
+.zap-fixo{display:none}
+
+/* celular */
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav .cta{display:none}
+  .hero{grid-template-columns:1fr;padding-top:9rem;gap:2.2rem;min-height:auto}
+  .hero h1{font-size:12.2vw}
+  .faixa-previa{font-size:.7rem}
+  .hero figure{order:2;width:78%;margin-left:auto}
+  .areas,.quem,.atend,.docs,.faq,.contato-grade{grid-template-columns:1fr}
+  .areas{padding:100px 20px 90px}
+  .areas .moldura{position:relative;top:0;aspect-ratio:16/10}
+  .lista a{grid-template-columns:1fr;gap:.3rem}
+  .fluir-faixa{display:none}
+  .quem{padding:80px 20px 110px}
+  .quem .obra{display:none}
+  .atend{padding:120px 20px 110px}
+  .atend .fotos .moldura:last-child{margin-bottom:0}
+  .docs{padding:60px 20px 120px}
+  .ficha{padding:1.8rem 1.4rem 1.4rem 3rem}
+  .ficha::before{left:1.7rem}
+  [data-mosaico]{grid-template-columns:repeat(6,1fr);--mosaico-gap:10px}
+  .m1{grid-column:1/7}.m2{grid-column:1/4;margin-top:0}.m3{grid-column:4/7}.m4{grid-column:1/7;aspect-ratio:16/10}.m5{grid-column:1/7;margin-top:0}.m6{grid-column:1/7;margin-top:0;aspect-ratio:16/10}.m7{grid-column:1/4}.m8{grid-column:4/7;margin-top:0}.m9{grid-column:1/7}
+  .m4{grid-row:auto}
+  .faq{padding:100px 20px 110px}
+  .faq .moldura{aspect-ratio:16/10}
+  .rod-grade{grid-template-columns:1fr;gap:1.4rem}
+  .zap-fixo{display:inline-flex;box-shadow:0 10px 30px -10px rgb(0 0 0 / .5)}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Fagundes Advocacia.</div>
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#topo">Fagundes Advocacia</a>
+    <ul>
+      <li><a href="#areas" data-rolar>Áreas</a></li>
+      <li><a href="#atendimento" data-rolar>Atendimento</a></li>
+      <li><a href="#taubate" data-rolar>Taubaté</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <a class="cta" href="https://wa.me/5512981190126?text=Ol%C3%A1%2C%20Dr.%20Matheus.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <div>
+      <h1 data-linhas>Advocacia civil<br>e imobiliária<br>em Taubaté.</h1>
+      <p class="apoio" data-palavras data-atraso=".25">Do contrato à matrícula do imóvel, com o Dr. Matheus Fagundes.</p>
+      <div class="linha-cta">
+        <a class="cta" href="https://wa.me/5512981190126?text=Ol%C3%A1%2C%20Dr.%20Matheus.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+        <small class="num"><span class="sc">OAB</span>/SP 390.704</small>
+      </div>
+    </div>
+    <figure>
+      <div class="moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/teatro-vertical.webp" alt="Fachada do Teatro Metrópole, no centro de Taubaté" fetchpriority="high"></div>
+      <figcaption>Teatro Metrópole, centro de Taubaté</figcaption>
+    </figure>
+  </section>
+
+  <section class="manifesto" aria-label="Sobre o escritório">
+    <img class="poster" src="img/luz-parede.webp" alt="" aria-hidden="true">
+    <video src="img/luz-parede.mp4" poster="img/luz-parede.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+    <p data-acender>Todo imóvel tem uma história escrita na matrícula. Cada compra, cada herança, cada averbação. A gente lê essa história com calma e ajuda a escrever o próximo ato do jeito certo.</p>
+    <span class="assina num">Na advocacia desde 2017</span>
+  </section>
+
+  <section class="areas" id="areas">
+    <div>
+      <h2 data-linhas>Onde<br>atuamos</h2>
+      <div class="moldura parallax" data-revelar="esquerda" data-parallax="6"><img src="img/planta.webp" alt="Planta baixa de um imóvel impressa em papel" loading="lazy"></div>
+    </div>
+    <ul class="lista">
+      <li data-fluir><a href="#contato"><b>Direito imobiliário</b><span>Compra, venda, locação e regularização</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Direito imobiliário</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Notarial e registral</b><span>Escrituras, averbações e matrícula</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Notarial e registral</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Direito civil</b><span>Contratos previstos no Código Civil</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Direito civil</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Família e sucessões</b><span>Divórcio, pensão, inventário e alvará</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Família e sucessões</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Extrajudicial</b><span>Inventário e divórcio feitos em cartório</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Extrajudicial</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Defesa do consumidor</b><span>Problemas com compras e serviços</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Defesa do consumidor</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Previdenciário</b><span>Pensão por morte e aposentadoria, no INSS</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Previdenciário</b><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><b>Minutas de contrato</b><span>Compra e venda e locação de imóvel</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Minutas de contrato</b><span>Falar sobre isso</span></div></div></li>
+    </ul>
+  </section>
+
+  <section class="quem" aria-label="Quem atende">
+    <figure>
+      <div class="moldura retrato" data-revelar="cima"><img src="img/retrato.webp" alt="Dr. Matheus Fagundes diante da estante de livros" loading="lazy"></div>
+    </figure>
+    <div>
+      <h2 data-linhas>Matheus Fagundes</h2>
+      <span class="oab num"><span class="sc">OAB</span>/SP 390.704</span>
+      <ul>
+        <li>Pós-graduado em Direito Imobiliário e Registral (<span class="sc">IPEMIG</span>)</li>
+        <li>Pós-graduado em Registro de Imóveis e Direito Notarial (Univitória)</li>
+        <li>Autor do livro <i>Inspeção Judicial</i> (2018 e 2023)</li>
+        <li>Comissões da <span class="sc">OAB</span> Taubaté, 2025/2027</li>
+      </ul>
+    </div>
+    <figure class="obra">
+      <div class="moldura parallax" data-revelar="baixo" data-parallax="10"><img src="img/papeis-pilha.webp" alt="Pilha de papéis antigos" loading="lazy"></div>
+    </figure>
+  </section>
+
+  <section data-expandir aria-label="Taubaté">
+    <div class="expandir-foto moldura"><img src="img/telhados.webp" alt="Telhados dos bairros centrais de Taubaté" loading="lazy"></div>
+    <h2 class="expandir-titulo">Cada telhado de Taubaté tem uma matrícula.</h2>
+  </section>
+
+  <section class="atend" id="atendimento">
+    <div>
+      <h2 data-linhas>Como é<br>o atendimento</h2>
+      <div class="atos"><span class="fio" data-linha-tempo aria-hidden="true"></span><ol>
+        <li><span class="r">R.1</span><p>Você chama no WhatsApp e conta o caso.</p></li>
+        <li><span class="r">AV.2</span><p>Conversa por telefone ou vídeo, com hora marcada.</p></li>
+        <li><span class="r">R.3</span><p>Leitura dos documentos e o caminho possível, explicado com clareza.</p></li>
+      </ol></div>
+    </div>
+    <div class="fotos">
+      <div class="moldura" data-fatias="6"><img src="img/pastas.webp" alt="Pastas de documentos empilhadas" loading="lazy"></div>
+      <div class="moldura parallax" data-revelar="direita" data-parallax="10"><img src="img/assinatura.webp" alt="Caneta assinando um papel" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="docs" aria-label="Para a primeira conversa">
+    <div class="moldura parallax" data-revelar="esquerda" data-parallax="8"><img src="img/plantas-mesa.webp" alt="Plantas de projeto sobre a mesa" loading="lazy"></div>
+    <div class="ficha">
+      <h2 data-linhas>Para a primeira conversa</h2>
+      <ol>
+        <li>Matrícula atualizada do imóvel</li>
+        <li>Contrato ou escritura que você tiver</li>
+        <li>RG, CPF e comprovante de endereço</li>
+        <li>Certidões de casamento ou de óbito, se houver</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="galeria" id="taubate">
+    <h2 data-linhas>A cidade onde trabalhamos</h2>
+    <div data-mosaico>
+      <figure class="moldura m1" data-velocidade="-6"><img src="img/skyline.webp" alt="Vista de Taubaté com a Serra da Mantiqueira ao fundo" loading="lazy"></figure>
+      <figure class="moldura m2" data-velocidade="8"><img src="img/teatro-fachada.webp" alt="Fachada ornamentada do Teatro Metrópole" loading="lazy"></figure>
+      <figure class="moldura m3" data-velocidade="-3"><img src="img/estacao.webp" alt="Antiga estação ferroviária de Taubaté" loading="lazy"></figure>
+      <figure class="moldura m4" data-velocidade="5"><img src="img/luz-degrau.webp" alt="Luz do fim de tarde num degrau de pedra" loading="lazy"></figure>
+      <figure class="moldura m5" data-velocidade="-5"><img src="img/por-do-sol.webp" alt="Pôr do sol sobre um lago em Taubaté" loading="lazy"></figure>
+      <figure class="moldura m6" data-velocidade="7"><img src="img/santuario.webp" alt="Santuário de São Benedito, em Taubaté" loading="lazy"></figure>
+      <figure class="moldura m7" data-velocidade="-4"><img src="img/sala-vazia.webp" alt="Sala vazia de um imóvel com janelas amplas" loading="lazy"></figure>
+      <figure class="moldura m8" data-velocidade="6"><img src="img/trilho.webp" alt="Linha de trem atravessando Taubaté" loading="lazy"></figure>
+      <figure class="moldura m9" data-velocidade="-3"><img src="img/chaves-escada.webp" alt="Mão segurando as chaves de um imóvel na escada" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="cidade" aria-label="Taubaté">
+    <h2 data-encaixar data-texto-foto style="--foto:url(img/telhados.webp)">Taubaté</h2>
+    <p>Vale do Paraíba, São Paulo</p>
+  </section>
+
+  <section class="faq" aria-label="Perguntas frequentes">
+    <div class="moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/sombra-parede.webp" alt="Sombra de uma grade numa parede clara" loading="lazy"></div>
+    <div>
+      <h2 data-linhas>Perguntas<br>frequentes</h2>
+      <details class="pergunta"><summary>O que é a matrícula do imóvel?</summary><div class="resposta"><div><p>É a ficha do imóvel no Cartório de Registro de Imóveis. Ali aparecem o dono, as vendas, as heranças e o que pesa sobre ele.</p></div></div></details>
+      <details class="pergunta"><summary>Inventário pode ser feito em cartório?</summary><div class="resposta"><div><p>Pode, quando os herdeiros são maiores, capazes e estão de acordo. Se não, o caminho é o processo judicial.</p></div></div></details>
+      <details class="pergunta"><summary>O atendimento é presencial?</summary><div class="resposta"><div><p>O escritório fica em Taubaté e atende por telefone e por vídeo, com hora marcada.</p></div></div></details>
+      <details class="pergunta"><summary>Qual o horário?</summary><div class="resposta"><div><p>De segunda a sexta, das 9h às 18h. Sábado e domingo, só com agendamento feito com sete dias de antecedência.</p></div></div></details>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-luz>
+    <div class="fundo" aria-hidden="true"><img src="img/luz-degrau.webp" alt="" loading="lazy"></div>
+    <div class="contato-grade">
+      <div>
+        <h2 data-linhas>Conte o seu caso.</h2>
+        <a class="cta claro" href="https://wa.me/5512981190126?text=Ol%C3%A1%2C%20Dr.%20Matheus.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+      </div>
+      <div class="canais">
+        <a href="tel:+5512981190126"><small>Ligar para o escritório</small><span class="num">(12) 98119-0126</span></a>
+        <a href="mailto:matheusfagundes@adv.oabsp.org.br"><small>Enviar e-mail</small>matheusfagundes@adv.oabsp.org.br</a>
+        <a href="#contato"><small>Horário</small>Segunda a sexta, 9h às 18h</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="nome-gigante" data-encaixar>Fagundes Advocacia</div>
+  <div class="rod-grade">
+    <div>
+      <p><strong>Matheus Fagundes Matos Pereira de Gouvêa</strong></p>
+      <p class="num">OAB/SP 390.704 · Taubaté-SP</p>
+      <p class="num">(12) 98119-0126 · segunda a sexta, 9h às 18h</p>
+    </div>
+    <div>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+    </div>
+    <div>
+      <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao seu contato, nos termos da LGPD.</p></details>
+    </div>
+  </div>
+  <p class="legal">Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB). Fotos: Pexels; Wikimedia Commons: Themium (CC BY-SA 4.0 e CC0), enioprado e ROBINSONROY (CC BY-SA 3.0), Geogast (CC BY 4.0), HelenCampos (CC BY-SA 4.0).</p>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5512981190126?text=Ol%C3%A1%2C%20Dr.%20Matheus.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
