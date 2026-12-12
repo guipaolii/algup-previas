@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antonia Mendes Advogada · Família, sucessões e consumidor em Osasco</title>
+<meta name="description" content="Advocacia de família, sucessões e direito do consumidor no Centro de Osasco, com atendimento presencial e online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bagnard@5/index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#161718; --fundo-2:#1E1F21; --tinta:#E9E7E1; --tinta-2:#8A8C8E; --linha:#34363A; --acento:#E8C547;
+  --fonte-titulo:"Bagnard", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06; --corpo:1.0625rem;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{letter-spacing:-.015em}
+.siglas{font-variant-caps:all-small-caps;letter-spacing:.04em}
+
+/* faixa da prévia */
+.faixa-previa{background:#0E0F10;color:var(--tinta-2);font-size:.8125rem;text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--linha)}
+.faixa-previa b{color:var(--tinta);font-weight:600}
+
+/* nav */
+[data-nav]{top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.1rem max(20px,4vw);transition:background-color .4s}
+[data-nav].nav-solida .nav{background:rgb(22 23 24 / .92);backdrop-filter:none}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--fonte-titulo);font-size:1.35rem;line-height:1}
+.marca svg{width:26px;height:30px;flex:none}
+.nav-links{display:flex;gap:2rem;font-size:.9375rem}
+.nav-links a{text-decoration:none;color:var(--tinta)}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:0 1.35rem;border-radius:2px;background:var(--tinta);color:var(--fundo);text-decoration:none;font-weight:600;font-size:.9375rem}
+.cta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acento);flex:none}
+.cta.claro{background:transparent;color:var(--tinta);border:1px solid rgb(233 231 225 / .4)}
+.cta.claro::before{display:none}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#F2F0EA;overflow:hidden}
+.hero .fundo{position:absolute;inset:0}
+.hero .fundo img{object-position:38% 40%}
+.hero .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(10 10 11/.55) 0%,rgb(10 10 11/.25) 35%,rgb(10 10 11/.78) 100%)}
+.arco-svg{position:absolute;right:8vw;top:16vh;width:min(30vw,360px);height:auto;z-index:2;opacity:.9}
+.arco-svg path{fill:none;stroke:var(--acento);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.hero-conteudo{position:absolute;inset:auto 0 0 0;z-index:3;display:grid;grid-template-columns:1fr minmax(240px,23rem);align-items:end;gap:2rem;padding:0 max(20px,4vw) 7vh}
+.hero h1{font-size:clamp(3rem,8.4vw,9.5rem);line-height:.98}
+.hero-apoio{display:grid;gap:1.4rem;padding-bottom:.6rem}
+.hero-apoio p{font-size:1.0625rem;color:#D9D7D1;max-width:26ch}
+
+/* manifesto sobre vídeo */
+.manifesto{position:relative;min-height:115vh;display:grid;place-items:center;overflow:hidden}
+.manifesto video,.manifesto .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.manifesto::after{content:"";position:absolute;inset:0;background:rgb(16 16 17/.5)}
+.manifesto p{position:relative;z-index:2;font-family:var(--fonte-titulo);font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.12;max-width:21ch;padding:0 max(20px,4vw);text-align:left}
+
+/* áreas */
+.areas{padding:200px 0 120px}
+.areas-topo{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:end;margin-bottom:9vh}
+.areas-topo h2{font-size:clamp(2.6rem,5.4vw,5.6rem)}
+.indice{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.indice li{border-bottom:1px solid var(--linha)}
+.indice a{display:flex;justify-content:space-between;align-items:baseline;padding:1.05rem 0;text-decoration:none;font-family:var(--fonte-titulo);font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.indice a span{font-family:var(--fonte-texto);font-size:.875rem;color:var(--tinta-2)}
+.indice .fluir-faixa{background:var(--acento);color:#161718}
+.indice .fluir-faixa>div{display:flex;align-items:center;font-family:var(--fonte-titulo);font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.pilha{padding-inline:max(20px,4vw)}
+.pilha-item{margin:0;border-radius:4px;overflow:hidden;background:#0d0d0e}
+.pilha-item img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.pilha-item figcaption{position:absolute;inset:auto 0 0 0;padding:clamp(1.4rem,4vw,3.6rem);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;background:linear-gradient(0deg,rgb(12 12 13/.85),transparent)}
+.pilha-item h3{font-size:clamp(2.8rem,7vw,7.4rem)}
+.pilha-item ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:1.0625rem;text-align:right}
+.pilha-item ul li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acento);margin-right:.6rem;vertical-align:middle}
+
+/* quem atende */
+.quem{padding:160px 0 200px;background:var(--fundo-2)}
+.quem .wrap{display:grid;grid-template-columns:5fr 6fr;gap:7vw;align-items:center}
+.retrato{aspect-ratio:3/4;border-radius:999px 999px 3px 3px;outline:1px solid var(--acento);outline-offset:12px;margin:12px}
+.retrato img{object-position:50% 25%}
+.quem h2{font-size:clamp(3rem,6.6vw,6.8rem);margin-bottom:2.2rem}
+.quem dl{margin:0;display:grid;gap:0;border-top:1px solid var(--linha)}
+.quem dl div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--linha)}
+.quem dt{color:var(--tinta-2);font-size:.9375rem}
+.quem dd{margin:0}
+
+/* passos */
+.passos{padding:140px 0}
+.passos .wrap{display:grid;grid-template-columns:6fr 5fr;gap:7vw}
+.passos h2{font-size:clamp(2.6rem,5.4vw,5.6rem);margin-bottom:8vh}
+.linha-wrap{position:relative;padding-left:3.2rem}
+.linha-trilho{position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:1px;background:var(--linha)}
+.linha-trilho i{position:absolute;inset:0;background:var(--acento)}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;gap:3.2rem}
+.passos li{position:relative}
+.passos li::before{content:"";position:absolute;left:-2.98rem;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--fundo);border:1px solid var(--acento)}
+.passos .n{font-variant-numeric:tabular-nums lining-nums;color:var(--acento);font-size:.9375rem}
+.passos h3{font-size:clamp(1.7rem,2.6vw,2.5rem);margin:.3rem 0 .45rem}
+.passos li p{color:var(--tinta-2);max-width:36ch}
+.passos-foto{position:sticky;top:12vh;align-self:start;aspect-ratio:4/5;border-radius:999px 999px 3px 3px}
+
+/* documentos */
+.docs{padding:120px 0 220px}
+.docs .wrap{display:grid;grid-template-columns:4fr 5fr;gap:6vw;align-items:center}
+.docs-foto{aspect-ratio:2/3;border-radius:3px}
+.docs h2{font-size:clamp(2.4rem,4.6vw,4.8rem);margin-bottom:2.4rem}
+.docs ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.docs li{display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--linha);font-size:1.125rem}
+.docs li span{color:var(--tinta-2);font-size:.9375rem;text-align:right}
+
+/* Osasco */
+.cidade{padding:80px 0 160px;overflow:hidden}
+.cidade h2{font-size:24.5vw;letter-spacing:-.035em;text-align:center;line-height:.95;margin:0 -1vw}
+.cidade-legenda{display:flex;justify-content:space-between;gap:2rem;padding:0 max(20px,4vw);margin:1rem 0 9vh;color:var(--tinta-2);font-size:.9375rem}
+.mosaico{padding-inline:max(20px,4vw);grid-template-columns:repeat(12,1fr);--mosaico-gap:14px}
+.mosaico figure{border-radius:3px}
+.mosaico figure:nth-child(1){grid-column:1/5;aspect-ratio:3/4}
+.mosaico figure:nth-child(2){grid-column:5/10;aspect-ratio:4/3;align-self:end}
+.mosaico figure:nth-child(3){grid-column:10/13;aspect-ratio:3/4;margin-top:12vh}
+.mosaico figure:nth-child(4){grid-column:2/7;aspect-ratio:16/10}
+.mosaico figure:nth-child(5){grid-column:7/10;aspect-ratio:4/5}
+.mosaico figure:nth-child(6){grid-column:10/13;aspect-ratio:1/1;margin-top:-6vh}
+
+/* escritório */
+.escritorio{padding:120px 0 140px;background:var(--fundo-2)}
+.escritorio .wrap{display:grid;grid-template-columns:7fr 4fr;gap:6vw;align-items:end}
+.escritorio-foto{aspect-ratio:16/11;border-radius:3px;margin-left:calc(-1 * max(20px,4vw))}
+.escritorio h2{font-size:clamp(2.4rem,4.4vw,4.6rem);margin-bottom:1.6rem}
+.escritorio address{font-style:normal;font-size:1.1875rem;line-height:1.5;margin-bottom:2rem}
+.links-linha{display:flex;flex-wrap:wrap;gap:1.4rem 2rem}
+.links-linha a{text-decoration:none;border-bottom:1px solid var(--acento);padding-bottom:2px;min-height:32px;display:inline-flex;align-items:end}
+
+/* perguntas */
+.faq{padding:180px 0 140px}
+.faq .wrap{display:grid;grid-template-columns:4fr 7fr;gap:6vw}
+.faq-foto{aspect-ratio:3/4;border-radius:3px;position:sticky;top:12vh;align-self:start}
+.faq h2{font-size:clamp(2.4rem,4.6vw,4.8rem);margin-bottom:3rem}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta:last-child{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.5rem 0;font-family:var(--fonte-titulo);font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.2}
+.pergunta summary::after{content:"+";font-family:var(--fonte-texto);font-weight:300;font-size:1.6rem;line-height:1;color:var(--acento);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding:0 0 1.6rem;color:var(--tinta-2);max-width:52ch}
+
+/* contato */
+.contato{position:relative;min-height:100vh;display:grid;align-items:end;color:#F2F0EA;overflow:hidden}
+.contato .fundo{position:absolute;inset:0}
+.contato .fundo::after{content:"";position:absolute;inset:0;background:rgb(10 10 11/.5)}
+.contato-conteudo{position:relative;z-index:2;padding:0 max(20px,4vw) 12vh;display:grid;gap:2.4rem}
+.contato h2{font-size:clamp(3.2rem,9vw,10rem);line-height:.98}
+.contato-botoes{display:flex;flex-wrap:wrap;gap:1rem}
+
+/* rodapé */
+footer{padding:110px max(20px,4vw) 40px;border-top:1px solid var(--linha)}
+.rodape-grade{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:3rem;margin-bottom:5rem;font-size:.9375rem}
+.rodape-grade p{color:var(--tinta-2);max-width:42ch}
+.rodape-grade p + p{margin-top:.8rem}
+.rodape-grade a{text-decoration:none}
+.rodape-nome{font-family:var(--fonte-titulo);color:var(--tinta)}
+.rodape-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.6rem;color:var(--tinta-2);font-size:.8125rem}
+.rodape-base details summary{cursor:pointer}
+.rodape-base details p{max-width:60ch;margin-top:.6rem}
+
+/* WhatsApp fixo (celular) */
+.zap-fixo{display:none;transition:opacity .4s, transform .4s}
+.zap-fixo.escondido{opacity:0;transform:translateY(20px);pointer-events:none}
+
+@media (max-width: 900px){
+  .nav-links{display:none}
+  .nav .cta{display:none}
+  .arco-svg{right:6vw;top:13vh;width:44vw}
+  .hero-conteudo{grid-template-columns:1fr;gap:1.6rem;padding-bottom:10vh}
+  .hero h1{font-size:13.2vw}
+  .manifesto{min-height:90vh}
+  .areas{padding:120px 0 80px}
+  .areas-topo,.quem .wrap,.passos .wrap,.docs .wrap,.escritorio .wrap,.faq .wrap{grid-template-columns:1fr}
+  .pilha-item figcaption{grid-template-columns:1fr;gap:1rem}
+  .pilha-item ul{text-align:left}
+  .quem{padding:110px 0 130px}
+  .retrato{max-width:78%;margin:12px auto 2rem}
+  .quem dl div{grid-template-columns:1fr;gap:.2rem}
+  .passos{padding:100px 0}
+  .passos-foto{position:relative;top:0;max-width:70%;order:-1}
+  .docs{padding:80px 0 130px}
+  .docs-foto{aspect-ratio:4/5}
+  .cidade h2{font-size:25vw}
+  .cidade-legenda{flex-direction:column;gap:.3rem}
+  .mosaico{grid-template-columns:repeat(6,1fr)}
+  .mosaico figure:nth-child(1){grid-column:1/4}
+  .mosaico figure:nth-child(2){grid-column:4/7;aspect-ratio:3/4}
+  .mosaico figure:nth-child(3){grid-column:1/7;aspect-ratio:16/10;margin-top:0}
+  .mosaico figure:nth-child(4){grid-column:1/5}
+  .mosaico figure:nth-child(5){grid-column:5/7;aspect-ratio:2/3}
+  .mosaico figure:nth-child(6){grid-column:2/6;margin-top:0}
+  .escritorio-foto{margin-left:calc(-1 * max(20px,4vw));margin-right:calc(-1 * max(20px,4vw))}
+  .faq{padding:110px 0 100px}
+  .faq-foto{position:relative;top:0;aspect-ratio:16/10}
+  .contato h2{font-size:14vw}
+  .rodape-grade{grid-template-columns:1fr;gap:2rem}
+  .zap-fixo{display:inline-flex;box-shadow:0 8px 30px rgb(0 0 0/.45)}
+  footer{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="faixa-previa">Prévia de site feita pela <b>AlgUp Digital</b> para Antonia Mendes Advogada.</div>
+  <div class="nav">
+    <a class="marca" href="#topo" aria-label="Antonia Mendes, início">
+      <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M1 29 V13 A12 12 0 0 1 25 13 V29" fill="none" stroke="#E8C547" stroke-width="1.3"/></svg>
+      Antonia Mendes
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a>
+      <a href="#atendimento" data-rolar>Atendimento</a>
+      <a href="#escritorio" data-rolar>Escritório</a>
+    </nav>
+    <a class="cta" href="https://wa.me/5511963225330?text=Ol%C3%A1%2C%20Dra.%20Antonia.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <figure class="fundo moldura parallax" data-revelar="baixo" data-parallax="6" style="margin:0">
+      <img src="img/hero-arco.webp" alt="O Arco de Osasco iluminado à noite" fetchpriority="high" width="1920" height="1440">
+    </figure>
+    <svg class="arco-svg" viewBox="0 0 200 300" aria-hidden="true"><path d="M10 300 V100 A90 90 0 0 1 190 100 V300"/></svg>
+    <div class="hero-conteudo">
+      <h1 data-linhas>Família, herança<br>e consumidor.<br>Em Osasco.</h1>
+      <div class="hero-apoio">
+        <p data-palavras data-atraso=".2">Presencial no Centro de Osasco e online para todo o Brasil.</p>
+        <a class="cta" data-magnetico href="https://wa.me/5511963225330?text=Ol%C3%A1%2C%20Dra.%20Antonia.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Como a Dra. Antonia trabalha">
+    <img class="poster" src="img/manifesto-poster.webp" alt="" loading="lazy">
+    <video src="img/manifesto.mp4" poster="img/manifesto-poster.webp" playsinline muted loop autoplay preload="metadata" aria-hidden="true"></video>
+    <p data-acender>Um divórcio, a guarda dos filhos, um inventário parado, um PIX que sumiu. Tudo começa com uma conversa clara, sem juridiquês.</p>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap areas-topo">
+      <h2 data-linhas>Onde a<br>Dra. Antonia atua</h2>
+      <ul class="indice">
+        <li data-fluir><a href="#familia">Família <span>divórcio, guarda, pensão</span></a><div class="fluir-faixa" aria-hidden="true"><div>Família</div></div></li>
+        <li data-fluir><a href="#sucessoes">Sucessões <span>inventário, testamento</span></a><div class="fluir-faixa" aria-hidden="true"><div>Sucessões</div></div></li>
+        <li data-fluir><a href="#consumidor">Consumidor <span>bancos, PIX, cobranças</span></a><div class="fluir-faixa" aria-hidden="true"><div>Consumidor</div></div></li>
+      </ul>
+    </div>
+    <div class="pilha" data-empilhar>
+      <figure class="pilha-item moldura" id="familia">
+        <img src="img/area-familia.webp" alt="Mãe e filho de mãos dadas, de costas" loading="lazy" style="object-position:50% 40%">
+        <figcaption><h3>Família</h3><ul><li>Divórcio em cartório ou na Justiça</li><li>Guarda e convivência</li><li>Pensão alimentícia</li><li>União estável</li><li>Medidas protetivas</li></ul></figcaption>
+      </figure>
+      <figure class="pilha-item moldura" id="sucessoes">
+        <img src="img/area-sucessoes.webp" alt="Mão girando a chave de uma porta" loading="lazy">
+        <figcaption><h3>Sucessões</h3><ul><li>Inventário judicial e em cartório</li><li>Testamento</li><li>Partilha entre herdeiros</li><li>Planejamento sucessório</li></ul></figcaption>
+      </figure>
+      <figure class="pilha-item moldura" id="consumidor">
+        <img src="img/area-consumidor.webp" alt="Cartão passando numa maquininha" loading="lazy">
+        <figcaption><h3>Consumidor</h3><ul><li>Fraude bancária e golpe do PIX</li><li>Empréstimo não autorizado no <span class="siglas">INSS</span></li><li>Cobrança indevida</li></ul></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="quem" id="quem">
+    <div class="wrap">
+      <figure class="retrato moldura parallax" data-revelar="cima" data-parallax="5">
+        <img src="img/antonia.webp" alt="Retrato de Antonia Mendes, advogada" loading="lazy">
+      </figure>
+      <div>
+        <h2 data-linhas>Antonia<br>Mendes</h2>
+        <dl data-surgir>
+          <div><dt>Formação</dt><dd>Pós-graduada em Família, Sucessões e Consumidor</dd></div>
+          <div><dt>Atuação</dt><dd>Mais de 7 anos na advocacia</dd></div>
+          <div><dt>Atende</dt><dd>No Centro de Osasco e online</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos" id="atendimento" data-luz>
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>Como funciona<br>o atendimento</h2>
+        <div class="linha-wrap">
+          <div class="linha-trilho"><i data-linha-tempo></i></div>
+          <ol>
+            <li><span class="n">1</span><h3>A mensagem</h3><p>Você conta, pelo WhatsApp, o que aconteceu.</p></li>
+            <li><span class="n">2</span><h3>A conversa</h3><p>Presencial no escritório ou por vídeo, no horário combinado.</p></li>
+            <li><span class="n">3</span><h3>Os documentos</h3><p>A Dra. Antonia diz o que reunir e o caminho possível.</p></li>
+            <li><span class="n">4</span><h3>O acompanhamento</h3><p>Cada andamento do caso é avisado por mensagem.</p></li>
+          </ol>
+        </div>
+      </div>
+      <figure class="passos-foto moldura parallax" data-revelar="baixo" data-parallax="6">
+        <img src="img/passos.webp" alt="Mão abrindo a persiana contra a luz" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="docs">
+    <div class="wrap">
+      <div class="docs-foto moldura" data-fatias="6">
+        <img src="img/documentos.webp" alt="Pilha de papéis antigos" loading="lazy">
+      </div>
+      <div>
+        <h2 data-linhas>Para a primeira<br>conversa</h2>
+        <ul>
+          <li>RG e CPF <span>todos os casos</span></li>
+          <li>Certidão de casamento ou nascimento <span>família</span></li>
+          <li>Certidão de óbito e bens <span>inventário</span></li>
+          <li>Extratos e prints <span>consumidor</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cidade" aria-label="Osasco">
+    <h2 data-texto-foto style="--foto:url(img/osasco-letras.webp)">Osasco</h2>
+    <div class="cidade-legenda"><span>O escritório fica no Centro, perto do calçadão.</span><span>Rua Antônio Agu, 1010</span></div>
+    <div class="mosaico" data-mosaico>
+      <figure class="moldura" data-velocidade="-5"><img src="img/osasco-5.webp" alt="Rua de comércio em Osasco" loading="lazy" style="object-position:30% 50%"></figure>
+      <figure class="moldura" data-velocidade="4"><img src="img/osasco-1.webp" alt="Vista dos prédios de Osasco" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="-8"><img src="img/osasco-2.webp" alt="Osasco vista do alto" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="6"><img src="img/osasco-3.webp" alt="Panorama de Osasco" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="-3"><img src="img/osasco-6.webp" alt="Casas coloridas numa rua de Osasco" loading="lazy" style="object-position:60% 50%"></figure>
+      <figure class="moldura" data-velocidade="5"><img src="img/osasco-4.webp" alt="Centro de Osasco visto de cima" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="escritorio" id="escritorio">
+    <div class="wrap">
+      <figure class="escritorio-foto moldura parallax" data-revelar="esquerda" data-parallax="6">
+        <img src="img/escritorio.webp" alt="Sala com luz da janela no chão" loading="lazy" style="object-position:50% 60%">
+      </figure>
+      <div>
+        <h2 data-linhas>O escritório</h2>
+        <address>Rua Antônio Agu, 1010, sala 23<br>Centro, Osasco</address>
+        <div class="links-linha">
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Antonio%20Agu%2C%201010%2C%20Osasco%20SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+          <a href="tel:+5511963225330" data-rolar>Ligar para o escritório</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <figure class="faq-foto moldura" data-revelar="cima">
+        <img src="img/perguntas.webp" alt="Cadeira perto da janela com cortina" loading="lazy">
+      </figure>
+      <div>
+        <h2 data-linhas>Perguntas<br>frequentes</h2>
+        <details class="pergunta"><summary>O divórcio pode ser feito em cartório?</summary><div class="resposta"><div><p>Pode, quando o casal está de acordo e não há filhos menores ou incapazes.</p></div></div></details>
+        <details class="pergunta"><summary>Existe prazo para abrir o inventário?</summary><div class="resposta"><div><p>A lei pede a abertura em até 2 meses do falecimento. Depois disso pode haver multa no imposto.</p></div></div></details>
+        <details class="pergunta"><summary>Caí num golpe do PIX. O que faço primeiro?</summary><div class="resposta"><div><p>Avise o banco na hora, registre o boletim de ocorrência e guarde prints e comprovantes.</p></div></div></details>
+        <details class="pergunta"><summary>Preciso ir até Osasco?</summary><div class="resposta"><div><p>Não. O atendimento também acontece por vídeo, para qualquer cidade.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-cortina>
+    <figure class="fundo moldura" style="margin:0"><img src="img/contato.webp" alt="Luz da janela em faixas na parede" loading="lazy"></figure>
+    <div class="contato-conteudo">
+      <h2 data-linhas>Conte o que<br>aconteceu.</h2>
+      <div class="contato-botoes">
+        <a class="cta" data-magnetico href="https://wa.me/5511963225330?text=Ol%C3%A1%2C%20Dra.%20Antonia.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+        <a class="cta claro" href="tel:+5511963225330">Ligar (11) 96322-5330</a>
+        <a class="cta claro" href="mailto:antoniamendes@adv.oabsp.org.br">Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rodape-grade">
+    <div>
+      <p class="rodape-nome">Antonia Mendes Advogada</p>
+      <p>Rua Antônio Agu, 1010, sala 23, Centro, Osasco</p>
+    </div>
+    <div>
+      <p><a href="tel:+5511963225330">(11) 96322-5330</a></p>
+      <p><a href="mailto:antoniamendes@adv.oabsp.org.br">antoniamendes@adv.oabsp.org.br</a></p>
+      <p><a href="https://www.instagram.com/antoniamendesadv" target="_blank" rel="noopener">Instagram @antoniamendesadv</a></p>
+    </div>
+    <div>
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do <span class="siglas">CFOAB</span>).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+    </div>
+  </div>
+  <div data-encaixar class="rodape-nome" aria-hidden="true">Antonia Mendes</div>
+  <div class="rodape-base">
+    <details id="privacidade"><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao contato e tratados conforme a <span class="siglas">LGPD</span>.</p></details>
+    <span>Fotos: Pexels e Wikimedia Commons (CC BY 2.0, CC BY-SA 4.0, domínio público)</span>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5511963225330?text=Ol%C3%A1%2C%20Dra.%20Antonia.%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+(() => { const z = document.querySelector('.zap-fixo'), h = document.querySelector('.hero');
+  const f = () => z.classList.toggle('escondido', h.getBoundingClientRect().bottom > innerHeight * .35);
+  f(); addEventListener('scroll', f, { passive: true }); })();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
