@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>JCR Advocacia · Direito de família em Santo André</title>
+<meta name="description" content="Dra. Juliana Cyrino Rodrigues, OAB/SP 235.846. Divórcio, guarda, pensão e inventário no Bairro Jardim, Santo André.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#F1F1EF; --fundo-2:#E8E6E5; --tinta:#2A0F17; --tinta-2:#6E5F63; --linha:#D8D3D3; --noite:#1B0A10; --acento:#7B1E32;
+  --fonte-titulo:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --fonte-texto:"Gambetta",Georgia,"Times New Roman",serif;
+  --grao:.06; --corpo:1.125rem;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.ponto{color:var(--acento)}
+figure{margin:0}
+.g{padding-inline:max(20px,4vw)}
+
+.previa{background:var(--tinta);color:#E9DFE1;font-size:.8rem;line-height:1.3;text-align:center;padding:.55rem 1rem;min-height:34px;position:relative;z-index:51}
+
+[data-nav]{top:34px;padding:1rem max(20px,4vw);display:flex;align-items:center;gap:2rem}
+[data-nav].nav-solida{top:0;background:rgb(241 241 239 / .94)}
+.marca{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.03em;font-size:1.35rem;text-decoration:none;margin-right:auto;line-height:1}
+.marca b{color:var(--acento)}
+.nav-links{display:flex;gap:1.8rem;font-size:.98rem}
+.nav-links a{text-decoration:none;color:var(--tinta-2)}
+.nav-links a:hover{color:var(--tinta)}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.8rem 1.35rem;border:1px solid var(--tinta);color:var(--tinta);text-decoration:none;font-family:var(--fonte-titulo);font-weight:500;font-size:.95rem;border-radius:2px;transition:background .4s,color .4s}
+.cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acento)}
+.cta:hover{background:var(--tinta);color:var(--fundo)}
+.cta.cheio{background:var(--tinta);color:var(--fundo)}
+.cta.cheio:hover{background:transparent;color:var(--tinta)}
+.link{display:inline-flex;min-height:48px;align-items:center;color:var(--tinta-2);text-decoration:none;border-bottom:1px solid var(--linha)}
+
+/* hero J */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:104px;padding-bottom:3vh;overflow:hidden}
+.faixa .faixa-trilho figure{width:29vw;height:22vh;min-height:150px;overflow:hidden}
+.faixa img{width:100%;height:100%;object-fit:cover}
+.faixa.um .faixa-trilho{margin-left:max(20px,4vw)}
+.faixa.dois .faixa-trilho{margin-left:-6vw}
+.hero-meio{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4vw;padding-block:4.5vh}
+.hero h1{font-size:clamp(3rem,8.2vw,10rem);line-height:.9}
+.hero-lado{max-width:26ch;padding-bottom:.6rem}
+.hero-lado p{color:var(--tinta-2);font-size:1.05rem;line-height:1.4}
+.hero-lado .cta{margin-top:1.4rem}
+
+/* encolher (assinatura) */
+.encolher{height:100vh;position:relative}
+.encolher img{width:100%;height:100%;object-fit:cover}
+.encolher::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(27 10 16 / .62),transparent 55%)}
+.encolher figcaption{position:absolute;left:max(20px,4vw);bottom:8vh;z-index:2;color:#fff;font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.03em;font-size:clamp(2rem,5vw,5.2rem);line-height:.95;max-width:14ch}
+
+/* manifesto */
+.manifesto{position:relative;padding:220px max(20px,4vw) 210px;overflow:hidden;background:var(--fundo)}
+.manifesto video{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;opacity:.55}
+.manifesto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--fundo) 40%,rgb(241 241 239 / .25))}
+.manifesto p{position:relative;z-index:2;max-width:24ch;font-size:clamp(1.9rem,3.6vw,3.6rem);line-height:1.12;font-weight:500}
+
+/* áreas */
+.areas{padding:150px max(20px,4vw) 130px;display:grid;grid-template-columns:5fr 7fr;gap:6vw;background:var(--fundo-2)}
+.areas figure{aspect-ratio:2/3;position:sticky;top:12vh;align-self:start}
+.sec-titulo{font-size:clamp(2.6rem,5.8vw,6.4rem);line-height:.92}
+.indice{list-style:none;margin:6vh 0 0;padding:0;border-top:1px solid var(--linha)}
+.indice li{border-bottom:1px solid var(--linha)}
+.indice a,.fluir-faixa div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.05rem 0;text-decoration:none;font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.02em;font-size:clamp(1.4rem,2.4vw,2.3rem);line-height:1.05}
+.indice small{font-family:var(--fonte-texto);font-weight:400;letter-spacing:0;font-size:1rem;color:var(--tinta-2);text-align:right}
+.fluir-faixa{background:var(--acento);color:#fff}
+.fluir-faixa small{color:#F1D9DE!important}
+.fluir-faixa div{padding-inline:1rem}
+.tambem{margin-top:2.2rem;color:var(--tinta-2);max-width:44ch}
+
+/* quem atende */
+.quem{padding:230px max(20px,4vw) 170px;display:grid;grid-template-columns:4fr 3fr 6fr;gap:3vw;align-items:start}
+.quem .retrato{aspect-ratio:1/1}
+.quem .vertical{aspect-ratio:3/5;margin-top:22vh}
+.quem h2{font-size:clamp(2.6rem,5.4vw,6rem);line-height:.92}
+.quem .oab{margin-top:1.2rem;color:var(--tinta-2)}
+.formacao{list-style:none;padding:0;margin:3rem 0 0;border-top:1px solid var(--linha)}
+.formacao li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--linha);line-height:1.4}
+.formacao li span:first-child{color:var(--tinta-2);font-family:var(--fonte-titulo);font-size:.9rem;padding-top:.2rem}
+
+/* passos */
+.passos{padding:130px max(20px,4vw) 150px;background:var(--fundo-2)}
+.passos-lista{position:relative;margin-top:8vh;max-width:1180px;margin-left:auto}
+.passos ol{list-style:none;margin:0;padding:0 0 0 3.2rem}
+.trilho{position:absolute;left:.4rem;top:0;bottom:0;width:2px;background:var(--linha)}
+.trilho i{position:absolute;inset:0;background:var(--acento);display:block}
+.passos li{display:grid;grid-template-columns:1fr minmax(200px,26vw);gap:3rem;align-items:center;padding:3rem 0;border-bottom:1px solid var(--linha);position:relative}
+.passos li::before{content:"";position:absolute;left:calc(-3.2rem + .4rem - 4px);top:3.5rem;width:10px;height:10px;border-radius:50%;background:var(--fundo-2);border:2px solid var(--acento)}
+.passos li h3{font-size:clamp(1.8rem,3.2vw,3rem);line-height:1}
+.passos li h3 em{font-style:normal;color:var(--tinta-2);font-family:var(--fonte-texto);font-weight:400;letter-spacing:0;font-size:1rem;display:block;margin-bottom:.7rem}
+.passos li p{color:var(--tinta-2);margin-top:.9rem;max-width:38ch}
+.passos li figure{aspect-ratio:3/2}
+.passos li:nth-child(2) figure{aspect-ratio:4/5;width:72%;justify-self:end}
+
+/* documentos */
+.docs{padding:190px 0 120px max(20px,4vw);display:grid;grid-template-columns:6fr 5fr;gap:6vw;align-items:center}
+.docs figure{aspect-ratio:3/4;max-height:86vh}
+.docs ul{list-style:none;padding:0;margin:3rem 0 0}
+.docs li{font-family:var(--fonte-titulo);font-weight:500;letter-spacing:-.02em;font-size:clamp(1.4rem,2.3vw,2.2rem);padding:.85rem 0;border-bottom:1px solid var(--linha)}
+
+/* perguntas */
+.faq{padding:150px max(20px,4vw) 160px;display:grid;grid-template-columns:7fr 4fr;gap:6vw}
+.faq figure{aspect-ratio:3/2;position:sticky;top:14vh;align-self:start}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1.5rem;padding:1.5rem 0;font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.02em;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.1}
+.pergunta summary::after{content:"+";font-weight:500;color:var(--acento);transition:transform .5s}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{color:var(--tinta-2);padding-bottom:1.5rem;max-width:50ch}
+
+/* contato (noite) */
+.contato{padding:200px max(20px,4vw) 130px;display:grid;grid-template-columns:5fr 6fr;gap:6vw;align-items:end;background:var(--noite);color:#EFE8EA;--luz:rgb(123 30 50 / .28)}
+.contato figure{aspect-ratio:9/14;max-height:86vh}
+.contato h2{font-size:clamp(2.8rem,6.6vw,7rem);line-height:.9}
+.contato .ponto{color:#C24A62}
+.dados{margin-top:2.6rem;display:grid;gap:1.1rem;font-size:1.1rem}
+.dados span{display:block;color:#B9A9AE;font-size:.88rem}
+.dados a{text-decoration:none}
+.botoes{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin-top:2.6rem;align-items:center}
+.contato .cta{border-color:#EFE8EA;color:#EFE8EA}
+.contato .cta.cheio{background:#EFE8EA;color:var(--noite)}
+.contato .cta.cheio:hover{background:transparent;color:#EFE8EA}
+.contato .link{color:#B9A9AE;border-color:#4A2A33}
+
+footer{padding:100px max(20px,4vw) 40px;background:var(--noite);color:#EFE8EA;border-top:1px solid #3A1D26}
+.rod-nome{overflow:visible}
+.rod-nome div{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.04em}
+.rod-grade{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:3rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid #3A1D26;font-size:.9rem;color:#B9A9AE;line-height:1.5}
+.rod-grade p+p{margin-top:.7rem}
+.rod-grade a{color:#EFE8EA}
+
+.zap-fixo{display:none}
+
+@media (max-width:900px){
+  .previa{font-size:.74rem;min-height:48px;display:flex;align-items:center;justify-content:center}
+  [data-nav]{top:48px;gap:1rem}
+  .nav-links,[data-nav] .cta{display:none}
+  .hero{padding-top:78px;min-height:auto}
+  .faixa .faixa-trilho figure{width:46vw;height:19vh;min-height:130px}
+  .hero-meio{grid-template-columns:1fr;gap:1.6rem;padding-inline:20px}
+  .hero h1{font-size:clamp(2.7rem,12.2vw,5.4rem)}
+  .encolher{height:80vh}
+  .manifesto{padding:120px 20px}
+  .manifesto video{width:100%;opacity:.35}
+  .manifesto::before{background:rgb(241 241 239 / .55)}
+  .areas,.quem,.docs,.faq,.contato{grid-template-columns:1fr}
+  .areas{padding:110px 20px 90px}
+  .areas figure{position:relative;top:0;aspect-ratio:4/3}
+  .indice small{display:none}
+  .quem{padding:120px 20px 100px}
+  .quem .retrato{width:78%}
+  .quem .vertical{display:none}
+  .passos ol{padding-left:2.2rem}
+  .passos li::before{left:calc(-2.2rem + .4rem - 4px)}
+  .passos li{grid-template-columns:1fr;gap:1.4rem;padding:2.4rem 0}
+  .passos li figure,.passos li:nth-child(2) figure{aspect-ratio:16/10;width:100%}
+  .docs{padding:110px 20px 80px}
+  .docs figure{aspect-ratio:4/5;order:2}
+  .faq{padding:110px 20px}
+  .faq figure{position:relative;top:0;order:-1}
+  .contato{padding:110px 20px 90px}
+  .contato figure{aspect-ratio:4/3}
+  .rod-grade{grid-template-columns:1fr;gap:1.6rem}
+  .zap-fixo{display:inline-flex;background:var(--tinta);color:var(--fundo)}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de site feita pela AlgUp Digital para JCR Advocacia.</div>
+
+<header data-nav>
+  <a class="marca" href="#inicio">JCR Advocacia<b>.</b></a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#areas" data-rolar>Áreas</a>
+    <a href="#advogada" data-rolar>A advogada</a>
+    <a href="#atendimento" data-rolar>Atendimento</a>
+    <a href="#contato" data-rolar>Contato</a>
+  </nav>
+  <a class="cta" href="https://wa.me/5511984445457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+</header>
+
+<main>
+  <section class="hero" id="inicio" data-hero>
+    <div class="faixa um" data-faixa-fotos="-14">
+      <div class="faixa-trilho">
+        <figure><img src="img/cafe.webp" alt="Mesa de café da manhã com panquecas e frutas" fetchpriority="high"></figure>
+        <figure><img src="img/chaves.webp" alt="Mão abrindo a porta de casa com a chave"></figure>
+        <figure><img src="img/janela-chao.webp" alt="Luz da janela desenhada no chão de uma sala"></figure>
+        <figure><img src="img/cortina.webp" alt="Mulher de costas abrindo as cortinas da janela"></figure>
+      </div>
+    </div>
+    <div class="hero-meio g">
+      <h1 data-linhas>Direito de família<br>em Santo André<span class="ponto">.</span></h1>
+      <div class="hero-lado">
+        <p data-palavras>Dra. Juliana Cyrino Rodrigues, <span style="white-space:nowrap">OAB/SP <span class="num">235.846</span></span>. Bairro Jardim, Santo André.</p>
+        <a class="cta cheio" href="https://wa.me/5511984445457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="faixa dois" data-faixa-fotos="14">
+      <div class="faixa-trilho">
+        <figure><img src="img/pai-filhos.webp" alt="Pai de costas de mãos dadas com os dois filhos"></figure>
+        <figure><img src="img/mesa.webp" alt="Mesa de madeira posta para o café"></figure>
+        <figure><img src="img/ponte.webp" alt="Família atravessando uma ponte de madeira, de costas"></figure>
+        <figure><img src="img/outono.webp" alt="Família caminhando numa estrada de outono"></figure>
+      </div>
+    </div>
+  </section>
+
+  <figure class="encolher moldura" data-encolher>
+    <img src="img/estrada.webp" alt="Pai, mãe e filhos de mãos dadas no meio de uma estrada" loading="lazy">
+    <figcaption>A família muda de forma. O cuidado continua.</figcaption>
+  </figure>
+
+  <section class="manifesto">
+    <video src="img/sombra.mp4" poster="img/sombra.webp" muted loop playsinline autoplay aria-hidden="true"></video>
+    <p data-acender>Há mais de 15 anos, a Dra. Juliana acompanha famílias de Santo André. Uma advogada só, do primeiro atendimento ao fim, explicando cada etapa com calma.</p>
+  </section>
+
+  <section class="areas" id="areas">
+    <figure class="moldura parallax" data-revelar="cima" data-parallax="7">
+      <img src="img/mae-filho.webp" alt="Silhueta de uma mãe de mãos dadas com o filho" loading="lazy">
+    </figure>
+    <div>
+      <h2 class="sec-titulo" data-linhas>Onde a<br>doutora atua</h2>
+      <ul class="indice" aria-label="Áreas do direito de família">
+        <li data-fluir><a href="#contato">Divórcio <small>judicial e em cartório</small></a><div class="fluir-faixa" aria-hidden="true"><div>Divórcio <small>judicial e em cartório</small></div></div></li>
+        <li data-fluir><a href="#contato">Guarda e visitas <small>convivência com os filhos</small></a><div class="fluir-faixa" aria-hidden="true"><div>Guarda e visitas <small>convivência com os filhos</small></div></div></li>
+        <li data-fluir><a href="#contato">Pensão alimentícia <small>pedido, revisão e cobrança</small></a><div class="fluir-faixa" aria-hidden="true"><div>Pensão alimentícia <small>pedido, revisão e cobrança</small></div></div></li>
+        <li data-fluir><a href="#contato">União estável <small>inclusive homoafetiva</small></a><div class="fluir-faixa" aria-hidden="true"><div>União estável <small>inclusive homoafetiva</small></div></div></li>
+        <li data-fluir><a href="#contato">Inventário e testamento <small>partilha dos bens</small></a><div class="fluir-faixa" aria-hidden="true"><div>Inventário e testamento <small>partilha dos bens</small></div></div></li>
+        <li data-fluir><a href="#contato">Paternidade <small>investigação e reconhecimento</small></a><div class="fluir-faixa" aria-hidden="true"><div>Paternidade <small>investigação e reconhecimento</small></div></div></li>
+        <li data-fluir><a href="#contato">Interdição <small>curatela de quem precisa</small></a><div class="fluir-faixa" aria-hidden="true"><div>Interdição <small>curatela de quem precisa</small></div></div></li>
+      </ul>
+      <p class="tambem">O escritório também atende em direito civil, imobiliário, do trabalho, do consumidor, previdenciário e penal.</p>
+    </div>
+  </section>
+
+  <section class="quem" id="advogada">
+    <div class="retrato moldura" data-fatias="6">
+      <img src="img/retrato.webp" alt="Retrato da Dra. Juliana Cyrino Rodrigues" width="598" height="598" loading="lazy">
+    </div>
+    <figure class="vertical moldura parallax" data-revelar="baixo" data-parallax="8">
+      <img src="img/persiana.webp" alt="Sombra de persiana numa parede clara" loading="lazy">
+    </figure>
+    <div>
+      <h2 data-linhas>Juliana<br>Cyrino<br>Rodrigues</h2>
+      <p class="oab"><span class="sc">OAB/SP</span> <span class="num">235.846</span>. Sócia responsável pelo escritório.</p>
+      <ul class="formacao">
+        <li><span>Graduação</span><span>Faculdade de Direito de São Bernardo do Campo</span></li>
+        <li><span>Pós</span><span>Direito Processual Civil, Escola Paulista de Direito</span></li>
+        <li><span>Pós</span><span>Faculdade Damásio de Jesus</span></li>
+        <li><span>Docência</span><span>Pós-graduação e <span class="sc">MBA</span>, Universidade Guarulhos</span></li>
+        <li><span>Desde <span class="num">2004</span></span><span>Assistência judiciária <span class="sc">OAB</span> e Defensoria Pública de São Paulo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="passos" id="atendimento">
+    <h2 class="sec-titulo" data-linhas>Como é<br>o atendimento</h2>
+    <div class="passos-lista">
+      <div class="trilho" aria-hidden="true"><i data-linha-tempo></i></div>
+      <ol>
+        <li>
+          <div><h3><em>Passo 1</em>Mensagem ou ligação</h3><p>Você conta a situação pelo WhatsApp ou por telefone.</p></div>
+          <figure class="moldura" data-revelar="direita"><img src="img/tarde.webp" alt="Luz da tarde atravessando uma cortina" loading="lazy"></figure>
+        </li>
+        <li>
+          <div><h3><em>Passo 2</em>Primeira conversa</h3><p>No escritório do Bairro Jardim, com os documentos em mãos.</p></div>
+          <figure class="moldura" data-revelar="direita"><img src="img/cadeira.webp" alt="Cadeira branca ao lado de uma janela com cortina" loading="lazy"></figure>
+        </li>
+        <li>
+          <div><h3><em>Passo 3</em>Cada etapa explicada</h3><p>Notícia do andamento em linguagem simples, do começo ao fim.</p></div>
+          <figure class="moldura" data-revelar="direita"><img src="img/porta.webp" alt="Fechadura de uma porta branca" loading="lazy"></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="docs">
+    <div>
+      <h2 class="sec-titulo" data-linhas>Para a primeira<br>conversa</h2>
+      <ul>
+        <li>RG e CPF</li>
+        <li>Certidão de casamento ou nascimento</li>
+        <li>Comprovantes de renda</li>
+        <li>Documentos dos bens</li>
+      </ul>
+    </div>
+    <figure class="moldura parallax" data-revelar="esquerda" data-parallax="8">
+      <img src="img/papeis.webp" alt="Pilha de papéis antigos sobre uma mesa" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="faq">
+    <div>
+      <h2 class="sec-titulo" data-linhas>Perguntas<br>frequentes</h2>
+      <div style="margin-top:3.5rem">
+        <details class="pergunta"><summary>Como marco um atendimento?</summary><div class="resposta"><div><p>Pelo WhatsApp <span class="num">(11) 98444-5457</span> ou pelo telefone <span class="num">(11) 4979-6997</span>.</p></div></div></details>
+        <details class="pergunta"><summary>Onde fica o escritório?</summary><div class="resposta"><div><p>Rua Almirante Protógenes, 289, 12º andar, conjunto 122, Bairro Jardim, Santo André.</p></div></div></details>
+        <details class="pergunta"><summary>O divórcio pode ser feito em cartório?</summary><div class="resposta"><div><p>Em muitos casos, sim, quando há acordo. Na primeira conversa, a doutora explica o caminho possível para o seu caso.</p></div></div></details>
+        <details class="pergunta"><summary>Quem acompanha o meu caso?</summary><div class="resposta"><div><p>A própria Dra. Juliana, do primeiro atendimento ao fim.</p></div></div></details>
+      </div>
+    </div>
+    <figure class="moldura parallax" data-revelar="cima" data-parallax="6">
+      <img src="img/mao-luz.webp" alt="Mão contra a luz de uma persiana" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="contato" id="contato" data-luz>
+    <figure class="moldura parallax" data-revelar="baixo" data-parallax="8">
+      <img src="img/corredor.webp" alt="Luz entrando por uma porta de vidro no fim do corredor" loading="lazy">
+    </figure>
+    <div>
+      <h2 data-linhas>Fale com<br>o escritório<span class="ponto">.</span></h2>
+      <div class="dados">
+        <p><span>WhatsApp</span><a href="https://wa.me/5511984445457" class="num">(11) 98444-5457</a></p>
+        <p><span>Telefone</span><a href="tel:+551149796997" class="num">(11) 4979-6997</a></p>
+        <p><span>E-mail</span><a href="mailto:contato@jcradvocacia.com.br">contato@jcradvocacia.com.br</a></p>
+        <p><span>Endereço</span>Rua Almirante Protógenes, 289, 12º andar, Bairro Jardim, Santo André</p>
+      </div>
+      <div class="botoes">
+        <a class="cta cheio" href="https://wa.me/5511984445457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Rua+Almirante+Protogenes+289+Santo+Andre+SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rod-nome"><div data-encaixar>JCR Advocacia</div></div>
+  <div class="rod-grade">
+    <div>
+      <p>JCR Advocacia. Dra. Juliana Cyrino Rodrigues, OAB/SP 235.846.</p>
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+    </div>
+    <div>
+      <p>Rua Almirante Protógenes, 289, 12º andar, conj. 122<br>Bairro Jardim, Santo André/SP<br>CEP 09090-760</p>
+    </div>
+    <div>
+      <p><a href="#inicio">Política de privacidade</a></p>
+      <p>Fotos: Pexels.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5511984445457?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
