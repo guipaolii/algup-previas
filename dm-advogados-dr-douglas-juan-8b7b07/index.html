@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>DM Advogados · Previdenciário e trabalhista em Pirassununga</title>
+<meta name="description" content="Advocacia previdenciária e trabalhista no Centro de Pirassununga, na Rua Duque de Caxias, 1768.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@100,400,900&f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#EEF0F2; --tinta:#0F1D33; --tinta-2:#5B6B80; --linha:#C9CFD6; --noite:#0B1526; --acento:#C8352E;
+  --fonte-titulo:"Zodiak", "Century Schoolbook", Georgia, serif;
+  --fonte-texto:"Switzer", "Helvetica Neue", Arial, sans-serif;
+  --corpo:1.1875rem; --grao:.06;
+}
+body{font-variant-numeric:oldstyle-nums}
+.ponto{color:var(--acento)}
+.previa{background:var(--noite);color:#C9D2DD;font-size:.8125rem;text-align:center;padding:.55rem 1rem;position:relative;z-index:51}
+
+/* NAV */
+[data-nav]{top:0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.1rem}
+.nav-marca{font-family:var(--fonte-titulo);font-weight:900;font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:2rem;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--tinta-2)}
+.nav-cta{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.3rem;background:var(--tinta);color:var(--fundo);text-decoration:none;border-radius:3px;font-weight:500;font-size:.95rem}
+[data-nav].nav-solida{background:rgb(238 240 242 / .94)}
+
+/* HERO */
+.hero{padding-top:clamp(9rem,16vh,11rem);padding-bottom:0;overflow:hidden}
+.hero-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(16px,2vw,32px);align-items:end}
+.hero-texto{grid-column:1 / 8;padding-bottom:clamp(1.5rem,4vh,3rem)}
+.hero h1{font-weight:100;font-size:clamp(2.6rem,5.3vw,6rem);line-height:.98;letter-spacing:-.02em}
+.hero h1 b{font-weight:400}
+.hero-apoio{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2rem}
+.hero-apoio p{color:var(--tinta-2);font-size:1rem;max-width:26ch}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:56px;padding:0 1.7rem;background:var(--tinta);color:var(--fundo);text-decoration:none;border-radius:3px;font-weight:500}
+.cta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acento)}
+.hero-foto{grid-column:9 / 13;aspect-ratio:5/6;max-height:58vh;margin:0}
+.cidade-wrap{padding-inline:max(12px,1.6vw);margin-top:clamp(.5rem,2vh,1.5rem)}
+.cidade{font-family:var(--fonte-titulo);font-weight:900;letter-spacing:-.03em;background-size:cover;background-position:50% 50%}
+.cidade-legenda{display:flex;justify-content:space-between;color:var(--tinta-2);font-size:.85rem;padding:.4rem max(20px,4vw) 2.5rem}
+
+/* MANIFESTO */
+.manifesto{padding-block:clamp(7rem,16vh,13rem)}
+.manifesto .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:center}
+.manifesto figure{grid-column:1 / 5;margin:0}
+.manifesto .moldura{aspect-ratio:3/4}
+.manifesto figcaption,.legenda{font-size:.85rem;color:var(--tinta-2);margin-top:.7rem}
+.manifesto p{grid-column:6 / 13;font-family:var(--fonte-titulo);font-size:clamp(1.8rem,3.4vw,3.3rem);line-height:1.15;letter-spacing:-.01em}
+
+/* ÁREAS */
+.areas{padding-bottom:clamp(6rem,12vh,10rem)}
+.areas h2,.sec-titulo{font-size:clamp(2.4rem,5vw,5rem);font-weight:100;letter-spacing:-.02em;margin-bottom:clamp(2rem,5vh,3.5rem)}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.area{display:grid;grid-template-columns:1fr 1.1fr auto;align-items:center;gap:2rem;padding:1.3rem 0;text-decoration:none}
+.area h3{font-size:clamp(1.9rem,3.6vw,3.4rem);font-weight:400;letter-spacing:-.015em}
+.area p{color:var(--tinta-2);font-size:1rem}
+.area .moldura{width:clamp(84px,9vw,140px);aspect-ratio:4/3;border-radius:2px}
+.fluir-faixa > div{display:flex;align-items:center;padding-left:0;font-family:var(--fonte-titulo);font-size:clamp(1.9rem,3.6vw,3.4rem);background:var(--tinta)}
+
+/* FAIXAS */
+.faixa{padding-block:1.2rem}
+.faixa figure{width:clamp(220px,26vw,420px);aspect-ratio:4/3;border-radius:2px}
+.faixa figure.alta{aspect-ratio:3/4;width:clamp(170px,18vw,300px)}
+.faixa-trilho{align-items:center}
+
+/* QUEM ATENDE */
+.quem{background:var(--noite);color:#E7EBF0;padding-block:clamp(7rem,15vh,12rem);--luz:rgb(120 150 200 / .10)}
+.quem .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:end}
+.quem-foto{grid-column:1 / 7;aspect-ratio:5/4;margin:0}
+.quem-lado{grid-column:8 / 13}
+.quem .sec-titulo{color:#fff}
+.pessoa{border-top:1px solid rgb(255 255 255 / .16);padding:1.4rem 0}
+.pessoa h3{font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:400}
+.pessoa a{display:inline-flex;align-items:center;min-height:48px;color:#AFC0D4;text-decoration:none;font-variant-numeric:tabular-nums}
+.quem-nota{color:#8FA0B5;font-size:1rem;margin-top:1rem}
+
+/* PASSOS */
+.passos{padding-block:clamp(8rem,18vh,14rem) clamp(5rem,10vh,8rem)}
+.passos-grade{display:grid;grid-template-columns:1.15fr .85fr 1fr;gap:clamp(16px,2.4vw,40px);align-items:start}
+.passo .moldura{aspect-ratio:4/5}
+.passo:nth-child(2){margin-top:clamp(3rem,12vh,9rem)}
+.passo:nth-child(2) .moldura{aspect-ratio:3/4}
+.passo:nth-child(3){margin-top:clamp(1rem,5vh,4rem)}
+.passo-num{font-family:var(--fonte-titulo);font-weight:900;color:var(--acento);font-size:1.1rem;font-variant-numeric:lining-nums;margin-top:1.2rem}
+.passo h3{font-size:clamp(1.6rem,2.4vw,2.3rem);margin-top:.3rem}
+.passo p{color:var(--tinta-2);font-size:1rem;margin-top:.5rem;max-width:30ch}
+
+/* PRIMEIRA CONVERSA */
+.docs{padding-block:clamp(4rem,9vh,7rem) clamp(8rem,16vh,12rem)}
+.docs .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:center}
+.docs-foto{grid-column:7 / 13;aspect-ratio:16/11;grid-row:1}
+.docs-lado{grid-column:1 / 6;grid-row:1}
+.docs ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--linha)}
+.docs li{border-bottom:1px solid var(--linha);padding:1rem 0;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,1.9vw,1.75rem)}
+
+/* EXPANDIR */
+.expandir-foto img{filter:brightness(.72)}
+.expandir-titulo{font-size:clamp(2.6rem,6vw,6rem);font-weight:100;max-width:12ch;letter-spacing:-.02em}
+.expandir-legenda{position:absolute;right:max(20px,4vw);bottom:8vh;z-index:2;color:#fff;font-size:.9rem;opacity:.85}
+
+/* MOSAICO */
+.galeria{padding-block:clamp(8rem,16vh,12rem) clamp(4rem,8vh,6rem)}
+.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(2rem,5vh,3.5rem)}
+.galeria-topo p{color:var(--tinta-2);max-width:28ch;font-size:1rem}
+[data-mosaico]{grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,11vw,190px);--mosaico-gap:14px}
+.m1{grid-column:1 / 3;grid-row:span 3}
+.m2{grid-column:3 / 5;grid-row:span 2}
+.m3{grid-column:5 / 7;grid-row:span 2}
+.m4{grid-column:3 / 4;grid-row:span 2}
+.m5{grid-column:4 / 6;grid-row:span 2}
+.m6{grid-column:6 / 7;grid-row:span 2}
+.m7{grid-column:1 / 3;grid-row:span 1}
+[data-mosaico] figure{border-radius:2px}
+
+/* ESCRITÓRIO + PERGUNTAS */
+.escritorio{padding-block:clamp(5rem,10vh,8rem) clamp(7rem,14vh,11rem)}
+.esc-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px);align-items:start}
+.esc-col{grid-column:1 / 6}.esc-foto{aspect-ratio:4/5}
+.esc-lado{grid-column:7 / 13}
+.endereco{font-family:var(--fonte-titulo);font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.1;margin-bottom:1.3rem}
+.link-linha{display:inline-flex;align-items:center;min-height:48px;font-weight:500;text-underline-offset:.3em}
+.perguntas{margin-top:clamp(3rem,7vh,5rem);border-top:1px solid var(--linha)}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:64px;font-family:var(--fonte-titulo);font-size:clamp(1.2rem,1.7vw,1.5rem)}
+.pergunta summary::after{content:"+";font-family:var(--fonte-texto);font-weight:400;font-size:1.5rem;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{color:var(--tinta-2);font-size:1rem;padding-bottom:1.2rem;max-width:52ch}
+
+/* CONTATO + RODAPÉ */
+.contato{position:relative;background:var(--noite);color:#E7EBF0;overflow:hidden}
+.contato-foto{position:absolute;inset:0;margin:0}
+.contato-foto img{filter:brightness(.38)}
+.contato .wrap{position:relative;padding-block:clamp(8rem,20vh,14rem)}
+.contato h2{font-size:clamp(2.6rem,6vw,6rem);font-weight:100;max-width:13ch;letter-spacing:-.02em}
+.contato-botoes{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.5rem}
+.contato .cta{background:#EEF0F2;color:var(--tinta)}
+.cta-2{display:inline-flex;align-items:center;min-height:56px;padding:0 1.7rem;border:1px solid rgb(255 255 255 / .4);color:#fff;text-decoration:none;border-radius:3px}
+footer{background:var(--noite);color:#AEB9C7;padding-top:clamp(3rem,7vh,5rem);border-top:1px solid rgb(255 255 255 / .1)}
+.rod-grade{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;font-size:.9rem;padding-bottom:2.5rem}
+.rod-grade strong{display:block;color:#fff;font-weight:500;margin-bottom:.35rem}
+.rod-grade a{color:#AEB9C7}
+.rod-legal{font-size:.8rem;color:#7F8DA0;border-top:1px solid rgb(255 255 255 / .1);padding-block:1.4rem;display:grid;gap:.4rem}
+.rod-nome{padding:0 max(20px,4vw) 1.2rem;color:#E7EBF0}
+.rod-nome div{font-family:var(--fonte-titulo);font-weight:900;letter-spacing:-.03em}
+.zap-fixo{display:none}
+
+@media (max-width: 860px){
+  .hero-grade,.manifesto .wrap,.quem .wrap,.docs .wrap,.esc-grade{grid-template-columns:minmax(0,1fr)}
+  .hero{display:flex;flex-direction:column}
+  .hero-grade{display:contents}
+  .hero-texto{order:1;padding-inline:max(20px,4vw)}
+  .cidade-wrap{order:2}
+  .cidade-legenda{order:3;padding-bottom:1.2rem}
+  .hero-foto{order:4;margin-inline:max(20px,4vw)!important}
+  .nav-marca{font-size:1.15rem}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hero-foto{aspect-ratio:4/3}
+  .hero h1{font-size:clamp(2.5rem,11vw,4rem)}
+  .manifesto figure,.manifesto p{grid-column:1 / -1}
+  .manifesto .moldura{aspect-ratio:4/3}
+  .area{grid-template-columns:1fr auto;gap:.4rem 1rem}
+  .area p{grid-column:1;grid-row:2}
+  .area .moldura{grid-row:1 / 3;grid-column:2;width:88px}
+  .quem-foto,.quem-lado,.docs-foto,.docs-lado,.esc-col,.esc-lado{grid-column:1 / -1}
+  .docs-foto{grid-row:1}.docs-lado{grid-row:2}
+  .quem .wrap{gap:2.5rem}
+  .passos-grade{grid-template-columns:1fr}
+  .passo:nth-child(n){margin-top:0}
+  .passo .moldura,.passo:nth-child(2) .moldura{aspect-ratio:4/3}
+  .galeria-topo{flex-direction:column;align-items:start}
+  [data-mosaico]{grid-template-columns:repeat(2,1fr);grid-auto-rows:34vw}
+  .m1,.m2,.m3,.m4,.m5,.m6,.m7{grid-column:auto;grid-row:span 1}
+  .m1{grid-row:span 2}
+  .esc-foto{aspect-ratio:4/3}
+  .rod-grade{grid-template-columns:1fr}
+  .zap-fixo{display:inline-flex;align-items:center;min-height:52px;padding:0 1.2rem;background:var(--tinta);color:#fff;border-radius:3px;text-decoration:none;font-weight:500;box-shadow:0 6px 20px rgb(11 21 38 / .25)}
+  .cidade-legenda{flex-direction:column;gap:.2rem}
+  .expandir-legenda{display:none}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="previa">Prévia de site feita pela AlgUp Digital para DM Advogados.</div>
+  <div class="wrap nav-in">
+    <a class="nav-marca" href="#topo">DM Advogados<span class="ponto">.</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a>
+      <a href="#atendimento" data-rolar>Atendimento</a>
+      <a href="#escritorio" data-rolar>Escritório</a>
+      <a href="#contato" data-rolar>Contato</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5519996915063?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <div class="wrap hero-grade">
+      <div class="hero-texto">
+        <h1 data-linhas>Advocacia <b>previdenciária</b><br>e trabalhista no Centro.</h1>
+        <div class="hero-apoio">
+          <a class="cta" href="https://wa.me/5519996915063?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+          <p data-palavras data-atraso=".3">Rua Duque de Caxias, 1768. Atendimento no escritório e por mensagem.</p>
+        </div>
+      </div>
+      <figure class="hero-foto moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/maos.webp" alt="Mãos de uma pessoa idosa apoiadas uma sobre a outra" fetchpriority="high"></figure>
+    </div>
+    <div class="cidade-wrap"><h2 class="cidade" data-encaixar data-texto-foto style="--foto:url(img/ipes.webp)" aria-label="Pirassununga">Pirassununga</h2></div>
+    <div class="cidade-legenda"><span>Ipês na Avenida Germano Dix.</span><span>Pirassununga, São Paulo.</span></div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <figure>
+        <div class="moldura parallax" data-revelar="esquerda" data-parallax="7"><img src="img/banco-teixa.webp" alt="Banco de granito da praça com o nome de uma antiga fábrica da cidade" loading="lazy"></div>
+        <figcaption>Banco de praça no Centro, com o nome de uma fábrica da cidade.</figcaption>
+      </figure>
+      <p data-acender>Aqui, os bancos da praça guardam o nome de quem trabalhou na cidade. Uma vida de trabalho também deixa registro: carteira, carnê, holerite. A gente lê cada um com calma.</p>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <h2 data-linhas>Onde atuamos</h2>
+      <ul class="lista">
+        <li data-fluir><a class="area" href="#contato"><h3>Previdenciário</h3><p>Aposentadoria, auxílio, pensão e revisão no INSS.</p><span class="moldura"><img src="img/mao-camisa.webp" alt="" loading="lazy"></span></a><div class="fluir-faixa" aria-hidden="true"><div>Previdenciário</div></div></li>
+        <li data-fluir><a class="area" href="#contato"><h3>Trabalhista</h3><p>Verbas, jornada, rescisão e acidente de trabalho.</p><span class="moldura"><img src="img/operario.webp" alt="" loading="lazy"></span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista</div></div></li>
+        <li data-fluir><a class="area" href="#contato"><h3>Família e Sucessões</h3><p>Divórcio, guarda, pensão e inventário.</p><span class="moldura"><img src="img/casal-rua.webp" alt="" loading="lazy"></span></a><div class="fluir-faixa" aria-hidden="true"><div>Família e Sucessões</div></div></li>
+        <li data-fluir><a class="area" href="#contato"><h3>Cível e Tributário</h3><p>Contratos, cobranças e questões com o fisco.</p><span class="moldura"><img src="img/papeis.webp" alt="" loading="lazy"></span></a><div class="fluir-faixa" aria-hidden="true"><div>Cível e Tributário</div></div></li>
+        <li data-fluir><a class="area" href="#contato"><h3>Holding Familiar</h3><p>Organização do patrimônio da família.</p><span class="moldura"><img src="img/casa.webp" alt="" loading="lazy"></span></a><div class="fluir-faixa" aria-hidden="true"><div>Holding Familiar</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="-25" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura"><img src="img/igreja.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/cadeira.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/lago.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/maos-ferramenta.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/fonte.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/pastas.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/arvores.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="quem" data-luz>
+    <div class="wrap">
+      <figure class="quem-foto moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/sala.webp" alt="Sala de escritório com luz da tarde entrando pela janela" loading="lazy"></figure>
+      <div class="quem-lado">
+        <h2 class="sec-titulo" data-linhas>Quem atende</h2>
+        <div class="pessoa"><h3>Dr. Douglas Juan</h3><a href="https://wa.me/5519996915063" target="_blank" rel="noopener">(19) 99691-5063</a></div>
+        <div class="pessoa"><h3>Dra. Márcia Baia</h3><a href="https://wa.me/5519992237668" target="_blank" rel="noopener">(19) 99223-7668</a></div>
+        <p class="quem-nota">A conversa é com quem cuida do seu caso, do começo ao fim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos" id="atendimento">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Como é o atendimento</h2>
+      <div class="passos-grade">
+        <div class="passo"><div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/assinatura.webp" alt="Mão assinando um papel" loading="lazy"></div><div class="passo-num">1</div><h3>A conversa</h3><p>Você conta a história pelo WhatsApp ou no escritório.</p></div>
+        <div class="passo"><div class="moldura parallax" data-revelar="cima" data-parallax="6"><img src="img/pastas.webp" alt="Pilha de pastas com documentos" loading="lazy"></div><div class="passo-num">2</div><h3>Os documentos</h3><p>Reunimos e lemos cada papel junto com você.</p></div>
+        <div class="passo"><div class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/maos-ferramenta.webp" alt="Mãos de trabalhador segurando uma ferramenta" loading="lazy"></div><div class="passo-num">3</div><h3>O caminho</h3><p>Explicamos as opções em linguagem simples, sem pressa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="docs">
+    <div class="wrap">
+      <div class="docs-foto moldura" data-fatias="6"><img src="img/papeis.webp" alt="Papéis empilhados sobre a mesa" loading="lazy"></div>
+      <div class="docs-lado">
+        <h2 class="sec-titulo" data-linhas>Para a primeira conversa</h2>
+        <ul>
+          <li>RG e CPF</li>
+          <li>Carteira de trabalho</li>
+          <li>Extrato do CNIS, no Meu INSS</li>
+          <li>Holerites e termo de rescisão</li>
+          <li>Laudos e exames, se houver</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-expandir>
+    <div class="expandir-foto moldura"><img src="img/cachoeira.webp" alt="Cachoeira de Emas, no Rio Mogi Guaçu" loading="lazy"></div>
+    <h2 class="expandir-titulo">Daqui de Pirassununga, perto de você.</h2>
+    <p class="expandir-legenda">Cachoeira de Emas, Rio Mogi Guaçu.</p>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="25" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura alta"><img src="img/mao-camisa.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/ponte.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/casal-rua.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/esquina.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/operario.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/casa.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/cadeira.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="galeria">
+    <div class="wrap">
+      <div class="galeria-topo">
+        <h2 class="sec-titulo" data-linhas style="margin:0">A nossa cidade</h2>
+        <p>Praças, ruas e o rio que a gente cruza todo dia.</p>
+      </div>
+      <div data-mosaico>
+        <figure class="moldura m1" data-velocidade="-5"><img src="img/igreja.webp" alt="Igreja e casa amarela no Centro de Pirassununga" loading="lazy"></figure>
+        <figure class="moldura m2" data-velocidade="4"><img src="img/lago.webp" alt="Lago Municipal de Pirassununga" loading="lazy"></figure>
+        <figure class="moldura m3" data-velocidade="-3"><img src="img/ponte.webp" alt="Ponte sobre o Rio Mogi Guaçu na Cachoeira de Emas" loading="lazy"></figure>
+        <figure class="moldura m4" data-velocidade="6"><img src="img/fonte.webp" alt="Fonte de praça em Pirassununga" loading="lazy"></figure>
+        <figure class="moldura m5" data-velocidade="-4"><img src="img/arvores.webp" alt="Rua arborizada de Pirassununga" loading="lazy"></figure>
+        <figure class="moldura m6" data-velocidade="3"><img src="img/casa.webp" alt="Casa antiga de telhado vermelho" loading="lazy"></figure>
+        <figure class="moldura m7" data-velocidade="-2"><img src="img/esquina.webp" alt="Esquina com casarão no Centro" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="escritorio" id="escritorio">
+    <div class="wrap esc-grade">
+      <figure class="esc-col" style="margin:0"><div class="esc-foto moldura parallax" data-revelar="direita" data-parallax="8"><img src="img/arvores.webp" alt="Rua arborizada no Centro de Pirassununga" loading="lazy"></div><figcaption class="legenda">Centro de Pirassununga.</figcaption></figure>
+      <div class="esc-lado">
+        <h2 class="sec-titulo" data-linhas>O escritório</h2>
+        <p class="endereco">Rua Duque de Caxias, 1768<br>Centro, Pirassununga</p>
+        <a class="link-linha" href="https://www.google.com/maps/search/?api=1&query=Rua%20Duque%20de%20Caxias%2C%201768%2C%20Centro%2C%20Pirassununga%20SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+        <div class="perguntas">
+          <details class="pergunta"><summary>Preciso marcar horário?</summary><div class="resposta"><div><p>Chame no WhatsApp e combinamos o melhor dia para a conversa.</p></div></div></details>
+          <details class="pergunta"><summary>Dá para começar por mensagem?</summary><div class="resposta"><div><p>Sim. O primeiro contato pode ser pelo WhatsApp, e depois seguimos no escritório.</p></div></div></details>
+          <details class="pergunta"><summary>Como pego o extrato do CNIS?</summary><div class="resposta"><div><p>No aplicativo ou no site Meu INSS, com a conta gov.br. Se precisar, ajudamos no dia.</p></div></div></details>
+          <details class="pergunta"><summary>Não tenho todos os documentos.</summary><div class="resposta"><div><p>Sem problema. Traga o que tiver; na conversa dizemos o que falta e onde pedir.</p></div></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <figure class="contato-foto moldura"><img src="img/lago.webp" alt="" loading="lazy"></figure>
+    <div class="wrap">
+      <h2 data-linhas>Vamos conversar sobre o seu caso.</h2>
+      <div class="contato-botoes">
+        <a class="cta" href="https://wa.me/5519996915063?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Falar com o Dr. Douglas</a>
+        <a class="cta-2" href="https://wa.me/5519992237668?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Falar com a Dra. Márcia</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod-grade">
+      <div><strong>DM Advogados</strong>Rua Duque de Caxias, 1768, Centro<br>Pirassununga, SP</div>
+      <div><strong>Advogados</strong>Dr. Douglas Juan · (19) 99691-5063<br>Dra. Márcia Baia · (19) 99223-7668</div>
+      <div><strong>Instagram</strong><a href="https://www.instagram.com/advogados_dm" target="_blank" rel="noopener">@advogados_dm</a></div>
+    </div>
+    <div class="rod-legal">
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      <p><a href="#" style="color:inherit">Política de privacidade</a> · Fotos: Pexels e Wikimedia Commons (Sturm, Victor Scagion, Emersonsilva114, Capmo e Berton, CC BY-SA).</p>
+    </div>
+  </div>
+  <div class="rod-nome"><div data-encaixar>DM Advogados</div></div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5519996915063?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
