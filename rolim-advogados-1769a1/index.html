@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rolim Advogados · Advocacia empresarial e trabalhista em Sorocaba</title>
+<meta name="description" content="Advocacia empresarial, trabalhista e tributária em Sorocaba, com sede na Rua Bernardo Guimarães, 105.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@300,800&f[]=sentient@300,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#151A16; --noite:#0F1310; --tinta:#E3E5DF; --tinta-2:#8E978C; --linha:#2B332C; --acento:#A9B88A;
+  --fonte-titulo:"Supreme","Helvetica Neue",Arial,sans-serif; --fonte-texto:"Sentient",Georgia,"Times New Roman",serif;
+  --grao:.06; --corpo:1.0625rem;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em}
+.cap{font-family:var(--fonte-titulo);font-weight:300;letter-spacing:.005em}
+.sigla{font-variant-caps:all-small-caps;letter-spacing:.03em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* cantoneira R⌋ do logo */
+.canto{position:relative}
+.canto::after{content:"";position:absolute;right:-10px;bottom:-10px;width:34px;height:34px;border-right:1.5px solid var(--acento);border-bottom:1.5px solid var(--acento);pointer-events:none}
+
+/* topo */
+.previa{background:rgb(15 19 16 / .85);color:var(--tinta-2);font-family:var(--fonte-titulo);font-weight:300;font-size:.8rem;text-align:left;padding:7px max(20px,4vw)}
+header[data-nav]{top:0;color:var(--tinta)}
+.nav-linha{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px max(20px,4vw)}
+header[data-nav].nav-solida{background:rgb(15 19 16 / .92)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fonte-titulo);font-weight:800;font-size:1rem;letter-spacing:.01em}
+.marca svg{width:22px;height:22px}
+.menu{display:flex;gap:28px;font-family:var(--fonte-titulo);font-weight:300;font-size:.95rem}
+.menu a{text-decoration:none}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:var(--tinta);color:var(--noite);text-decoration:none;font-family:var(--fonte-titulo);font-weight:800;font-size:.95rem;border-radius:2px}
+.cta::before{content:"";width:7px;height:7px;background:var(--acento);border-radius:50%}
+.cta.leve{background:transparent;color:var(--tinta);border:1px solid rgb(227 229 223 / .35)}
+
+/* CAPA (esqueleto K) */
+.capa{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:118px max(20px,4vw) max(28px,5vh);color:var(--tinta);isolation:isolate;overflow:hidden}
+.capa-foto{position:absolute;inset:0;z-index:-1}
+.capa-foto img{width:100%;height:118%;margin-top:-9%;object-fit:cover;object-position:30% 40%}
+.capa-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(15 19 16 / .55) 0%,rgb(15 19 16 / .15) 35%,rgb(15 19 16 / .25) 60%,rgb(15 19 16 / .88) 100%)}
+.masthead{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.035em;color:var(--tinta)}
+.capa-pe{display:grid;grid-template-columns:1.6fr 1fr;gap:5vw;align-items:end}
+.capa h1{font-size:clamp(2.4rem,4.3vw,4.7rem);line-height:.98}
+.chamadas{list-style:none;margin:0;padding:0;display:grid;gap:12px;justify-self:end;max-width:30ch}
+.chamadas a{display:block;text-decoration:none;font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.25;padding:0 0 10px 18px;border-bottom:1px solid rgb(227 229 223 / .25);position:relative}
+.chamadas a::before{content:"";position:absolute;left:0;top:.2em;width:9px;height:9px;border-right:1.5px solid var(--acento);border-bottom:1.5px solid var(--acento)}
+
+/* manifesto */
+.manifesto{position:relative;padding:clamp(120px,18vh,220px) max(20px,4vw);isolation:isolate;overflow:hidden;background:var(--noite)}
+.manifesto video,.manifesto .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42}
+.manifesto::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgb(15 19 16 / .25),rgb(15 19 16 / .8))}
+.manifesto p{max-width:22ch;font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(1.9rem,4vw,4rem);line-height:1.08;letter-spacing:-.02em}
+.manifesto small{display:block;margin-top:40px;color:var(--tinta-2);font-size:1rem}
+
+/* áreas */
+.areas{padding:clamp(96px,14vh,180px) max(20px,4vw) clamp(80px,10vh,120px);display:grid;grid-template-columns:1fr 1.5fr;gap:6vw;align-items:start}
+.areas-lado{position:sticky;top:110px}
+.areas h2{font-size:clamp(2.2rem,4.4vw,4.6rem);margin-bottom:36px}
+.areas figure{margin:0;aspect-ratio:4/5;max-width:420px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista li{border-bottom:1px solid var(--linha)}
+.lista a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:baseline;padding:26px 0;text-decoration:none}
+.lista b{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(1.35rem,2.2vw,2.1rem);letter-spacing:-.02em;line-height:1.05}
+.lista span{color:var(--tinta-2);font-size:1rem}
+.fluir-faixa{background:var(--acento);color:var(--noite)}
+.fluir-faixa > div{display:flex;align-items:center;padding:0 0;font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(1.35rem,2.2vw,2.1rem);letter-spacing:-.02em}
+
+/* faixas */
+.faixa{padding:clamp(40px,6vh,70px) 0}
+.faixa figure{width:44vw;aspect-ratio:3/2}
+.faixa figure:nth-child(2){aspect-ratio:4/5;width:26vw}
+.faixa .faixa-trilho{align-items:center;padding-left:4vw}
+
+/* equipe */
+.equipe{padding:clamp(100px,14vh,200px) max(20px,4vw)}
+.equipe-topo{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:64px}
+.equipe h2{font-size:clamp(2.2rem,4.6vw,4.8rem)}
+.equipe-topo p{color:var(--tinta-2);max-width:40ch}
+.time{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.time article:nth-child(even){margin-top:70px}
+.time figure{margin:0 0 16px;aspect-ratio:3/4;background:#222}
+.time figure img{object-position:50% 20%}
+.time h3{font-size:1.15rem;letter-spacing:-.01em;line-height:1.15}
+.time p{color:var(--tinta-2);font-size:.98rem;margin-top:4px}
+
+/* expandir */
+.expandir-titulo{font-size:clamp(2.4rem,5.4vw,5.6rem);max-width:12ch;text-shadow:0 2px 30px rgb(0 0 0 / .35)}
+[data-expandir] .expandir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(15 19 16 / .7),transparent 55%)}
+
+/* mosaico (assinatura) */
+.cidade{padding:clamp(120px,16vh,220px) max(20px,4vw) clamp(80px,10vh,120px);background:var(--noite)}
+.cidade-topo{display:flex;justify-content:space-between;align-items:end;gap:5vw;margin-bottom:56px}
+.cidade h2{font-size:clamp(3rem,9vw,9rem);line-height:.95}
+.cidade-topo p{max-width:34ch;color:var(--tinta-2)}
+.mosaico{grid-template-columns:repeat(12,1fr);--mosaico-gap:16px;align-items:start}
+.mosaico figure{position:relative}
+.mosaico figure::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgb(15 19 16 / .75),transparent);pointer-events:none}
+.mosaico figcaption{position:absolute;z-index:1;left:12px;bottom:10px;font-family:var(--fonte-titulo);font-weight:300;font-size:.85rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+.m1{grid-column:1/5;aspect-ratio:3/4}
+.m2{grid-column:5/9;aspect-ratio:4/5;margin-top:120px}
+.m3{grid-column:9/13;aspect-ratio:2/3}
+.m4{grid-column:1/8;aspect-ratio:21/9;margin-top:-40px}
+.m5{grid-column:8/13;aspect-ratio:4/3;margin-top:40px}
+
+/* contato */
+.contato{padding:0 0 clamp(100px,14vh,180px)}
+.contato-grade{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:clamp(70px,10vh,120px) max(20px,4vw) 0}
+.contato h2{font-size:clamp(2.2rem,4.6vw,4.8rem);margin-bottom:40px}
+.passos{list-style:none;margin:0 0 56px;padding:0 0 0 28px;position:relative;counter-reset:p}
+.passos .fio{position:absolute;left:0;top:6px;bottom:6px;width:1.5px;background:var(--acento)}
+.passos li{counter-increment:p;padding:0 0 26px;font-size:1.1rem}
+.passos li::before{content:counter(p) ". ";font-family:var(--fonte-titulo);font-weight:800;color:var(--acento)}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta:last-of-type{border-bottom:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--fonte-titulo);font-weight:800;font-size:1.12rem;letter-spacing:-.01em;min-height:48px}
+.pergunta summary::after{content:"+";font-weight:300;font-size:1.5rem;line-height:1;transition:transform .5s}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding:0 0 22px;color:var(--tinta-2);max-width:52ch}
+.cartao{background:var(--noite);padding:clamp(28px,4vw,56px);align-self:start;border:1px solid var(--linha);border-radius:3px;--luz:rgb(169 184 138 / .12)}
+.cartao dl{margin:0 0 36px;display:grid;gap:20px}
+.cartao dt{font-family:var(--fonte-titulo);font-weight:300;color:var(--tinta-2);font-size:.95rem}
+.cartao dd{margin:2px 0 0;font-size:1.12rem;font-variant-numeric:lining-nums}
+.cartao dd a{text-decoration:none;border-bottom:1px solid var(--linha)}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* rodapé */
+footer{background:var(--noite);padding:clamp(70px,10vh,110px) max(20px,4vw) 40px;border-top:1px solid var(--linha)}
+.rodape-nome{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.035em;color:var(--tinta)}
+.rodape-grade{font-variant-numeric:lining-nums;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-top:40px;padding-top:30px;border-top:1px solid var(--linha);font-size:.95rem;color:var(--tinta-2)}
+.rodape-grade b{display:block;color:var(--tinta);font-family:var(--fonte-titulo);font-weight:800;font-size:.95rem;margin-bottom:6px}
+.legal{font-variant-numeric:lining-nums;margin-top:40px;font-size:.85rem;color:var(--tinta-2);max-width:110ch;display:grid;gap:6px}
+.legal a{color:var(--tinta)}
+
+.zap-fixo{display:none}
+
+@media (max-width:900px){
+  .menu{display:none}
+  header[data-nav] .cta{display:none}
+  .capa{padding-top:110px}
+  .capa-foto img{object-position:22% 50%}
+  .capa-pe{grid-template-columns:1fr;gap:34px}
+  .capa h1{font-size:clamp(2.4rem,11.5vw,4rem)}
+  .chamadas{justify-self:start}
+  .areas{grid-template-columns:1fr}
+  .areas-lado{position:relative;top:0}
+  .areas figure{aspect-ratio:16/10;max-width:none}
+  .lista a{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .equipe-topo{grid-template-columns:1fr;gap:20px}
+  .time{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .time article:nth-child(even){margin-top:40px}
+  .time article:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+  .time article:nth-child(even){margin-top:40px}
+  .cidade-topo{flex-direction:column;align-items:start}
+  .cidade h2{font-size:clamp(3rem,16vw,6rem)}
+  .mosaico{grid-template-columns:repeat(6,1fr);--mosaico-gap:10px}
+  .m1{grid-column:1/4}.m2{grid-column:4/7;margin-top:60px}.m3{grid-column:1/4;margin-top:0}.m4{grid-column:1/7;margin-top:0;order:5}.m5{grid-column:4/7;margin-top:30px}
+  .contato-grade{grid-template-columns:1fr}
+  .rodape-grade{grid-template-columns:1fr}
+  .zap-fixo{display:inline-flex;box-shadow:0 8px 30px rgb(0 0 0 / .4)}
+  .faixa figure{width:70vw}.faixa figure:nth-child(2){width:42vw}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <p class="previa">Prévia de site feita pela AlgUp Digital para Rolim Advogados.</p>
+  <div class="nav-linha">
+  <a class="marca" href="#topo" aria-label="Rolim Advogados, início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#A9B88A" stroke-width="1.6" aria-hidden="true"><path d="M5 4h8a4 4 0 0 1 0 8H5m0-8v16m7-8 5 8M20 3v18H3"/></svg>
+    Rolim Advogados
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#areas" data-rolar>Áreas</a><a href="#equipe" data-rolar>Equipe</a><a href="#sorocaba" data-rolar>Sorocaba</a><a href="#contato" data-rolar>Contato</a>
+  </nav>
+  <a class="cta" href="https://wa.me/5515997781550?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Rolim%20Advogados." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="capa" data-hero>
+    <figure class="capa-foto moldura" style="margin:0">
+      <picture>
+        <source media="(max-width:700px)" srcset="img/capa-chamine-vertical.webp">
+        <img src="img/capa-chamine.webp" alt="Chaminé de tijolo da antiga Fábrica Santa Maria, em Sorocaba" fetchpriority="high">
+      </picture>
+    </figure>
+    <div class="previa-linha"><div class="masthead" data-encaixar>ROLIM</div></div>
+    <div></div>
+    <div class="capa-pe">
+      <h1 data-linhas>Advocacia empresarial<br>e trabalhista<br>em Sorocaba.</h1>
+      <ul class="chamadas" data-palavras data-atraso=".5">
+        <li><a href="#sorocaba">Mais de 20 anos na vida das empresas da cidade</a></li>
+        <li><a href="#equipe">Cinco advogados, cada um na sua área</a></li>
+        <li><a href="#contato">Sede própria na Rua Bernardo Guimarães</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Quem somos">
+    <video class="poster" autoplay muted loop playsinline poster="img/manifesto-luz.webp" aria-hidden="true"><source src="img/manifesto-luz.mp4" type="video/mp4"></video>
+    <p data-acender>Com equipe própria e parceiros, o escritório atua nas várias frentes da vida empresarial, sem fugir dos aspectos contábeis, dos cálculos financeiros e das regras de outras áreas.</p>
+    <small>Rolim Advogados, Sorocaba</small>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="areas-lado">
+      <h2 data-linhas>Áreas<br>de atuação</h2>
+      <figure class="moldura parallax canto" data-revelar="baixo" data-parallax="8"><img src="img/areas-motor.webp" alt="Mãos ajustando um motor, em preto e branco" loading="lazy"></figure>
+    </div>
+    <ul class="lista">
+      <li data-fluir><a href="#contato"><b>Empresarial e societário</b><span>Contratos de sócios, sucessão e patrimônio.</span></a><div class="fluir-faixa" aria-hidden="true"><div>Empresarial e societário</div></div></li>
+      <li data-fluir><a href="#contato"><b>Trabalhista</b><span>Consultoria permanente e processos em todas as instâncias.</span></a><div class="fluir-faixa" aria-hidden="true"><div>Trabalhista</div></div></li>
+      <li data-fluir><a href="#contato"><b>Tributário</b><span>Planejamento, rotinas fiscais e defesa perante o Fisco.</span></a><div class="fluir-faixa" aria-hidden="true"><div>Tributário</div></div></li>
+      <li data-fluir><a href="#contato"><b>Médico e da saúde</b><span>Contratos, compliance e defesa da atividade médica.</span></a><div class="fluir-faixa" aria-hidden="true"><div>Médico e da saúde</div></div></li>
+      <li data-fluir><a href="#contato"><b>LGPD</b><span>Adequação, mapeamento de dados e suporte contínuo.</span></a><div class="fluir-faixa" aria-hidden="true"><div>LGPD</div></div></li>
+      <li data-fluir><a href="#contato"><b>Previdenciário</b><span>Quitação de financiamento por aposentadoria por invalidez.</span></a><div class="fluir-faixa" aria-hidden="true"><div>Previdenciário</div></div></li>
+    </ul>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="-15" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura"><img src="img/faixa-fabrica.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/faixa-fachada.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura"><img src="img/faixa-maquinas.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="equipe" id="equipe">
+    <div class="equipe-topo">
+      <h2 data-linhas>Quem atende</h2>
+      <p data-palavras>Cada assunto fica com o advogado da área, do primeiro contato ao fim.</p>
+    </div>
+    <div class="time">
+      <article><figure class="moldura" data-fatias="5" data-inclinar><img src="img/felipe-rolim.webp" alt="Retrato do Dr. Felipe Augusto Nunes Rolim" loading="lazy"></figure><h3>Dr. Felipe Augusto Nunes Rolim</h3><p>Direito tributário</p><!-- confirmar OAB/SP nº --></article>
+      <article><figure class="moldura" data-fatias="5" data-inclinar><img src="img/gilberto-rolim.webp" alt="Retrato do Dr. Gilberto Lisboa Rolim" loading="lazy"></figure><h3>Dr. Gilberto Lisboa Rolim</h3><p>Direito tributário</p><!-- confirmar OAB/SP nº --></article>
+      <article><figure class="moldura" data-fatias="5" data-inclinar><img src="img/henrique-branco.webp" alt="Retrato do Dr. Henrique Ribeiro Branco" loading="lazy"></figure><h3>Dr. Henrique Ribeiro Branco</h3><p>Direito médico</p><!-- confirmar OAB/SP nº --></article>
+      <article><figure class="moldura" data-fatias="5" data-inclinar><img src="img/cesar-germano.webp" alt="Retrato do Dr. Cesar Augusto Germano" loading="lazy"></figure><h3>Dr. Cesar Augusto Germano</h3><p>Direito trabalhista</p><!-- confirmar OAB/SP nº --></article>
+      <article><figure class="moldura" data-fatias="5" data-inclinar><img src="img/walkiria-syllos.webp" alt="Retrato da Dra. Walkiria Vitorino Syllos" loading="lazy"></figure><h3>Dra. Walkiria Vitorino Syllos</h3><p>Direito internacional</p><!-- confirmar OAB/SP nº --></article>
+    </div>
+  </section>
+
+  <section data-expandir aria-label="Sorocaba">
+    <div class="expandir-foto moldura"><img src="img/estacao-cobertura.webp" alt="Plataforma coberta da antiga estação ferroviária de Sorocaba" loading="lazy"></div>
+    <h2 class="expandir-titulo">Sorocaba cresceu com a indústria. A gente também.</h2>
+  </section>
+
+  <section class="cidade" id="sorocaba">
+    <div class="cidade-topo">
+      <h2 data-linhas>Sorocaba</h2>
+      <p data-palavras>A Manchester Paulista das fábricas de tecido. Hoje, empresas de todo porte, e o escritório no centro delas há mais de duas décadas.</p>
+    </div>
+    <div class="mosaico" data-mosaico>
+      <figure class="moldura m1" data-velocidade="-6"><img src="img/fabrica-galpao.webp" alt="Galpão e chaminé da Fábrica Santa Maria" loading="lazy"><figcaption>Fábrica Santa Maria</figcaption></figure>
+      <figure class="moldura m2 canto" data-velocidade="8"><img src="img/fabrica-porta.webp" alt="Porta de madeira em parede de tijolo da fábrica, em cor" loading="lazy"><figcaption>Tijolo da tecelagem</figcaption></figure>
+      <figure class="moldura m3" data-velocidade="-10"><img src="img/catedral-torre.webp" alt="Torre da Catedral Metropolitana de Sorocaba" loading="lazy"><figcaption>Catedral Metropolitana</figcaption></figure>
+      <figure class="moldura m4" data-velocidade="4"><img src="img/fabrica-arcos.webp" alt="Parede de tijolo com janelas em arco da Fábrica Santa Maria" loading="lazy"><figcaption>Arcos da tecelagem</figcaption></figure>
+      <figure class="moldura m5" data-velocidade="-4"><img src="img/estacao-telhado.webp" alt="Cobertura metálica da estação ferroviária" loading="lazy"><figcaption>Estação Sorocabana</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="faixa" data-faixa-fotos="15" aria-hidden="true">
+      <div class="faixa-trilho">
+        <figure class="moldura"><img src="img/faixa-pastas.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura"><img src="img/faixa-escada.webp" alt="" loading="lazy"></figure>
+        <figure class="moldura"><img src="img/faixa-luz.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="contato-grade">
+      <div>
+        <h2 data-linhas>Como começa</h2>
+        <ol class="passos">
+          <span class="fio" data-linha-tempo aria-hidden="true"></span>
+          <li>Você chama pelo WhatsApp ou telefone.</li>
+          <li>A equipe marca uma reunião na sede.</li>
+          <li>O advogado da área estuda o caso e explica os caminhos.</li>
+        </ol>
+        <details class="pergunta"><summary>Vocês atendem só empresas?</summary><div class="resposta"><div><p>O foco é a vida empresarial: empresas, sócios e entidades do terceiro setor. Para outro assunto, fale com a equipe.</p></div></div></details>
+        <details class="pergunta"><summary>Como sei que a mensagem é do escritório?</summary><div class="resposta"><div><p>Os números oficiais são (15) 3359-2009 e (15) 99778-1550. O escritório não pede pagamento por WhatsApp de número desconhecido.</p></div></div></details>
+        <details class="pergunta"><summary>Fazem consultoria permanente?</summary><div class="resposta"><div><p>Sim, nas áreas trabalhista, tributária e societária, além das demandas pontuais.</p></div></div></details>
+      </div>
+      <div class="cartao canto" data-luz>
+        <dl>
+          <div><dt>Endereço</dt><dd>Rua Bernardo Guimarães, 105, sala 1006<br>Ed. Boulevard Alavanca, Sorocaba</dd></div>
+          <div><dt>Horário</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
+          <div><dt>Telefones</dt><dd class="num"><a href="tel:+551533592009">(15) 3359-2009</a> · <a href="tel:+5515997781550">(15) 99778-1550</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:feliperolim@aasp.org.br">feliperolim@aasp.org.br</a></dd></div>
+        </dl>
+        <div class="botoes">
+          <a class="cta" data-magnetico href="https://wa.me/5515997781550?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Rolim%20Advogados." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="cta leve" href="https://www.google.com/maps/search/?api=1&query=Rua%20Bernardo%20Guimar%C3%A3es%2C%20105%2C%20Sorocaba" target="_blank" rel="noopener">Ver como chegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><div class="rodape-nome" data-encaixar>Rolim Advogados</div></div>
+  <div class="rodape-grade">
+    <div><b>Rolim Advogados</b>Advocacia e consultoria empresarial<br>Rua Bernardo Guimarães, 105, sala 1006, Sorocaba</div>
+    <div><b>Atendimento</b>Segunda a sexta, das 8h às 18h<br>(15) 3359-2009 · (15) 99778-1550</div>
+    <div><b>Equipe</b>Felipe A. N. Rolim · Gilberto L. Rolim · Henrique R. Branco · Cesar A. Germano · Walkiria V. Syllos</div>
+  </div>
+  <div class="legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos. Na dúvida, ligue para (15) 3359-2009.</p>
+    <p><a href="https://rolimadv.com/politica-privacidade">Política de privacidade</a></p>
+    <p>Fotos: Pexels; Sorocaba por Ferik80 e Cacamicamila (Wikimedia Commons, CC BY-SA 4.0).</p>
+  </div>
+</footer>
+
+<a class="cta zap-fixo" href="https://wa.me/5515997781550?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Rolim%20Advogados." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
