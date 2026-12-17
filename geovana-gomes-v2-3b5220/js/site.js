@@ -84,7 +84,7 @@ if (window.gsap && window.ScrollTrigger && !menosMovimento) {
   gsap.timeline({defaults:{ease:"power3.out"}})
     .from(".titulo h1 .l > span", {yPercent:110, duration:1.3, stagger:.12}, .15)
     .from([".sobre", ".apoio", ".acoes"], {opacity:0, y:14, duration:1.1, stagger:.1}, .5)
-    .fromTo("#moldura", {clipPath:"inset(100% 0 0 0 round 200px 200px 6px 6px)"}, {clipPath:"inset(0% 0 0 0 round 200px 200px 6px 6px)", duration:1.6, ease:"power3.inOut"}, .1)
+    .fromTo("#moldura", {clipPath:"inset(100% 0 0 0 round 200px 200px 6px 6px)"}, {clipPath:"inset(0% 0 0 0 round 200px 200px 6px 6px)", duration:1.6, ease:"power3.inOut", clearProps:"clipPath"}, .1)
     .from("#moldura img", {scale:1.12, duration:2.2, ease:suave}, .1);
   gsap.to("#moldura img", {yPercent:8, ease:"none", scrollTrigger:{trigger:".abertura", start:"top top", end:"bottom top", scrub:true}});
 
@@ -105,6 +105,47 @@ if (window.gsap && window.ScrollTrigger && !menosMovimento) {
     passos.forEach((p, i) => p.classList.toggle("aceso", s.progress >= i / (passos.length - 1) - .02));
   }});
   caixa.style.setProperty("--fio", 0);
+
+  /* títulos das seções: cada palavra sobe de dentro de uma máscara */
+  document.querySelectorAll("h2.sobe").forEach(h => {
+    h.classList.remove("sobe");
+    const andar = no => [...no.childNodes].forEach(filho => {
+      if (filho.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        filho.textContent.split(/(\s+)/).forEach(parte => {
+          if (!parte) return;
+          if (/^\s+$/.test(parte)) { frag.append(parte); return; }
+          const caixa = document.createElement("span"); caixa.className = "pal";
+          const dentro = document.createElement("span"); dentro.textContent = parte;
+          caixa.append(dentro); frag.append(caixa);
+        });
+        filho.replaceWith(frag);
+      } else if (filho.nodeType === 1) andar(filho);
+    });
+    andar(h);
+    gsap.from(h.querySelectorAll(".pal > span"), {yPercent:105, duration:1.1, stagger:.05, ease:"power3.out", scrollTrigger:{trigger:h, start:"top 86%"}});
+  });
+
+  /* selo do retrato gira devagar com a rolagem */
+  gsap.to("#selo", {rotate:360, ease:"none", scrollTrigger:{trigger:"body", start:"top top", end:"bottom bottom", scrub:1}});
+  /* retrato acompanha o mouse, bem de leve */
+  const moldura = porId("moldura");
+  if (matchMedia("(pointer:fine)").matches) addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    gsap.to(moldura, {x:x * 14, y:y * 10, duration:1.2, ease:"power2.out"});
+  });
+
+  /* números contam até o valor */
+  document.querySelectorAll("[data-conta]").forEach(el => {
+    const alvo = +el.dataset.conta, obj = {v:0};
+    gsap.to(obj, {v:alvo, duration:1.8, ease:"power2.out", scrollTrigger:{trigger:"#numeros", start:"top 85%"}, onUpdate:() => el.textContent = Math.round(obj.v)});
+  });
+
+  /* mapa: acende em onda a partir de Osasco */
+  ScrollTrigger.create({trigger:"#mapa", start:"top 72%", once:true, onEnter:() => porId("mapa").classList.add("aceso")});
+
+  /* artigos entram em escada */
+  gsap.from(".cartao", {opacity:0, y:30, duration:1.1, stagger:.12, ease:suave, scrollTrigger:{trigger:".cartoes", start:"top 82%"}});
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

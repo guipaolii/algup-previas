@@ -39,7 +39,7 @@ em{font-style:italic;color:var(--champanhe)}
 .topo.solido{background:rgba(13,18,32,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linha)}
 .topo .conteiner{display:flex;align-items:center;justify-content:space-between;height:84px}
 .marca img{height:50px;width:auto}
-.nav{display:flex;gap:26px}
+.nav{display:flex;gap:22px}
 .nav a{position:relative;font-size:14px;font-weight:500;color:var(--cinza);text-decoration:none;padding:8px 0;transition:color .3s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--champanhe);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--suave)}
 .nav a:hover{color:var(--papel)}
@@ -152,7 +152,7 @@ em{font-style:italic;color:var(--champanhe)}
   .ponto{left:0;top:-44px}
 }
 /* ---------- celular ---------- */
-@media (max-width:1080px){
+@media (max-width:1200px){
   .nav{position:fixed;inset:84px 0 auto;flex-direction:column;gap:0;background:var(--noite);padding:8px var(--margem) 22px;border-bottom:1px solid var(--linha);display:none}
   .nav.aberto{display:flex}
   .nav a{padding:15px 0;border-bottom:1px solid var(--linha);font-size:17px;color:var(--papel)}
@@ -164,4 +164,55 @@ em{font-style:italic;color:var(--champanhe)}
   .moldura{justify-self:start;max-width:360px}
   .contato dl{grid-template-columns:1fr 1fr}
 }
+/* ---------- selo no retrato ---------- */
+.moldura{overflow:visible}
+.moldura img{border-radius:200px 200px 6px 6px}
+.moldura::after{border-radius:200px 200px 6px 6px}
+.selo{position:absolute;left:-46px;bottom:56px;width:112px;height:112px;z-index:2}
+.selo-fundo{fill:var(--noite);stroke:var(--linha)}
+.selo text{font:600 8.6px var(--texto);letter-spacing:.14em;fill:var(--champanhe)}
+.selo .selo-gg{font:400 26px var(--titulo);letter-spacing:0;fill:var(--papel)}
+
+/* ---------- números ---------- */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;max-width:30em}
+.numeros strong{display:block;font:400 clamp(34px,3.6vw,48px)/1 var(--titulo);color:var(--champanhe);font-variant-numeric:tabular-nums}
+.numeros small{display:block;margin-top:8px;font-size:13px;color:var(--cinza);line-height:1.4}
+
+/* ---------- brasil ---------- */
+.brasil{padding:clamp(90px,11vw,160px) 0;overflow:hidden}
+.brasil .conteiner{display:grid;gap:40px;align-items:center}
+.brasil .conteiner>*{min-width:0}
+.brasil p{margin-top:18px;color:var(--cinza);max-width:28em}
+.canais{margin-top:30px;display:grid;max-width:26em}
+.canais li{padding:14px 0 14px 28px;border-top:1px solid var(--linha);position:relative}
+.canais li::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--champanhe)}
+.mapa svg{width:100%;max-width:560px;margin:0 auto;display:block;overflow:visible}
+.mapa circle{fill:#1F2843;transition:fill .6s}
+.mapa.aceso circle{fill:var(--champanhe);transition-delay:calc(var(--d) * 1.8s);animation:respira 5s ease-in-out calc(var(--d) * 5s + 2.5s) infinite}
+@keyframes respira{0%,100%{opacity:1}50%{opacity:.5}}
+.mapa .osasco{fill:#fff!important;animation:none!important}
+.mapa .onda{fill:none!important;stroke:var(--champanhe);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:onda 2.8s ease-out infinite!important}
+@keyframes onda{from{transform:scale(.4);opacity:1}to{transform:scale(4.5);opacity:0}}
+.mapa .rot{font:600 11px var(--texto);fill:var(--papel)}
+html:not(.anima) .mapa circle{fill:var(--champanhe)}
+
+/* ---------- artigos ---------- */
+.artigos{padding:clamp(90px,11vw,160px) 0;background:var(--noite-2)}
+.ver{font-size:15px;font-weight:600;color:var(--champanhe)}
+.cartoes{display:grid;gap:28px}
+.cartao{display:block;text-decoration:none}
+.cartao figure{border-radius:6px;overflow:hidden;aspect-ratio:3/2}
+.cartao img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.85);transition:transform 1.1s var(--suave),filter .8s}
+.cartao:hover img{transform:scale(1.06);filter:saturate(.9) brightness(1)}
+.cartao small{display:block;margin-top:18px;font-size:13px;color:var(--champanhe)}
+.cartao h3{margin-top:6px;font-size:clamp(20px,1.7vw,23px);line-height:1.3;transition:color .4s}
+.cartao:hover h3{color:var(--champanhe-2)}
+@media (min-width:900px){
+  .brasil .conteiner{grid-template-columns:.9fr 1.1fr;gap:64px}
+  .cartoes{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:899px){.selo{left:auto;right:-10px;bottom:24px;width:96px;height:96px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.pal>span{display:inline-block}
