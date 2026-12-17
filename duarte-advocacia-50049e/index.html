@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Duarte Advocacia · Família e sucessões em São Carlos</title>
+<meta name="description" content="Divórcio, guarda, pensão, inventário e testamento. Escritório de família e sucessões em São Carlos, com atendimento presencial e online.">
+<meta property="og:title" content="Duarte Advocacia · Família e sucessões em São Carlos">
+<meta property="og:description" content="Prévia de site feita pela AlgUp Digital.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/marca.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --fundo:#E9E6DF; --tinta:#1A1C1E; --tinta-2:#6F6D68; --linha:#CFCAC0; --noite:#151618; --claro:#ECEAE4; --acento:#1A1C1E;
+  --fonte-titulo:"Gloock", "Iowan Old Style", Georgia, serif; --fonte-texto:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06; --largura:1440px; }
+body { font-variant-numeric: oldstyle-nums; font-weight:400; }
+.sigla { font-variant-caps: all-small-caps; letter-spacing:.02em; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.escuro { background:var(--noite); color:var(--claro); --acento:var(--claro); }
+.escuro ::selection { background:var(--claro); color:var(--noite); }
+
+/* faixa da prévia */
+.faixa-previa { position:relative; z-index:51; background:#0d0e0f; color:#a9a7a1; font-size:.8125rem; text-align:center; padding:.5rem 1rem; }
+
+/* nav */
+[data-nav] { top:0; color:var(--claro); }
+[data-nav] .wrap { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.1rem; }
+[data-nav].nav-solida { background:rgb(21 22 24 / .92); backdrop-filter:none; }
+.marca { display:flex; align-items:center; gap:.7rem; text-decoration:none; }
+.marca img { width:38px; height:38px; filter:grayscale(1) brightness(1.7); }
+.marca b { font-family:var(--fonte-titulo); font-weight:400; font-size:1.35rem; letter-spacing:-.01em; }
+.nav-links { display:flex; gap:1.6rem; font-size:.9375rem; }
+.nav-links a { text-decoration:none; color:#c9c7c1; }
+.nav-cta { font-size:.9375rem; text-decoration:none; border:1px solid rgb(236 234 228 / .45); padding:.7rem 1.1rem; border-radius:2px; min-height:44px; display:inline-flex; align-items:center; }
+.nav-cta:hover { background:var(--claro); color:var(--noite); }
+
+/* hero E */
+.hero { position:relative; min-height:100svh; padding-top:9rem; padding-bottom:5vh; overflow:hidden; }
+.hero .wrap { display:grid; grid-template-columns: 1.35fr .65fr; gap:4vw; align-items:end; min-height:calc(100svh - 14rem); }
+.hero h1 { font-size:clamp(3.2rem, 9.2vw, 10.2rem); line-height:.93; letter-spacing:-.025em; }
+.hero-apoio { display:flex; flex-wrap:wrap; align-items:center; gap:1.4rem 2.2rem; margin-top:2.6rem; }
+.hero-apoio p { max-width:30ch; color:#b9b7b0; font-size:1.125rem; line-height:1.5; }
+.cta { display:inline-flex; align-items:center; gap:.7rem; min-height:52px; padding:0 1.5rem; background:var(--claro); color:var(--noite); text-decoration:none; font-weight:600; border-radius:2px; }
+.cta svg { width:20px; height:20px; }
+.claro-cta { background:var(--tinta); color:var(--fundo); }
+.retrato { position:relative; aspect-ratio:3/4.3; background:#D9D6CE; margin:0; border-radius:2px; }
+.retrato img { position:absolute; inset:auto 0 0 0; width:100%; height:96%; object-fit:contain; object-position:50% 100%; }
+.retrato::before { content:""; position:absolute; left:50%; top:9%; width:78%; aspect-ratio:1; translate:-50% 0; border:1.5px solid rgb(26 28 30 / .28); border-radius:50%; clip-path:polygon(0 0,62% 0,62% 30%,100% 30%,100% 100%,0 100%); }
+.retrato figcaption { position:absolute; left:0; bottom:-2.2rem; font-size:.875rem; color:#8f8d87; }
+.flor { position:absolute; color:rgb(236 234 228 / .16); }
+.hero .flor { width:min(62vw, 760px); right:-14vw; top:-16vw; }
+.sementes { position:absolute; right:12vw; top:6vw; width:30vw; height:30vw; pointer-events:none; }
+.semente { position:absolute; width:18px; height:36px; color:rgb(236 234 228 / .5); }
+.hero-desde { font-size:.9375rem; color:#8f8d87; margin-bottom:1.6rem; }
+
+/* manifesto sobre vídeo */
+.manifesto { position:relative; padding:clamp(7rem,16vw,15rem) 0; overflow:hidden; }
+.manifesto video, .manifesto .poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.32; }
+.manifesto p { position:relative; font-family:var(--fonte-titulo); font-size:clamp(1.9rem, 4.2vw, 4.1rem); line-height:1.12; letter-spacing:-.015em; max-width:21ch; }
+.manifesto .wrap { display:grid; grid-template-columns: 1fr 3fr; }
+.manifesto .nota { position:relative; font-family:var(--fonte-texto); font-size:.9375rem; line-height:1.5; letter-spacing:0; align-self:end; font-size:.9375rem; color:#a9a7a1; max-width:22ch; }
+
+/* áreas */
+.areas { padding:clamp(6rem,12vw,11rem) 0 clamp(5rem,9vw,8rem); }
+.areas .wrap { display:grid; grid-template-columns: 5fr 7fr; gap:6vw; }
+.areas-foto { position:sticky; top:12vh; height:76vh; margin:0; }
+.areas-foto figcaption { position:absolute; left:1rem; bottom:1rem; color:#fff; font-size:.875rem; z-index:2; }
+.titulo-sec { font-size:clamp(2.4rem, 5vw, 4.6rem); line-height:1; letter-spacing:-.02em; margin-bottom:2.6rem; }
+.grupo { font-size:.9375rem; color:var(--tinta-2); margin:2.6rem 0 .4rem; }
+.lista { list-style:none; margin:0; padding:0; border-top:1px solid var(--linha); }
+.lista li { border-bottom:1px solid var(--linha); }
+.lista a, .fluir-faixa > div { display:grid; grid-template-columns: 1fr 1fr; align-items:baseline; gap:1rem; padding:1.15rem .2rem; text-decoration:none; }
+.lista b { font-family:var(--fonte-titulo); font-weight:400; font-size:clamp(1.45rem, 2.3vw, 2.1rem); line-height:1.1; }
+.lista span { color:var(--tinta-2); font-size:1rem; }
+.fluir-faixa > div { padding-inline:1rem; }
+.fluir-faixa span { color:#b9b7b0; }
+
+/* atendimento: linha do tempo */
+.atendimento { padding:clamp(5rem,10vw,9rem) 0 clamp(7rem,14vw,13rem); background:#E1DDD4; }
+.atendimento .wrap { display:grid; grid-template-columns: 4fr 8fr; gap:5vw; }
+.atendimento .cabeca { position:sticky; top:14vh; align-self:start; }
+.atendimento .cabeca p { color:var(--tinta-2); max-width:28ch; }
+.passos { position:relative; list-style:none; margin:0; padding:0 0 0 3.4rem; display:grid; gap:clamp(4rem,8vw,7rem); }
+.trilho { position:absolute; left:.95rem; top:.6rem; bottom:.6rem; width:1.5px; background:rgb(26 28 30 / .14); }
+.trilho i { position:absolute; inset:0; background:var(--tinta); }
+.passo { position:relative; display:grid; grid-template-columns: 1fr 1fr; gap:2.4rem; align-items:start; }
+.passo .no { position:absolute; left:-3.4rem; top:-.2rem; width:2rem; height:2.6rem; display:grid; place-items:center; background:#E1DDD4; }
+.passo .no svg { width:16px; height:32px; }
+.passo small { font-size:.9375rem; color:var(--tinta-2); }
+.passo h3 { font-size:clamp(1.8rem, 3vw, 2.8rem); margin:.4rem 0 .8rem; letter-spacing:-.015em; }
+.passo p { color:#3d3f41; max-width:30ch; }
+.passo figure { margin:0; aspect-ratio:4/5; }
+.passo:nth-child(3) figure { aspect-ratio:1/1; width:80%; }
+.passo:nth-child(4) figure { aspect-ratio:3/4; width:88%; justify-self:end; }
+
+/* primeira conversa */
+.conversa { padding:clamp(6rem,12vw,11rem) 0; }
+.conversa .wrap { display:grid; grid-template-columns: 7fr 5fr; gap:5vw; align-items:end; }
+.conversa figure { margin:0; height:min(74vh, 720px); }
+.docs { list-style:none; margin:0; padding:0; counter-reset:d; }
+.docs li { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--linha); font-size:1.125rem; }
+.docs li img { width:64px; height:64px; object-fit:cover; flex:none; border-radius:1px; }
+.docs .t { display:block; color:var(--tinta-2); font-size:.9375rem; }
+
+/* escritório / mosaico */
+.escritorio { padding:clamp(5rem,9vw,8rem) 0 clamp(8rem,15vw,14rem); background:#DEDAD1; overflow:hidden; }
+.escritorio .topo { display:grid; grid-template-columns: 7fr 5fr; gap:4vw; align-items:end; margin-bottom:4rem; }
+.escritorio .topo p { color:#3d3f41; max-width:34ch; }
+.endereco { font-family:var(--fonte-titulo); font-size:clamp(2.2rem, 5.4vw, 5.4rem); line-height:1; letter-spacing:-.02em; }
+.mosaico { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 6vw; --mosaico-gap:14px; }
+.mosaico figure { position:relative; }
+.mosaico figcaption { position:absolute; left:.7rem; bottom:.6rem; color:#fff; font-size:.8125rem; text-shadow:0 1px 6px rgb(0 0 0 / .6); z-index:2; }
+.m1 { grid-column:1 / 5; grid-row:1 / 7; }
+.m2 { grid-column:5 / 9; grid-row:2 / 5; }
+.m3 { grid-column:9 / 13; grid-row:1 / 6; }
+.m4 { grid-column:5 / 7; grid-row:5 / 8; }
+.m5 { grid-column:7 / 9; grid-row:5 / 8; }
+.m6 { grid-column:1 / 5; grid-row:7 / 10; }
+.m7 { grid-column:5 / 9; grid-row:8 / 11; }
+.m8 { grid-column:9 / 13; grid-row:6 / 11; }
+
+/* perguntas */
+.perguntas { padding:clamp(6rem,11vw,10rem) 0; }
+.perguntas .wrap { display:grid; grid-template-columns: 4fr 8fr; gap:5vw; }
+.perguntas figure { margin:0; aspect-ratio:3/4; }
+.pergunta { border-bottom:1px solid var(--linha); }
+.pergunta summary { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:1.4rem 0; font-family:var(--fonte-titulo); font-size:clamp(1.3rem, 2.1vw, 1.85rem); line-height:1.2; min-height:48px; }
+.pergunta summary::after { content:""; flex:none; width:14px; height:14px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; rotate:45deg; translate:0 -4px; transition:rotate .5s cubic-bezier(.16,1,.3,1); }
+.pergunta[open] summary::after { rotate:225deg; translate:0 4px; }
+.pergunta .resposta p { padding-bottom:1.5rem; color:#3d3f41; max-width:52ch; }
+
+/* contato */
+.contato { padding:clamp(6rem,12vw,11rem) 0 clamp(5rem,9vw,8rem); --luz: rgb(236 234 228 / .07); }
+.contato .wrap { display:grid; grid-template-columns: 7fr 5fr; gap:5vw; align-items:start; }
+.contato h2 { font-size:clamp(2.6rem, 6.4vw, 6.4rem); line-height:.98; letter-spacing:-.025em; margin-bottom:2.4rem; }
+.contato dl { display:grid; grid-template-columns: auto 1fr; gap:.9rem 2rem; margin:2.6rem 0 0; font-size:1.0625rem; }
+.contato dt { color:#8f8d87; } .contato dd { margin:0; }
+.contato .links { display:flex; flex-wrap:wrap; gap:1.6rem; margin-top:2rem; }
+.contato .links a { text-decoration:none; border-bottom:1px solid rgb(236 234 228 / .35); padding-bottom:2px; min-height:44px; display:inline-flex; align-items:end; }
+.contato-fotos { position:relative; }
+.contato-fotos figure { margin:0; }
+.contato-fotos .f1 { aspect-ratio:4/5; }
+.contato-fotos .f2 { position:absolute; width:46%; aspect-ratio:1; left:-18%; bottom:-10%; border:8px solid var(--noite); }
+
+/* rodapé */
+footer { background:var(--noite); color:#a9a7a1; padding:5rem 0 2.5rem; border-top:1px solid #26282a; font-size:.875rem; }
+footer .nome { color:var(--claro); font-family:var(--fonte-titulo); letter-spacing:-.02em; }
+footer .cols { display:grid; grid-template-columns: 2fr 1.2fr 1.6fr; gap:2.5rem; margin-top:3rem; padding-top:2rem; border-top:1px solid #26282a; }
+footer p + p { margin-top:.6rem; }
+footer a { color:#d3d1cb; }
+
+.zap-fixo { display:none; width:56px; height:56px; border-radius:50%; background:var(--claro); color:var(--noite); place-items:center; box-shadow:0 6px 24px rgb(0 0 0 / .3); }
+.zap-fixo svg { width:26px; height:26px; }
+
+@media (max-width: 900px) {
+  .nav-links { display:none; }
+  .nav-cta { display:none; }
+  .zap-fixo { display:grid; }
+  .hero { padding-top:7rem; }
+  .hero .wrap { grid-template-columns:1fr; min-height:auto; gap:3.5rem; }
+  .hero h1 { font-size:clamp(3rem, 14vw, 6rem); }
+  .hero .flor { width:110vw; right:-45vw; top:-20vw; }
+  .retrato { width:78%; justify-self:end; }
+  .manifesto .wrap, .areas .wrap, .atendimento .wrap, .conversa .wrap, .perguntas .wrap, .contato .wrap, .escritorio .topo { grid-template-columns:1fr; }
+  .manifesto .nota { order:2; margin-top:2rem; }
+  .areas-foto { position:relative; top:0; height:62vh; }
+  .lista a, .fluir-faixa > div { grid-template-columns:1fr; gap:.3rem; }
+  .atendimento .cabeca { position:relative; top:0; }
+  .passos { padding-left:2.8rem; }
+  .passo { grid-template-columns:1fr; gap:1.4rem; }
+  .passo .no { left:-2.8rem; }
+  .passo figure, .passo:nth-child(3) figure, .passo:nth-child(4) figure { width:100%; aspect-ratio:4/3; }
+  .conversa figure { height:56vh; order:2; }
+  .mosaico { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 17vw; --mosaico-gap:8px; }
+  .m1 { grid-column:1 / 4; grid-row:1 / 5; } .m2 { grid-column:4 / 7; grid-row:1 / 3; } .m3 { grid-column:4 / 7; grid-row:3 / 6; }
+  .m4 { grid-column:1 / 4; grid-row:5 / 7; } .m5 { grid-column:4 / 7; grid-row:6 / 8; } .m6 { grid-column:1 / 4; grid-row:7 / 10; }
+  .m7 { grid-column:4 / 7; grid-row:8 / 10; } .m8 { grid-column:1 / 7; grid-row:10 / 13; }
+  .perguntas figure { aspect-ratio:16/10; }
+  .contato-fotos { width:82%; justify-self:end; margin-top:2rem; }
+  .contato dl { grid-template-columns:1fr; gap:.2rem; } .contato dd { margin-bottom:.8rem; }
+  footer .cols { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="semente" viewBox="0 0 20 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 39V13M10 13 3 3M10 13 6.5 1M10 13V0.5M10 13l3.5-12M10 13l7-10"/><circle cx="10" cy="39" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<header data-nav>
+  <div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Duarte Advocacia.</div>
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Duarte Advocacia, início"><img src="img/marca.png" alt="" width="38" height="38"><b>Duarte</b></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a><a href="#atendimento" data-rolar>Atendimento</a><a href="#escritorio" data-rolar>Escritório</a><a href="#contato" data-rolar>Contato</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5516997382351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Duarte%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero escuro" data-hero>
+    <svg class="flor" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="flor-arco" d="M425.0 83.5 A250 250 0 1 1 139.3 108.5"/><path d="M300 330 C 290 440, 240 510, 210 550"/><path d="M300.0 278.0 L300.0 205.0"/><path d="M300.0 205.0 l-10.3 -19.4"/><path d="M300.0 205.0 l-5.3 -21.3"/><path d="M300.0 205.0 l0.0 -22.0"/><path d="M300.0 205.0 l5.3 -21.3"/><path d="M300.0 205.0 l10.3 -19.4"/><path d="M322.0 300.0 L395.0 300.0"/><path d="M395.0 300.0 l19.4 -10.3"/><path d="M395.0 300.0 l21.3 -5.3"/><path d="M395.0 300.0 l22.0 0.0"/><path d="M395.0 300.0 l21.3 5.3"/><path d="M395.0 300.0 l19.4 10.3"/><path d="M320.3 308.4 L387.8 336.4"/><path d="M387.8 336.4 l21.9 -2.1"/><path d="M387.8 336.4 l21.8 3.3"/><path d="M387.8 336.4 l20.3 8.4"/><path d="M387.8 336.4 l17.7 13.1"/><path d="M387.8 336.4 l14.0 17.0"/><path d="M315.6 315.6 L367.2 367.2"/><path d="M367.2 367.2 l21.0 6.4"/><path d="M367.2 367.2 l18.9 11.3"/><path d="M367.2 367.2 l15.6 15.6"/><path d="M367.2 367.2 l11.3 18.9"/><path d="M367.2 367.2 l6.4 21.0"/><path d="M308.4 320.3 L336.4 387.8"/><path d="M336.4 387.8 l17.0 14.0"/><path d="M336.4 387.8 l13.1 17.7"/><path d="M336.4 387.8 l8.4 20.3"/><path d="M336.4 387.8 l3.3 21.8"/><path d="M336.4 387.8 l-2.1 21.9"/><path d="M300.0 322.0 L300.0 395.0"/><path d="M300.0 395.0 l10.3 19.4"/><path d="M300.0 395.0 l5.3 21.3"/><path d="M300.0 395.0 l0.0 22.0"/><path d="M300.0 395.0 l-5.3 21.3"/><path d="M300.0 395.0 l-10.3 19.4"/><path d="M291.6 320.3 L263.6 387.8"/><path d="M263.6 387.8 l2.1 21.9"/><path d="M263.6 387.8 l-3.3 21.8"/><path d="M263.6 387.8 l-8.4 20.3"/><path d="M263.6 387.8 l-13.1 17.7"/><path d="M263.6 387.8 l-17.0 14.0"/><path d="M284.4 315.6 L232.8 367.2"/><path d="M232.8 367.2 l-6.4 21.0"/><path d="M232.8 367.2 l-11.3 18.9"/><path d="M232.8 367.2 l-15.6 15.6"/><path d="M232.8 367.2 l-18.9 11.3"/><path d="M232.8 367.2 l-21.0 6.4"/><path d="M279.7 308.4 L212.2 336.4"/><path d="M212.2 336.4 l-14.0 17.0"/><path d="M212.2 336.4 l-17.7 13.1"/><path d="M212.2 336.4 l-20.3 8.4"/><path d="M212.2 336.4 l-21.8 3.3"/><path d="M212.2 336.4 l-21.9 -2.1"/><path d="M278.0 300.0 L205.0 300.0"/><path d="M205.0 300.0 l-19.4 10.3"/><path d="M205.0 300.0 l-21.3 5.3"/><path d="M205.0 300.0 l-22.0 0.0"/><path d="M205.0 300.0 l-21.3 -5.3"/><path d="M205.0 300.0 l-19.4 -10.3"/><path d="M279.7 291.6 L212.2 263.6"/><path d="M212.2 263.6 l-21.9 2.1"/><path d="M212.2 263.6 l-21.8 -3.3"/><path d="M212.2 263.6 l-20.3 -8.4"/><path d="M212.2 263.6 l-17.7 -13.1"/><path d="M212.2 263.6 l-14.0 -17.0"/><path d="M284.4 284.4 L232.8 232.8"/><path d="M232.8 232.8 l-21.0 -6.4"/><path d="M232.8 232.8 l-18.9 -11.3"/><path d="M232.8 232.8 l-15.6 -15.6"/><path d="M232.8 232.8 l-11.3 -18.9"/><path d="M232.8 232.8 l-6.4 -21.0"/><path d="M291.6 279.7 L263.6 212.2"/><path d="M263.6 212.2 l-17.0 -14.0"/><path d="M263.6 212.2 l-13.1 -17.7"/><path d="M263.6 212.2 l-8.4 -20.3"/><path d="M263.6 212.2 l-3.3 -21.8"/><path d="M263.6 212.2 l2.1 -21.9"/><circle cx="300" cy="300" r="20"/></svg>
+
+    <div class="sementes" aria-hidden="true">
+      <svg class="semente" style="left:8%;top:40%;rotate:24deg"><use href="#semente"/></svg>
+      <svg class="semente" style="left:30%;top:18%;rotate:38deg"><use href="#semente"/></svg>
+      <svg class="semente" style="left:52%;top:52%;rotate:12deg"><use href="#semente"/></svg>
+      <svg class="semente" style="left:70%;top:8%;rotate:50deg"><use href="#semente"/></svg>
+      <svg class="semente" style="left:88%;top:34%;rotate:30deg"><use href="#semente"/></svg>
+    </div>
+    <div class="wrap">
+      <div>
+        <p class="hero-desde">Desde 2009, na Rua Conde do Pinhal.</p>
+        <h1 data-linhas>Família<br>e sucessões<br>em São Carlos.</h1>
+        <div class="hero-apoio">
+          <p data-palavras data-atraso=".5">Divórcio, guarda, pensão e inventário, com discrição e calma.</p>
+          <a class="cta" href="https://wa.me/5516997382351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Duarte%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico><svg><use href="#zap"/></svg>Falar pelo WhatsApp</a>
+        </div>
+      </div>
+      <figure class="retrato moldura" data-fatias="7">
+        <img src="img/retrato.webp" alt="Advogada do Duarte Advocacia, de blazer escuro" fetchpriority="high" width="408" height="612">
+      </figure>
+    </div>
+  </section>
+
+  <section class="manifesto escuro">
+    <video class="poster" autoplay muted loop playsinline preload="metadata" poster="img/sombra-janela-poster.webp" aria-hidden="true"><source src="video/sombra-janela.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <p class="nota">Atendimento presencial em São Carlos e online para todo o Brasil.</p>
+      <p data-acender>Antes do processo, a conversa. Muita coisa se resolve com acordo, sem briga e sem exposição. Se o processo vier, você entende cada passo.</p>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <figure class="areas-foto moldura parallax" data-revelar="baixo" data-parallax="8">
+        <img src="img/mae-filho.webp" alt="Mãe e filho de mãos dadas, de costas" loading="lazy">
+      </figure>
+      <div>
+        <h2 class="titulo-sec" data-linhas>Onde atuamos</h2>
+        <p class="grupo">Família</p>
+        <ul class="lista">
+          <li data-fluir><a href="#contato"><b>Divórcio</b><span>Em cartório ou na Justiça.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Divórcio</b><span>Em cartório ou na Justiça.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Guarda dos filhos</b><span>Convivência pensada primeiro nas crianças.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Guarda dos filhos</b><span>Convivência pensada primeiro nas crianças.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Pensão alimentícia</b><span>Pedido, revisão e cobrança.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Pensão alimentícia</b><span>Pedido, revisão e cobrança.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>União estável</b><span>Contrato, reconhecimento e fim da união.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>União estável</b><span>Contrato, reconhecimento e fim da união.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Partilha de bens</b><span>A divisão do que foi construído junto.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Partilha de bens</b><span>A divisão do que foi construído junto.</span></div></div></li>
+        </ul>
+        <p class="grupo">Sucessões e patrimônio</p>
+        <ul class="lista">
+          <li data-fluir><a href="#contato"><b>Inventário</b><span>Em cartório ou judicial, até a partilha.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Inventário</b><span>Em cartório ou judicial, até a partilha.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Testamento</b><span>Decidir agora o que fica para quem.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Testamento</b><span>Decidir agora o que fica para quem.</span></div></div></li>
+          <li data-fluir><a href="#contato"><b>Compra e venda de imóvel</b><span>Negociação e documentos conferidos.</span></a><div class="fluir-faixa" aria-hidden="true"><div><b>Compra e venda de imóvel</b><span>Negociação e documentos conferidos.</span></div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="atendimento" id="atendimento">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 class="titulo-sec" data-linhas>Como é o<br>atendimento</h2>
+        <p data-palavras>Sempre com contato direto com quem cuida do seu caso.</p>
+      </div>
+      <ol class="passos">
+        <div class="trilho" aria-hidden="true"><i data-linha-tempo></i></div>
+        <li class="passo">
+          <span class="no" aria-hidden="true"><svg><use href="#semente"/></svg></span>
+          <div><small class="num">1</small><h3>Primeira conversa</h3><p>No escritório, em São Carlos, ou por vídeo, de qualquer cidade.</p></div>
+          <figure class="moldura parallax" data-revelar="direita" data-parallax="6"><img src="img/sala-janela.webp" alt="Sala com janela e luz da tarde no chão" loading="lazy"></figure>
+        </li>
+        <li class="passo">
+          <span class="no" aria-hidden="true"><svg><use href="#semente"/></svg></span>
+          <div><small class="num">2</small><h3>O caminho combinado</h3><p>Você entende as opções e decide. Acordo primeiro, quando é possível.</p></div>
+          <figure class="moldura parallax" data-revelar="baixo" data-parallax="6"><img src="img/persiana.webp" alt="Sombra de persiana na parede" loading="lazy"></figure>
+        </li>
+        <li class="passo">
+          <span class="no" aria-hidden="true"><svg><use href="#semente"/></svg></span>
+          <div><small class="num">3</small><h3>Acompanhamento</h3><p>Notícia de cada etapa, em sigilo, do começo ao fim.</p></div>
+          <figure class="moldura parallax" data-revelar="esquerda" data-parallax="6"><img src="img/chave.webp" alt="Mão girando a chave na porta de casa" loading="lazy"></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="conversa">
+    <div class="wrap">
+      <figure class="moldura parallax" data-revelar="cima" data-parallax="10"><img src="img/cortina.webp" alt="Pessoa de costas abrindo a cortina de uma janela" loading="lazy"></figure>
+      <div>
+        <h2 class="titulo-sec" data-linhas>Para a primeira<br>conversa</h2>
+        <ul class="docs">
+          <li><img src="img/linho.webp" alt="" loading="lazy"><div>RG e CPF<span class="t">Documentos pessoais.</span></div></li>
+          <li><img src="img/pai-filhos.webp" alt="" loading="lazy"><div>Certidões<span class="t">Casamento e nascimento dos filhos.</span></div></li>
+          <li><img src="img/casa-centro.webp" alt="" loading="lazy"><div>Bens<span class="t">Imóveis, veículos e contas.</span></div></li>
+          <li><img src="img/cadeira.webp" alt="" loading="lazy"><div>No inventário<span class="t">A certidão de óbito.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="escritorio" id="escritorio">
+    <div class="wrap">
+      <div class="topo">
+        <h2 class="endereco" data-linhas>Rua Conde<br>do Pinhal, <span class="num">1762</span></h2>
+        <p data-palavras>Centro de São Carlos, no Wikilab. Escritório registrado na <span class="sigla">OAB</span>/SP sob nº 38.488.</p>
+      </div>
+      <div class="mosaico" data-mosaico>
+        <figure class="moldura m1" data-velocidade="-5"><img src="img/conde-pinhal-1.webp" alt="Fachada antiga na Rua Conde do Pinhal, em São Carlos" loading="lazy"><figcaption>Rua Conde do Pinhal</figcaption></figure>
+        <figure class="moldura m2" data-velocidade="4"><img src="img/praca.webp" alt="Praça Voluntários da Pátria, em São Carlos" loading="lazy"><figcaption>Praça Voluntários da Pátria</figcaption></figure>
+        <figure class="moldura m3" data-velocidade="-8"><img src="img/conde-pinhal-2.webp" alt="Janela com grade em fachada da Rua Conde do Pinhal" loading="lazy"></figure>
+        <figure class="moldura m4" data-velocidade="6"><img src="img/folhas.webp" alt="Sombra de folhas sobre parede branca" loading="lazy"></figure>
+        <figure class="moldura m5" data-velocidade="3"><img src="img/luz-chao.webp" alt="Luz de janela desenhada no chão" loading="lazy"></figure>
+        <figure class="moldura m6" data-velocidade="-3"><img src="img/janela-centro.webp" alt="Janela de venezianas numa casa do centro de São Carlos" loading="lazy"></figure>
+        <figure class="moldura m7" data-velocidade="5"><img src="img/estrada.webp" alt="Família de mãos dadas numa estrada, de costas" loading="lazy"></figure>
+        <figure class="moldura m8" data-velocidade="-6"><img src="img/caminho.webp" alt="Família caminhando por uma estrada de terra no outono" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="perguntas">
+    <div class="wrap">
+      <figure class="moldura parallax" data-revelar="baixo" data-parallax="8"><img src="img/floresta.webp" alt="Família caminhando entre árvores, de costas" loading="lazy"></figure>
+      <div>
+        <h2 class="titulo-sec" data-linhas>Perguntas comuns</h2>
+        <details class="pergunta"><summary>O atendimento pode ser online?</summary><div class="resposta"><div><p>Pode. Conversa por vídeo e documentos por e-mail ou WhatsApp, de qualquer cidade.</p></div></div></details>
+        <details class="pergunta"><summary>Divórcio e inventário podem ser em cartório?</summary><div class="resposta"><div><p>Em muitos casos, sim, quando há acordo entre todos. Na primeira conversa vemos se o seu caso permite.</p></div></div></details>
+        <details class="pergunta"><summary>Outras pessoas vão saber do meu processo?</summary><div class="resposta"><div><p>Processos de família correm em segredo de justiça, e o que você conta fica no escritório.</p></div></div></details>
+        <details class="pergunta"><summary>Ainda não sei se quero me separar. Posso conversar?</summary><div class="resposta"><div><p>Pode. Entender os seus direitos antes de decidir é um bom começo.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato escuro" id="contato" data-luz>
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>Vamos<br>conversar?</h2>
+        <a class="cta" href="https://wa.me/5516997382351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Duarte%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Falar pelo WhatsApp</a>
+        <dl>
+          <dt>Endereço</dt><dd>Rua Conde do Pinhal, 1762, Wikilab, Centro, São Carlos/SP</dd>
+          <dt>Telefones</dt><dd class="num">(16) 99738-2351 · (11) 94014-1478</dd>
+          <dt>Atendimento</dt><dd>Presencial e online</dd>
+        </dl>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Conde+do+Pinhal+1762+S%C3%A3o+Carlos+SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+          <a href="tel:+5516997382351" data-rolar>Ligar para o escritório</a>
+        </div>
+      </div>
+      <div class="contato-fotos">
+        <figure class="moldura f1 parallax" data-revelar="baixo" data-parallax="8"><img src="img/ponte.webp" alt="Família de mãos dadas atravessando uma ponte de madeira" loading="lazy"></figure>
+        <figure class="moldura f2" data-inclinar><img src="img/porta-luz.webp" alt="Porta de varanda com a luz do fim da tarde" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="nome" data-encaixar>Duarte Advocacia</div>
+    <div class="cols">
+      <div>
+        <p>Duarte Advocacia, sociedade registrada na <span class="sigla">OAB</span>/SP sob nº 38.488 · <span class="sigla">CNPJ</span> 42.604.585/0001-07.</p>
+        <p>Rua Conde do Pinhal, 1762, Wikilab, Centro, São Carlos/SP · (16) 99738-2351</p>
+      </div>
+      <div>
+        <p>Este site tem caráter meramente informativo (Provimento 205/2021 do <span class="sigla">CFOAB</span>).</p>
+        <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      </div>
+      <div>
+        <p><a href="#topo">Política de privacidade</a></p>
+        <p>Fotos: Pexels. Ruas e praça de São Carlos: Sintegrity, <span class="sigla">CC BY-SA</span> 4.0 (Wikimedia Commons).</p>
+        <p>Prévia feita pela AlgUp Digital.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5516997382351?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Duarte%20Advocacia%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg><use href="#zap"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+/* Efeito próprio: as sementes do dente-de-leão se soltam e sobem com a rolagem. */
+(() => {
+  if (!window.gsap || document.documentElement.classList.contains('is-estatico')) return;
+  const sementes = [...document.querySelectorAll('.hero .semente')];
+  sementes.forEach((s, i) => {
+    gsap.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.4, delay: .6 + i * .12, ease: 'expo.out' });
+    gsap.to(s, { x: 40 + i * 35, y: -(160 + i * 70), rotation: 30 + i * 18, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 } });
+  });
+  gsap.to('.hero .flor', { rotation: -8, yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // nós da linha do tempo: a semente acende quando a linha passa
+  document.querySelectorAll('.passo .no').forEach(n => gsap.fromTo(n, { opacity: .25 }, { opacity: 1, duration: .6,
+    scrollTrigger: { trigger: n, start: 'top 70%', toggleActions: 'play none none reverse' } }));
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
