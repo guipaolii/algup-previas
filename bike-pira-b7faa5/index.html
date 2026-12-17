@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike Pira · Scooter elétrica em Pirassununga</title>
+<meta name="description" content="Scooters elétricas em Pirassununga. FX2 sem CNH e sem placa, revisão na própria loja e até 24x no cartão. Av. Newton Prado, 3800.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Host+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#161718; --fundo-2:#1E2021; --tinta:#E9E7E1; --tinta-2:#8A8C8E; --linha:#2E3032; --acento:#C6F135;
+  --claro:#E9E7E1; --claro-2:#DCDAD3; --tinta-escura:#161718; --azul:#1846C4;
+  --fonte-titulo:"Archivo","Arial Narrow",sans-serif; --fonte-texto:"Host Grotesk","Helvetica Neue",Arial,sans-serif;
+  --grao:.06;
+}
+body{ font-variant-numeric: oldstyle-nums }
+.num, .ficha b, .contar{ font-variant-numeric: tabular-nums lining-nums }
+h1,h2,h3{ font-weight:800; font-stretch:75%; letter-spacing:-.015em; text-transform:none }
+.largo{ font-stretch:125%; font-weight:900; letter-spacing:-.03em }
+
+/* barra de aviso (como a da Pure) */
+.aviso{ background:var(--acento); color:var(--tinta-escura); font-size:.85rem; font-weight:600; padding:.45rem 0; position:relative; z-index:51 }
+.aviso [data-marquee] > div{ --marquee-gap:2.4rem }
+.aviso i{ display:inline-block; width:.42rem; height:.42rem; background:var(--tinta-escura); border-radius:50%; margin-right:2.4rem; vertical-align:middle; font-style:normal }
+
+/* nav */
+nav[data-nav]{ top:2.05rem }
+nav[data-nav].nav-solida{ background:rgb(22 23 24 / .92); backdrop-filter:blur(6px); top:0 }
+.nav-in{ display:flex; align-items:center; justify-content:space-between; height:72px }
+.marca{ font-family:var(--fonte-titulo); font-stretch:125%; font-weight:900; font-size:1.35rem; letter-spacing:-.02em; text-decoration:none }
+.marca span{ color:var(--acento) }
+.nav-links{ display:flex; gap:2rem; align-items:center; font-size:.95rem }
+.nav-links a{ text-decoration:none }
+.btn{ display:inline-flex; align-items:center; gap:.6rem; min-height:48px; padding:0 1.35rem; font-weight:600; text-decoration:none; border-radius:3px; font-size:.98rem }
+.btn-zap{ background:var(--acento); color:var(--tinta-escura) }
+.btn-linha{ border:1px solid currentColor }
+.btn svg{ width:18px; height:18px }
+
+/* HERO: janela que abre (esqueleto I) */
+.hero{ background:var(--fundo) }
+.hero h1{ position:absolute; z-index:1; font-size:clamp(4.2rem, 12vw, 13.5rem); line-height:.9; font-stretch:62%; font-weight:900; letter-spacing:-.02em }
+.hero .t1{ left:max(20px,4vw); top:13vh }
+.hero .t2{ right:max(20px,4vw); bottom:9vh; text-align:right }
+.hero .t2 span{ color:var(--acento) }
+.hero .apoio{ position:absolute; z-index:1; left:max(20px,4vw); bottom:9vh; max-width:25ch; color:var(--tinta-2); font-size:1.05rem }
+.hero .apoio .btn{ margin-top:1.2rem }
+.hero .lado{ position:absolute; z-index:1; right:max(20px,4vw); top:17vh; text-align:right; font-size:.95rem; color:var(--tinta-2); line-height:1.5 }
+.hero .lado b{ color:var(--tinta); font-weight:600 }
+.hero .expandir-foto{ z-index:3; clip-path:inset(32% 31% 28% 31% round 4px) }
+.hero .expandir-foto img{ object-position:50% 50% }
+.hero .expandir-foto::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgb(0 0 0 / .55)) }
+.hero .expandir-titulo{ z-index:4; font-size:clamp(2.6rem,6vw,6.4rem); line-height:.95; max-width:12ch }
+.is-estatico .hero .expandir-titulo{ display:none }
+
+/* categorias (como a fileira da Canyon) */
+.claro{ background:var(--claro); color:var(--tinta-escura) }
+.cats{ padding:clamp(80px,10vw,150px) 0 clamp(70px,8vw,120px) }
+.cab{ display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:2.6rem }
+.cab h2{ font-size:clamp(2.6rem,6.4vw,6.6rem); line-height:.92 }
+.cab p{ max-width:30ch; color:#55585B }
+.cat-grade{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px }
+.cat{ text-decoration:none; display:block }
+.cat .moldura{ aspect-ratio:3/4; border-radius:2px }
+.cat:nth-child(2) .moldura{ aspect-ratio:3/4.4 }
+.cat:nth-child(3) .moldura{ aspect-ratio:3/3.7 }
+.cat h3{ font-size:clamp(1.6rem,2.4vw,2.4rem); margin-top:.8rem; font-stretch:100% }
+.cat span{ font-size:.9rem; color:#55585B }
+
+/* FX2 em destaque (como o produto da Pure) */
+.fx2{ padding:clamp(90px,11vw,180px) 0; position:relative; overflow:hidden }
+.fx2-grade{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,5vw,90px); align-items:center }
+.fx2 .nome{ font-family:var(--fonte-titulo); font-stretch:125%; font-weight:900; font-size:clamp(7rem,22vw,22rem); line-height:.9; letter-spacing:-.05em; color:var(--tinta) }
+.fx2 .nome span{ color:var(--acento) }
+.fx2 .sub{ font-size:1.15rem; color:var(--tinta-2); max-width:32ch; margin-top:.6rem }
+.fx2 .moldura{ aspect-ratio:4/5; border-radius:2px }
+.ficha{ margin-top:2.2rem; border-top:1px solid var(--linha) }
+.ficha div{ display:grid; grid-template-columns:1fr auto; padding:1rem 0; border-bottom:1px solid var(--linha); align-items:baseline }
+.ficha span{ color:var(--tinta-2) }
+.ficha b{ font-family:var(--fonte-titulo); font-stretch:100%; font-weight:700; font-size:1.6rem }
+.fx2 .btn{ margin-top:2rem }
+
+/* manifesto sobre vídeo (momento-assinatura) */
+.manifesto{ position:relative; min-height:110vh; display:flex; align-items:center; overflow:hidden }
+.manifesto video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.7) brightness(.42) }
+.manifesto p{ position:relative; font-family:var(--fonte-titulo); font-weight:700; font-stretch:80%; font-size:clamp(2.4rem,5.4vw,5.8rem); line-height:1.02; max-width:17ch; letter-spacing:-.02em }
+.manifesto p span{ color:var(--acento) }
+
+/* CNH (Contran 996) */
+.cnh{ padding:clamp(100px,12vw,200px) 0 clamp(80px,9vw,140px) }
+.cnh-grade{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(30px,5vw,80px) }
+.cnh .moldura{ aspect-ratio:4/5; border-radius:2px }
+.cnh h2{ font-size:clamp(3rem,7vw,7.4rem); line-height:.9 }
+.cnh-cols{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:2.4rem }
+.cnh-col{ background:var(--fundo-2); padding:1.8rem 1.6rem; border-top:3px solid var(--acento) }
+.cnh-col.b{ border-color:var(--tinta-2) }
+.cnh-col h3{ font-size:clamp(1.7rem,2.6vw,2.6rem); font-stretch:100% }
+.cnh-col .k{ font-size:.9rem; color:var(--tinta-2); margin-bottom:.6rem }
+.cnh-col ul{ list-style:none; padding:0; margin:1.2rem 0 0 }
+.cnh-col li{ padding:.55rem 0; border-top:1px solid var(--linha); font-size:1rem }
+.cnh .nota{ margin-top:1.2rem; color:var(--tinta-2); font-size:.9rem }
+
+/* loja que encolhe */
+.loja{ height:100vh; position:relative }
+.loja .moldura{ position:absolute; inset:0 }
+.loja .moldura::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgb(0 0 0 / .62), transparent 60%) }
+.loja h2{ position:absolute; z-index:2; left:max(20px,4vw); bottom:9vh; font-size:clamp(3rem,8vw,8.6rem); line-height:.9; color:#fff }
+.loja h2 small{ display:block; font-family:var(--fonte-texto); font-size:1.05rem; font-weight:500; letter-spacing:0; margin-top:1rem; color:#E9E7E1 }
+
+/* como comprar */
+.passos{ padding:clamp(90px,10vw,160px) 0 }
+.passos ol{ list-style:none; padding:0; margin:2.4rem 0 0; border-top:1px solid var(--linha) }
+.passos li{ border-bottom:1px solid var(--linha) }
+.passos li > a, .passos .fluir-faixa > div{ display:grid; grid-template-columns:4rem 1fr auto; align-items:center; gap:1rem; padding:1.6rem 0; text-decoration:none }
+.passos .n{ font-family:var(--fonte-titulo); font-weight:800; color:var(--acento); font-size:1.4rem }
+.passos .fluir-faixa .n{ color:var(--tinta-escura) }
+.passos .t{ font-family:var(--fonte-titulo); font-stretch:90%; font-weight:700; font-size:clamp(1.8rem,3.6vw,3.6rem); line-height:1 }
+.passos .m{ width:110px; height:72px; object-fit:cover; border-radius:2px }
+.passos .fluir-faixa{ background:var(--acento); color:var(--tinta-escura) }
+
+/* mosaico de clientes */
+.clientes{ padding:clamp(80px,9vw,150px) 0 clamp(100px,12vw,200px) }
+.mos{ --mosaico-gap:12px; grid-template-columns:repeat(4,1fr); margin-top:2.6rem }
+.mos figure{ border-radius:2px }
+.mos .a{ aspect-ratio:3/4 } .mos .b{ aspect-ratio:1/1 } .mos .c{ aspect-ratio:4/5 }
+.mos .alto{ grid-row:span 2; aspect-ratio:auto }
+.cidade{ font-family:var(--fonte-titulo); font-stretch:125%; font-weight:900; letter-spacing:-.04em; padding:0 max(20px,4vw); overflow:hidden }
+.cidade h2{ font-stretch:125%; font-weight:900 }
+
+/* dúvidas */
+.duvidas{ padding:clamp(80px,9vw,140px) 0 }
+.duv-grade{ display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(30px,5vw,80px) }
+.duv-grade h2{ font-size:clamp(2.8rem,6vw,6rem); line-height:.92 }
+.duv-grade .moldura{ aspect-ratio:4/3; margin-top:2rem; border-radius:2px }
+details.pergunta{ border-bottom:1px solid #C9C7C0 }
+details.pergunta summary{ display:flex; justify-content:space-between; gap:1rem; padding:1.5rem 0; font-family:var(--fonte-titulo); font-stretch:95%; font-weight:700; font-size:clamp(1.3rem,2vw,1.9rem) }
+details.pergunta summary::after{ content:"+"; font-weight:400; transition:transform .5s }
+details.pergunta[open] summary::after{ transform:rotate(45deg) }
+details.pergunta .resposta p{ padding:0 0 1.5rem; color:#4A4D50; max-width:56ch }
+.duv-lista{ border-top:1px solid #C9C7C0 }
+
+/* contato */
+.contato{ padding:clamp(90px,10vw,160px) 0 40px; --luz:rgb(198 241 53 / .07) }
+.ct-grade{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,5vw,80px); align-items:end }
+.ct-grade h2{ font-size:clamp(3rem,7.6vw,8rem); line-height:.9 }
+.ct-dados{ margin-top:2rem; display:grid; grid-template-columns:1fr 1fr; gap:1.4rem 2rem; font-size:1.02rem }
+.ct-dados span{ display:block; color:var(--tinta-2); font-size:.88rem }
+.ct-acoes{ display:flex; flex-wrap:wrap; gap:1rem 1.6rem; align-items:center; margin-top:2.2rem }
+.contato .moldura{ aspect-ratio:3/4; border-radius:2px }
+footer{ padding:60px max(20px,4vw) 30px; border-top:1px solid var(--linha) }
+footer .gigante{ font-family:var(--fonte-titulo); font-stretch:125%; font-weight:900; letter-spacing:-.04em; color:var(--tinta) }
+.rodape{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; color:var(--tinta-2); font-size:.85rem; margin-top:1.4rem }
+.previa{ position:fixed; left:12px; bottom:12px; z-index:70; background:#000; color:#fff; font-size:.75rem; padding:.4rem .7rem; border-radius:3px; opacity:.85 }
+.zap-fixo{ display:none }
+
+@media (max-width: 860px){
+  .nav-links a:not(.btn){ display:none }
+  .hero h1{ font-size:clamp(3.6rem,20vw,7rem) }
+  .hero .t1{ top:15vh } .hero .t2{ bottom:21vh }
+  .hero .lado{ display:none }
+  .hero .apoio{ bottom:5vh; max-width:none; right:max(20px,4vw) }
+  .hero .apoio{ display:none }
+  .hero .t2{ bottom:12vh }
+  .hero .expandir-foto{ clip-path:inset(34% 12% 34% 12% round 4px) }
+  .cab{ display:block } .cab p{ margin-top:1rem }
+  .cat-grade{ grid-template-columns:1fr 1fr }
+  .fx2-grade, .cnh-grade, .duv-grade, .ct-grade{ grid-template-columns:1fr }
+  .cnh-cols{ grid-template-columns:1fr }
+  .mos{ grid-template-columns:1fr 1fr }
+  .passos li > a, .passos .fluir-faixa > div{ grid-template-columns:2.6rem 1fr }
+  .passos .m{ display:none }
+  .ct-dados{ grid-template-columns:1fr }
+  .zap-fixo{ display:inline-flex }
+  .previa{ display:none }
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" aria-label="Avisos da loja"><div data-marquee="38"><div>
+  <span><i></i>Até 24x no cartão</span><span><i></i>Revisão na própria loja</span><span><i></i>FX2 sem CNH e sem placa</span><span><i></i>Av. Newton Prado, 3800</span>
+</div></div></div>
+
+<nav data-nav><div class="wrap nav-in">
+  <a class="marca" href="#topo">BIKE PIRA<span>.</span></a>
+  <div class="nav-links">
+    <a href="#modelos" data-rolar>Modelos</a>
+    <a href="#cnh" data-rolar>Precisa de CNH?</a>
+    <a href="#loja" data-rolar>A loja</a>
+    <a href="#duvidas" data-rolar>Dúvidas</a>
+    <a class="btn btn-zap" href="https://wa.me/5519989265550?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20conhecer%20as%20scooters." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div></nav>
+
+<!-- HERO: janela que abre -->
+<section class="hero" id="topo" data-hero data-expandir>
+  <h1 class="t1" data-linhas>Elétrica</h1>
+  <div class="lado">Pirassununga, SP<br><b>Av. Newton Prado, 3800</b></div>
+  <div class="expandir-foto moldura"><img src="img/hero.webp" alt="Avenida com palmeiras em Pirassununga depois da chuva" fetchpriority="high"></div>
+  <h1 class="t2" data-linhas data-atraso=".15">em Pira<span>.</span></h1>
+  <div class="apoio">
+    <p data-palavras>Scooters elétricas, revisão na loja e até 24x no cartão.</p>
+    <a class="btn btn-zap" data-magnetico href="https://wa.me/5519989265550?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20escolher%20uma%20scooter." target="_blank" rel="noopener">Escolher pelo WhatsApp</a>
+  </div>
+  <h2 class="expandir-titulo">Sem posto. Sem fila. Só ir.</h2>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="claro cats" id="modelos">
+  <div class="wrap">
+    <div class="cab">
+      <h2 data-linhas>Escolha pelo<br>jeito de andar</h2>
+      <p data-palavras>Todos na loja, para ver, sentar e tirar dúvida antes de levar.</p>
+    </div>
+    <div class="cat-grade">
+      <a class="cat" href="#fx2"><div class="moldura" data-revelar="baixo" data-inclinar><img src="img/cinza.webp" alt="Cliente sentada numa scooter urbana cinza e laranja" loading="lazy"></div><h3>Urbana</h3><span>para o dia a dia</span></a>
+      <a class="cat" href="#fx2"><div class="moldura" data-revelar="baixo" data-inclinar><img src="img/retro.webp" alt="Scooters retrô com banco marrom" loading="lazy"></div><h3>Retrô</h3><span>banco de couro, farol redondo</span></a>
+      <a class="cat" href="#fx2"><div class="moldura" data-revelar="baixo" data-inclinar><img src="img/rosa.webp" alt="Scooter clássica rosa e creme" loading="lazy"></div><h3>Clássica</h3><span>linhas de vespinha</span></a>
+      <a class="cat" href="#fx2"><div class="moldura" data-revelar="baixo" data-inclinar><img src="img/acenando.webp" alt="Cliente acenando numa scooter com cesto" loading="lazy"></div><h3>Com cesto</h3><span>mercado, escola, trabalho</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FX2 -->
+<section class="fx2" id="fx2">
+  <div class="wrap fx2-grade">
+    <div>
+      <div class="nome" aria-label="FX2">FX<span>2</span></div>
+      <p class="sub" data-palavras>A mais pedida da loja. Bateria que sai para carregar em casa.</p>
+      <!-- confirmar: ficha da Duos FX2 tirada dos anúncios do fabricante; Daiane confere -->
+      <div class="ficha">
+        <div><span>Motor</span><b><span class="contar" data-contar="1000">1000</span> W</b></div>
+        <div><span>Velocidade</span><b>até <span class="contar" data-contar="32">32</span> km/h</b></div>
+        <div><span>Autonomia</span><b>45 a <span class="contar" data-contar="65">65</span> km</b></div>
+        <div><span>Bateria</span><b>lítio 60V, removível</b></div>
+        <div><span>CNH e placa</span><b>não precisa</b></div>
+      </div>
+      <a class="btn btn-zap" href="https://wa.me/5519989265550?text=Oi%2C%20quero%20saber%20da%20FX2." target="_blank" rel="noopener">Quero ver a FX2</a>
+    </div>
+    <div class="moldura parallax" data-parallax="7" data-revelar="direita"><img src="img/preta.webp" alt="Scooter elétrica preta na loja" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- MANIFESTO (momento-assinatura) -->
+<section class="manifesto">
+  <video autoplay muted loop playsinline poster="img/transito-noite.webp" aria-hidden="true"><source src="img/transito-noite.mp4" type="video/mp4"></video>
+  <div class="wrap"><p data-acender>Carrega na tomada de casa. Passa o trânsito da Newton Prado. Estaciona na porta. <span>Simples assim, porque somos elétricos.</span></p></div>
+</section>
+
+<!-- CNH -->
+<section class="cnh" id="cnh">
+  <div class="wrap cnh-grade">
+    <div class="moldura" data-revelar="cima"><img src="img/capacete.webp" alt="Cliente de capacete na primeira volta" loading="lazy"></div>
+    <div>
+      <h2 data-linhas>Precisa<br>de CNH?</h2>
+      <div class="cnh-cols">
+        <div class="cnh-col" data-surgir><div class="k">Autopropelido</div><h3>Não precisa</h3>
+          <ul><li>Até 32 km/h e 1000 W</li><li>Sem placa e sem licenciamento</li><li>Pode andar na ciclovia</li></ul></div>
+        <div class="cnh-col b" data-surgir><div class="k">Ciclomotor</div><h3>Precisa de ACC ou CNH A</h3>
+          <ul><li>Até 50 km/h</li><li>Placa e licenciamento</li><li>Regra vale desde 1º/01/2026</li></ul></div>
+      </div>
+      <p class="nota">Regra do Contran (Resolução 996/2023). Na loja a gente mostra em qual grupo cada modelo entra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOJA QUE ENCOLHE -->
+<section class="loja" id="loja">
+  <div class="moldura" data-encolher><img src="img/entrega.webp" alt="Cliente ao lado da scooter nova, ainda embalada, na parede azul da loja" loading="lazy" style="object-position:60% 35%"></div>
+  <h2 data-linhas>A loja azul<br>da Newton Prado<small>Av. Newton Prado, 3800, Jardim São Fernando</small></h2>
+</section>
+
+<!-- COMO COMPRAR -->
+<section class="passos">
+  <div class="wrap">
+    <div class="cab"><h2 data-linhas>Do balcão<br>para a rua</h2></div>
+    <ol>
+      <li data-fluir><a href="https://wa.me/5519989265550?text=Oi%2C%20quero%20ajuda%20para%20escolher%20minha%20scooter." target="_blank" rel="noopener"><span class="n">1</span><span class="t">Escolha pelo WhatsApp ou na loja</span><img class="m" src="img/interior.webp" alt="" loading="lazy"></a><div class="fluir-faixa" aria-hidden="true"><div><span class="n">1</span><span class="t">Escolha pelo WhatsApp ou na loja</span></div></div></li>
+      <li data-fluir><a href="#loja"><span class="n">2</span><span class="t">Sente, ligue e dê uma volta</span><img class="m" src="img/mini-rua.webp" alt="" loading="lazy"></a><div class="fluir-faixa" aria-hidden="true"><div><span class="n">2</span><span class="t">Sente, ligue e dê uma volta</span></div></div></li><!-- confirmar: volta de teste -->
+      <li data-fluir><a href="#loja"><span class="n">3</span><span class="t">Parcele em até 24x no cartão</span><img class="m" src="img/entrega.webp" alt="" loading="lazy"></a><div class="fluir-faixa" aria-hidden="true"><div><span class="n">3</span><span class="t">Parcele em até 24x no cartão</span></div></div></li>
+      <li data-fluir><a href="#loja"><span class="n">4</span><span class="t">Revisão na própria loja</span><img class="m" src="img/detalhe.webp" alt="" loading="lazy"></a><div class="fluir-faixa" aria-hidden="true"><div><span class="n">4</span><span class="t">Revisão na própria loja</span></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="clientes">
+  <div class="wrap">
+    <div class="cab"><h2 data-linhas>Quem já anda<br>de elétrico em Pira</h2><p data-palavras>Toda entrega é fotografada na calçada da loja.</p></div>
+    <div class="mos" data-mosaico>
+      <figure class="moldura a" data-velocidade="-4"><img src="img/familia.webp" alt="Família recebendo scooter vermelha" loading="lazy"></figure>
+      <figure class="moldura alto" data-velocidade="5"><img src="img/senhora.webp" alt="Cliente com sua scooter nova" loading="lazy"></figure>
+      <figure class="moldura b" data-velocidade="-7"><img src="img/diogo.webp" alt="Pai, filho e mãe com scooter retrô" loading="lazy"></figure>
+      <figure class="moldura c" data-velocidade="3"><img src="img/geraldo.webp" alt="Cliente na scooter cinza" loading="lazy"></figure>
+      <figure class="moldura b" data-velocidade="4"><img src="img/gi.webp" alt="Cliente sorrindo na scooter cinza" loading="lazy"></figure>
+      <figure class="moldura a" data-velocidade="-5"><img src="img/riso.webp" alt="Cliente rindo na scooter preta" loading="lazy"></figure>
+      <figure class="moldura c" data-velocidade="6"><img src="img/moto.webp" alt="Cliente com scooter preta na porta da loja" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="cidade" aria-hidden="true"><div data-encaixar data-texto-foto style="--foto:url(img/ceu.webp)">PIRASSUNUNGA</div></div>
+
+<!-- DÚVIDAS -->
+<section class="claro duvidas" id="duvidas">
+  <div class="wrap duv-grade">
+    <div>
+      <h2 data-linhas>Dúvidas<br>de balcão</h2>
+      <div class="moldura" data-revelar="esquerda"><img src="img/pov.webp" alt="Vista do guidão numa avenida com palmeiras" loading="lazy"></div>
+    </div>
+    <div class="duv-lista">
+      <details class="pergunta"><summary>Quanto anda com uma carga?</summary><div class="resposta"><div><p>Depende do modelo. A FX2 faz de 45 a 65 km, o bastante para a semana na cidade.</p></div></div></details>
+      <details class="pergunta"><summary>Onde eu carrego?</summary><div class="resposta"><div><p>Na tomada de casa. Na FX2 a bateria sai e vai para dentro de casa.</p></div></div></details>
+      <details class="pergunta"><summary>E a manutenção?</summary><div class="resposta"><div><p>A revisão é feita na própria loja, com quem vendeu a scooter.</p></div></div></details>
+      <details class="pergunta"><summary>Como posso pagar?</summary><div class="resposta"><div><p>Em até 24x no cartão. Outras formas, é só perguntar no WhatsApp.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" data-luz>
+  <div class="wrap ct-grade">
+    <div>
+      <h2 data-linhas>Passa aqui<br>e dá uma volta<span style="color:var(--acento)">.</span></h2>
+      <div class="ct-dados">
+        <div><span>Endereço</span>Av. Newton Prado, 3800<br>Jardim São Fernando, Pirassununga</div>
+        <div><span>Horário</span>Fecha às 18h<!-- confirmar dias e horário de abertura --></div>
+        <div><span>WhatsApp</span>(19) 98926-5550</div>
+        <div><span>Instagram</span><a href="https://www.instagram.com/bikepiraeletricos/" target="_blank" rel="noopener" data-rolar>@bikepiraeletricos</a></div>
+      </div>
+      <div class="ct-acoes">
+        <a class="btn btn-zap" href="https://wa.me/5519989265550?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20conhecer%20as%20scooters." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.%20Newton%20Prado%2C%203800%2C%20Pirassununga%20SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a>
+      </div>
+    </div>
+    <div class="moldura parallax" data-parallax="6" data-revelar="baixo"><img src="img/loja.webp" alt="Cliente na porta da Bike Pira" loading="lazy"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="gigante" data-encaixar>BIKE PIRA</div>
+  <div class="rodape"><span>Bike Pira Sports e Elétricos · Av. Newton Prado, 3800 · Pirassununga, SP</span><span>Fotos: clientes e loja (@bikepiraeletricos) · vídeo: Pexels</span></div>
+</footer>
+
+<a class="btn btn-zap zap-fixo" href="https://wa.me/5519989265550?text=Oi%2C%20vim%20pelo%20site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+<div class="previa">Prévia AlgUp Digital para a Bike Pira</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+</body>
+</html>
