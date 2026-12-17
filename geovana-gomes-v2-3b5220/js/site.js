@@ -84,16 +84,17 @@ if (window.gsap && window.ScrollTrigger && !menosMovimento) {
   gsap.timeline({defaults:{ease:"power3.out"}})
     .from(".titulo h1 .l > span", {yPercent:110, duration:1.3, stagger:.12}, .15)
     .from([".sobre", ".apoio", ".acoes"], {opacity:0, y:14, duration:1.1, stagger:.1}, .5)
-    .fromTo("#moldura", {clipPath:"inset(100% 0 0 0 round 200px 200px 6px 6px)"}, {clipPath:"inset(0% 0 0 0 round 200px 200px 6px 6px)", duration:1.6, ease:"power3.inOut", clearProps:"clipPath"}, .1)
-    .from("#moldura img", {scale:1.12, duration:2.2, ease:suave}, .1);
-  gsap.to("#moldura img", {yPercent:8, ease:"none", scrollTrigger:{trigger:".abertura", start:"top top", end:"bottom top", scrub:true}});
+    .from(".filete", {scaleX:0, duration:1.6, ease:"power3.inOut"}, .35)
+    .from(".abertura .fundo img", {scale:1.14, opacity:0, duration:2.4, ease:suave}, 0);
+  /* 17/12: a mesa do fundo desce devagar e escurece ao rolar; o retrato agora abre na seção Escritório */
+  gsap.to(".abertura .fundo img", {yPercent:12, ease:"none", scrollTrigger:{trigger:".abertura", start:"top top", end:"bottom top", scrub:true}});
+  gsap.to(".abertura .titulo", {yPercent:-14, opacity:.2, ease:"none", scrollTrigger:{trigger:".abertura", start:"top top", end:"bottom top", scrub:true}});
+  gsap.fromTo("#moldura", {clipPath:"inset(100% 0 0 0 round 200px 200px 6px 6px)"}, {clipPath:"inset(0% 0 0 0 round 200px 200px 6px 6px)", duration:1.6, ease:"power3.inOut", clearProps:"clipPath", scrollTrigger:{trigger:"#moldura", start:"top 82%"}});
+  gsap.from("#moldura img", {scale:1.12, duration:2.2, ease:suave, scrollTrigger:{trigger:"#moldura", start:"top 82%"}});
 
   /* textos que entram de leve */
   gsap.utils.toArray(".sobe").forEach(el => gsap.from(el, {opacity:0, y:18, duration:1.1, ease:suave, scrollTrigger:{trigger:el, start:"top 88%"}}));
 
-  /* foto da sala: abre do centro */
-  gsap.fromTo(".foto-sala", {clipPath:"inset(12% 12% 12% 12%)"}, {clipPath:"inset(0% 0% 0% 0%)", ease:"none", scrollTrigger:{trigger:".foto-sala", start:"top 85%", end:"center 55%", scrub:.8}});
-  gsap.fromTo(".foto-sala img", {scale:1.15}, {scale:1, ease:"none", scrollTrigger:{trigger:".foto-sala", start:"top 85%", end:"bottom 30%", scrub:.8}});
 
   /* áreas: as linhas se desenham uma a uma */
   gsap.from(".item", {opacity:0, y:12, duration:.9, stagger:.07, ease:suave, scrollTrigger:{trigger:"#lista", start:"top 80%"}});
