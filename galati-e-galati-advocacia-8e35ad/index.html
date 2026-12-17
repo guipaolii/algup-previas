@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Galati e Galati Advocacia | Tributário e empresarial em São João da Boa Vista</title>
+<meta name="description" content="Advocacia tributária, empresarial e civil no Centro de São João da Boa Vista, SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<link rel="preload" as="image" href="img/fachada.webp">
+<style>
+:root{--fundo:#ECEFEC;--tinta:#0F2A22;--tinta-2:#5E7369;--linha:#C7D0CA;--noite:#0F2A22;--acento:#1F6B4F;
+  --fonte-titulo:"Mona Sans","Helvetica Neue",Arial,sans-serif;--fonte-texto:"Mona Sans","Helvetica Neue",Arial,sans-serif;
+  --corpo:1.08rem;--grao:.06}
+body{font-variant-numeric:oldstyle-nums}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+h2{font-stretch:125%;font-weight:800;font-size:clamp(2.1rem,5.2vw,5.2rem);letter-spacing:-.025em;line-height:.98}
+.estreito{font-stretch:75%;font-weight:600;letter-spacing:-.01em}
+.apoio{color:var(--tinta-2);max-width:34ch}
+section{position:relative}
+
+/* faixa da prévia + nav */
+.previa{background:var(--tinta);color:#DCE4DF;font-size:.8rem;text-align:center;padding:7px 16px;line-height:1.3}
+[data-nav]{color:#fff}
+[data-nav] .barra{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px max(20px,4vw)}
+[data-nav].nav-solida{background:rgb(236 239 236 / .94);color:var(--tinta);backdrop-filter:none}
+[data-nav].nav-solida .previa{display:none}
+.marca{font-stretch:125%;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:28px;font-size:.95rem}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:2px;text-decoration:none;font-weight:600;font-stretch:112%;font-size:.98rem;border:1px solid currentColor;transition:background .4s,color .4s}
+.btn-cheio{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.btn-cheio:hover{background:var(--acento);border-color:var(--acento)}
+[data-nav] .btn{min-height:42px;padding:0 18px}
+
+/* hero B */
+.hero{height:100svh;min-height:600px;color:#fff;background:var(--noite)}
+.hero .foto{position:absolute;inset:0}
+.hero .foto img{width:100%;height:118%;margin-top:-9%;object-fit:cover;object-position:50% 40%}
+.hero .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 22 18/.5) 0%,rgb(8 22 18/.38) 35%,rgb(8 22 18/.86) 100%)}
+.hero .conteudo{position:absolute;left:0;right:0;bottom:0;padding:0 max(20px,4vw) clamp(24px,5vh,56px);z-index:2}
+.hero h1{font-stretch:112%;font-weight:300;font-size:clamp(2.6rem,6.4vw,7.2rem);letter-spacing:-.03em;line-height:.96;margin-bottom:clamp(28px,5vh,60px)}
+.hero h1 b{font-weight:800}
+.micro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid rgb(255 255 255/.35);padding-top:16px;font-size:.95rem;color:#E4EBE7}
+
+/* manifesto */
+.manifesto{padding:clamp(110px,16vw,220px) 0 clamp(90px,12vw,170px)}
+.manifesto .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,110px);align-items:end}
+.manifesto p[data-acender]{font-stretch:112%;font-weight:500;font-size:clamp(1.7rem,3.3vw,3.2rem);line-height:1.12;letter-spacing:-.02em}
+.arco{border-radius:50% 50% 3px 3px / 30% 30% 3px 3px}
+.janela{aspect-ratio:4/5}
+.selo{position:absolute;left:-46px;top:30%;width:92px;height:92px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;text-align:center;font-stretch:75%;font-weight:700;font-size:.82rem;line-height:1.05;z-index:2}
+.janela-box{position:relative}
+
+/* faixas */
+.faixa{padding:clamp(20px,4vw,40px) 0}
+.faixa figure{height:clamp(220px,30vw,420px)}
+.faixa figure img{height:100%;width:auto;object-fit:cover}
+.faixa .alta{aspect-ratio:3/4}.faixa .larga{aspect-ratio:21/9}.faixa .media{aspect-ratio:4/3}.faixa figure.moldura img{width:100%}
+
+/* áreas */
+.areas{padding:clamp(100px,13vw,190px) 0 clamp(80px,10vw,140px)}
+.areas-topo{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,6vw,80px)}
+[data-empilhar]{padding-inline:max(20px,4vw)}
+.pilha-item{border-radius:3px;margin:0;color:#fff}
+.pilha-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(8 22 18/.78),rgb(8 22 18/0) 55%)}
+.pilha-item figcaption{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,48px);z-index:2;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.pilha-item h3{font-stretch:125%;font-weight:800;font-size:clamp(2rem,6vw,6rem);letter-spacing:-.03em}
+.pilha-item p{max-width:28ch;font-size:1.05rem;color:#E4EBE7}
+.indice{list-style:none;margin:clamp(70px,9vw,130px) auto 0;padding:0 max(20px,4vw);max-width:1520px;border-top:1px solid var(--linha)}
+.indice li{border-bottom:1px solid var(--linha)}
+.indice a{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;text-decoration:none}
+.indice .estreito{font-size:clamp(1.6rem,3.4vw,3.2rem)}
+.indice span+span{color:var(--tinta-2);font-size:1.05rem}
+.fluir-faixa > div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:0 0}
+.fluir-faixa .estreito{font-size:clamp(1.6rem,3.4vw,3.2rem)}
+.fluir-faixa{background:var(--acento)}
+
+/* sócios */
+.socios{padding:clamp(90px,11vw,160px) 0 clamp(120px,15vw,230px)}
+.socios .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,130px);align-items:start}
+.socios figure{aspect-ratio:3/4.4;margin:0;position:sticky;top:12vh}
+.lista-socios{list-style:none;margin:clamp(30px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--linha)}
+.lista-socios li{padding:22px 0;border-bottom:1px solid var(--linha);display:grid;gap:6px}
+.lista-socios .estreito{font-size:clamp(1.8rem,3.6vw,3.4rem);line-height:1}
+.lista-socios p{color:var(--tinta-2)}
+
+/* apoio (expandir) */
+[data-expandir]{background:var(--fundo)}
+.expandir-foto img{object-position:50% 60%}
+.expandir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(8 22 18/.75),rgb(8 22 18/.05) 60%)}
+.expandir-titulo{max-width:none !important;right:max(20px,4vw)}
+.expandir-titulo h2{color:#fff;max-width:16ch}
+.expandir-titulo p{color:#E4EBE7;max-width:40ch;margin-top:18px;font-size:1.1rem}
+
+/* atendimento */
+.atend{padding:clamp(110px,14vw,210px) 0 clamp(80px,9vw,130px)}
+.atend .grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,100px);margin-top:clamp(40px,6vw,80px)}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:3.2rem 1fr;gap:12px;padding:20px 0;border-top:1px solid var(--linha);font-size:1.15rem}
+.passos li::before{content:counter(p);font-stretch:75%;font-weight:700;font-size:2.2rem;line-height:1;color:var(--acento)}
+.fotos-atend{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end}
+.fotos-atend figure{margin:0}
+.fotos-atend .f1{aspect-ratio:4/5}.fotos-atend .f2{aspect-ratio:3/4;margin-bottom:12%}
+.docs{margin-top:clamp(40px,5vw,64px);padding:24px 0;border-top:1px solid var(--tinta)}
+.docs h3{font-stretch:125%;font-weight:800;font-size:1.35rem;margin-bottom:10px}
+
+/* escritório */
+.escritorio{padding:clamp(90px,11vw,160px) 0 clamp(120px,14vw,220px)}
+.esc-topo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.dados{display:grid;gap:14px;font-size:1.05rem}
+.dados strong{font-stretch:112%}
+[data-mosaico]{grid-template-columns:repeat(12,minmax(0,1fr));--mosaico-gap:14px;align-items:start}
+[data-mosaico] figure{margin:0}
+.m1{grid-column:1/6;aspect-ratio:4/5}.m2{grid-column:6/10;aspect-ratio:1;margin-top:18%}.m3{grid-column:10/13;aspect-ratio:3/4}
+.m4{grid-column:2/5;aspect-ratio:3/4;margin-top:-10%}.m5{grid-column:5/10;aspect-ratio:16/10;margin-top:4%}.m6{grid-column:10/13;aspect-ratio:4/5;margin-top:-6%}
+[data-mosaico] figcaption{font-size:.85rem;color:var(--tinta-2);margin-top:8px}
+
+/* perguntas */
+.perguntas{padding:clamp(80px,9vw,130px) 0 clamp(110px,13vw,200px)}
+.perguntas .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,120px)}
+.perguntas figure{margin:28px 0 0;aspect-ratio:1}
+details.pergunta{border-top:1px solid var(--linha)}
+details.pergunta:last-child{border-bottom:1px solid var(--linha)}
+details.pergunta summary{display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-stretch:112%;font-weight:600;font-size:clamp(1.15rem,1.7vw,1.45rem);min-height:48px}
+details.pergunta summary::after{content:"+";font-weight:300;font-size:1.6em;line-height:.8;transition:transform .5s}
+details.pergunta[open] summary::after{transform:rotate(45deg)}
+.resposta p{padding:0 0 24px;color:var(--tinta-2);max-width:52ch}
+
+/* contato */
+.contato{background:var(--noite);color:#E9EFEB;--luz:rgb(120 190 160/.14);overflow:hidden}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,100px);padding-block:clamp(100px,12vw,180px);align-items:center}
+.contato h2{color:#fff}
+.contato .apoio{color:#A9BDB3;margin-top:20px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.contato .btn-cheio{background:#E9EFEB;color:var(--noite);border-color:#E9EFEB}
+.contato .btn-cheio:hover{background:var(--acento);color:#fff;border-color:var(--acento)}
+.contato figure{margin:0;aspect-ratio:4/5}
+
+/* rodapé */
+footer{background:var(--noite);color:#A9BDB3;padding:0 0 calc(40px + env(safe-area-inset-bottom));font-size:.9rem}
+footer .nome{overflow:visible;padding:clamp(20px,4vw,40px) max(20px,4vw) 0;border-top:1px solid #23443A}
+footer [data-encaixar]{font-stretch:125%;font-weight:800;color:#E9EFEB;letter-spacing:-.035em}
+.rodape-grade{display:grid;grid-template-columns:1.2fr 1fr 1.6fr;gap:32px;padding:32px max(20px,4vw) 0}
+.rodape-grade p{line-height:1.55}
+.legal{padding:28px max(20px,4vw) 0;font-size:.82rem;color:#8CA398;max-width:110ch}
+.legal p+p{margin-top:8px}
+footer a{color:#E9EFEB}
+
+.zap-fixo{display:none;background:var(--acento);color:#fff;border-color:var(--acento);box-shadow:0 6px 20px rgb(0 0 0/.22)}
+
+@media (max-width:860px){
+  .links{display:none}
+  [data-nav] .barra{padding:12px 18px}
+  .hero h1{font-size:clamp(2.5rem,12.5vw,4.4rem)}
+  .micro{grid-template-columns:1fr;gap:6px;font-size:.9rem}
+  .micro div:nth-child(3){display:none}
+  .manifesto .wrap,.socios .wrap,.atend .grade,.esc-topo,.perguntas .wrap,.contato .wrap,.rodape-grade{grid-template-columns:1fr}
+  .selo{left:auto;right:-8px;top:-30px}
+  .janela-box{width:78%;margin-left:auto}
+  .socios figure{position:relative;top:0;width:72%;aspect-ratio:3/4}
+  .areas-topo{flex-direction:column;align-items:start}
+  .indice a,.fluir-faixa > div{grid-template-columns:1fr;gap:2px}
+  .pilha-item{height:72vh}
+  [data-mosaico]{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .m1{grid-column:1/5}.m2{grid-column:3/7;margin-top:-8%}.m3{grid-column:1/4;margin-top:0}.m4{grid-column:4/7;margin-top:14%}.m5{grid-column:1/7}.m6{display:none}
+  .perguntas figure{display:none}
+  .zap-fixo{display:inline-flex}
+  .hero .conteudo{padding-bottom:96px}
+  .contato figure{aspect-ratio:16/10}
+}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="previa">Prévia de site feita pela AlgUp Digital para Galati e Galati Advocacia.</div>
+  <div class="barra">
+    <a class="marca" href="#topo">Galati e Galati</a>
+    <nav class="links" aria-label="Seções">
+      <a href="#areas" data-rolar>Áreas</a><a href="#socios" data-rolar>Sócios</a><a href="#escritorio" data-rolar>Escritório</a><a href="#contato" data-rolar>Contato</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5519992664340?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero data-encolher>
+    <div class="foto moldura parallax" data-parallax="6"><img src="img/fachada.webp" alt="Fachada do casarão do escritório na Rua Marechal Deodoro, 122, no Centro de São João da Boa Vista" fetchpriority="high" width="2000" height="1333"></div>
+    <div class="conteudo">
+      <h1 data-linhas>Advocacia <b>tributária</b><br>e <b>empresarial</b><br>em São João<br>da Boa Vista.</h1>
+      <div class="micro">
+        <div>Há mais de duas décadas no Centro</div>
+        <div>SP, MG, SC e tribunais superiores</div>
+        <div>Segunda a sexta, 8h30 às 17h30</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <p data-acender>Um casarão da Rua Marechal Deodoro, quatro sócios e mais de vinte anos cuidando de empresas, contratos e tributos da região.</p>
+      <div class="janela-box">
+        <div class="selo" aria-hidden="true">Rua<br>Marechal<br>Deodoro<br><span class="num">122</span></div>
+        <figure class="moldura arco janela parallax" data-revelar="baixo" data-parallax="8" style="margin:0"><img src="img/janela.webp" alt="Frontão em arco e janela do casarão do escritório" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="-22" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura media"><img src="img/roseta.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura larga"><img src="img/cidade-aerea.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/palmeiras-praca.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura larga"><img src="img/balaustrada.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura media"><img src="img/teatro.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/escada-ferro.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="areas" id="areas">
+    <div class="wrap areas-topo">
+      <h2 data-linhas>Áreas de<br>atuação</h2>
+      <p class="apoio">Empresas e pessoas, do contrato ao tribunal.</p>
+    </div>
+    <div data-empilhar>
+      <figure class="pilha-item moldura"><img src="img/assinatura.webp" alt="Mãos assinando um contrato" loading="lazy">
+        <figcaption><h3>Civil e empresarial</h3><p>Contratos, sociedades, títulos de crédito e cobrança.</p></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/pastas.webp" alt="Pilha de documentos fiscais sobre a mesa" loading="lazy">
+        <figcaption><h3>Tributário</h3><p>Impostos, taxas e contribuições de empresas e pessoas.</p></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/arquivo.webp" alt="Pastas antigas empilhadas" loading="lazy">
+        <figcaption><h3>Administrativo</h3><p>Relações com órgãos e contratos públicos.</p></figcaption></figure>
+      <figure class="pilha-item moldura"><img src="img/caneta.webp" alt="Mão escrevendo com caneta" loading="lazy">
+        <figcaption><h3>Penal</h3><p>Defesa em inquéritos e processos criminais.</p></figcaption></figure>
+    </div>
+    <ul class="indice">
+      <li data-fluir><a href="#contato"><span class="estreito">Civil e empresarial</span><span>Contratos, sociedades e cobrança</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Civil e empresarial</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><span class="estreito">Tributário</span><span>Impostos, taxas e contribuições</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Tributário</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><span class="estreito">Administrativo</span><span>Órgãos e contratos públicos</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Administrativo</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><span class="estreito">Trabalhista</span><span>Relações de trabalho e emprego</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Trabalhista</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><span class="estreito">Previdenciário</span><span>Aposentadorias e benefícios do INSS</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Previdenciário</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#contato"><span class="estreito">Penal</span><span>Inquéritos e processos criminais</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Penal</span><span>Falar sobre isso</span></div></div></li>
+      <li data-fluir><a href="#apoio"><span class="estreito">Advocacia de apoio</span><span>Atos para colegas de outras cidades</span></a><div class="fluir-faixa" aria-hidden="true"><div><span class="estreito">Advocacia de apoio</span><span>Falar sobre isso</span></div></div></li>
+    </ul>
+  </section>
+
+  <section class="socios" id="socios">
+    <div class="wrap">
+      <figure class="moldura arco parallax" data-revelar="cima" data-parallax="8"><img src="img/palmeiras.webp" alt="Palmeiras e janelas do casarão do escritório" loading="lazy"></figure>
+      <div>
+        <h2 data-linhas>Quem atende</h2>
+        <ul class="lista-socios">
+          <li><span class="estreito">Leandro Galati</span><p>Sócio desde 1998. Mestre em Direito Civil, professor universitário.</p></li>
+          <li><span class="estreito">Luiz Gustavo Dotta Simon</span><p>Sócio desde 2016. Pós em Processo Civil e Direito Empresarial.</p></li>
+          <li><span class="estreito">Alisson Serrano</span><p>Sócio desde 2018. Pós em Direito do Consumidor e Empresarial.</p></li>
+          <li><span class="estreito">Tatiane Moraes</span><p>Sócia desde 2018. Pós em Direito Penal e Empresarial.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apoio" data-expandir>
+    <div class="expandir-foto moldura"><img src="img/vista.webp" alt="Vista de São João da Boa Vista com a torre da catedral ao fundo" loading="lazy"></div>
+    <div class="expandir-titulo">
+      <h2>Advocacia de apoio para colegas</h2>
+      <p>Pedidos por e-mail ou telefone, resposta em até 24 horas e relatório com os documentos ao final do ato.</p>
+    </div>
+  </section>
+
+  <section class="atend">
+    <div class="wrap">
+      <h2 data-linhas>Como começa<br>o atendimento</h2>
+      <div class="grade">
+        <div>
+          <ol class="passos">
+            <li>Você chama pelo WhatsApp ou pelo telefone fixo.</li>
+            <li>Marcamos um horário no escritório.</li>
+            <li>Você acompanha o processo pelo sistema on-line.</li>
+          </ol>
+          <div class="docs">
+            <h3>Para a primeira conversa</h3>
+            <p class="apoio">Contrato social, notificações, guias e notas do caso.</p>
+          </div>
+        </div>
+        <div class="fotos-atend">
+          <figure class="moldura f1 parallax" data-revelar="esquerda" data-parallax="8"><img src="img/pena.webp" alt="Caneta tinteiro sobre papel" loading="lazy"></figure>
+          <figure class="moldura f2" data-revelar="baixo"><img src="img/escada-ferro.webp" alt="Sombra de grade de ferro sobre degraus" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" data-faixa-fotos="22" aria-hidden="true">
+    <div class="faixa-trilho">
+      <figure class="moldura larga"><img src="img/praca.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/janela.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura media"><img src="img/rua.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura alta"><img src="img/casarao-centro.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura larga"><img src="img/cidade-aerea.webp" alt="" loading="lazy"></figure>
+      <figure class="moldura media"><img src="img/roseta.webp" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <section class="escritorio" id="escritorio">
+    <div class="wrap">
+      <div class="esc-topo">
+        <h2 data-linhas>Um casarão<br>no Centro</h2>
+        <div class="dados">
+          <p><strong>Rua Marechal Deodoro, 122</strong><br>Centro, São João da Boa Vista, SP<br><span class="num">CEP 13870-223</span></p>
+          <p>Segunda a sexta<br><span class="num">8h30 às 12h e 13h às 17h30</span></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Rua+Marechal+Deodoro+122+S%C3%A3o+Jo%C3%A3o+da+Boa+Vista+SP" target="_blank" rel="noopener" data-rolar>Ver como chegar</a></p>
+        </div>
+      </div>
+      <div data-mosaico>
+        <figure class="moldura m1" data-velocidade="-4"><img src="img/fachada.webp" alt="Fachada do escritório" loading="lazy"><figcaption>O casarão do escritório</figcaption></figure>
+        <figure class="moldura m2" data-velocidade="6"><img src="img/casarao-centro.webp" alt="Casarão histórico no Centro de São João da Boa Vista" loading="lazy"></figure>
+        <figure class="moldura m3" data-velocidade="-8"><img src="img/palmeiras-praca.webp" alt="Palmeiras imperiais diante de prédio histórico" loading="lazy"></figure>
+        <figure class="moldura m4" data-velocidade="8"><img src="img/balaustrada.webp" alt="Balaustrada e portão do escritório" loading="lazy"></figure>
+        <figure class="moldura m5" data-velocidade="-3"><img src="img/teatro.webp" alt="Interior do Theatro Municipal de São João da Boa Vista" loading="lazy"></figure>
+        <figure class="moldura m6" data-velocidade="5"><img src="img/praca.webp" alt="Praça arborizada no Centro" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="perguntas">
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>Perguntas<br>comuns</h2>
+        <figure class="moldura" data-revelar="baixo"><img src="img/roseta.webp" alt="Medalhão do frontão do casarão" loading="lazy"></figure>
+      </div>
+      <div>
+        <details class="pergunta"><summary>Atendem empresas de outras cidades?</summary><div class="resposta"><div><p>Sim. O escritório atua em São Paulo, Minas Gerais, Santa Catarina e nos tribunais superiores.</p></div></div></details>
+        <details class="pergunta"><summary>Como acompanho o meu processo?</summary><div class="resposta"><div><p>Pelo sistema on-line do escritório, com usuário e senha, ou falando com a equipe de apoio.</p></div></div></details>
+        <details class="pergunta"><summary>O primeiro contato pode ser pelo WhatsApp?</summary><div class="resposta"><div><p>Pode. Documentos também podem ser enviados pelo e-mail advogados.galati@gmail.com.</p></div></div></details>
+        <details class="pergunta"><summary>Qual é o horário do escritório?</summary><div class="resposta"><div><p>De segunda a sexta, das 8h30 às 12h e das 13h às 17h30.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" data-luz>
+    <div class="wrap">
+      <div>
+        <h2 data-linhas>Fale com o<br>escritório</h2>
+        <p class="apoio">WhatsApp <span class="num">(19) 99266-4340</span><br>Telefone <span class="num">(19) 3633-2282</span></p>
+        <div class="acoes">
+          <a class="btn btn-cheio" data-magnetico href="https://wa.me/5519992664340?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="btn" href="tel:+551936332282">Ligar para o escritório</a>
+        </div>
+      </div>
+      <figure class="moldura parallax" data-revelar="direita" data-parallax="8"><img src="img/rua.webp" alt="Rua do Centro de São João da Boa Vista" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="nome"><div data-encaixar>Galati e Galati</div></div>
+  <div class="rodape-grade">
+    <p>Galati e Galati Advocacia<br>Rua Marechal Deodoro, 122, Centro<br>São João da Boa Vista, SP, <span class="num">13870-223</span></p>
+    <p>Segunda a sexta<br><span class="num">8h30 às 12h e 13h às 17h30</span><br><span class="num">(19) 3633-2282</span></p>
+    <p>Leandro Galati, Luiz Gustavo Dotta Simon, Alisson Serrano e Tatiane Moraes.<br><a href="#privacidade">Política de privacidade</a></p>
+  </div>
+  <div class="legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos. Na dúvida, ligue para o telefone fixo.</p>
+    <p id="privacidade">Privacidade: os dados enviados pelo WhatsApp, telefone ou e-mail são usados só para responder ao seu contato e ficam sob sigilo, conforme a LGPD.</p>
+    <p>Fotos: escritório; Wikimedia Commons (Leonardo Beraldo, Beatriz Varella, CC BY 2.0/2.5); Pexels.</p>
+  </div>
+</footer>
+
+<a class="btn zap-fixo" href="https://wa.me/5519992664340?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+</body>
+</html>
