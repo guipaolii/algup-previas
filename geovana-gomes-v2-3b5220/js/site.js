@@ -1,15 +1,16 @@
-/* Geovana Gomes Advocacia, prévia. Sem dependência externa: o GSAP é servido pelo próprio site.
-   Sem GSAP, com "menos movimento" ligado ou no modo ?estatico, a página continua completa, só sem animação. */
-document.documentElement.classList.add("js");
+/* Geovana Gomes Advocacia, prévia escura. GSAP e Lenis servidos pelo próprio site.
+   Sem eles, com "menos movimento" ligado ou no modo ?estatico, a página fica completa, só sem animação. */
 const estatico = location.search.includes("estatico");
 const menosMovimento = estatico || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const porId = id => document.getElementById(id);
 
-/* ---- cabeçalho sólido e botão flutuante ---- */
-const topo = porId("topo"), zap = porId("zap"), nav = porId("nav"), abrirMenu = porId("abrirMenu");
+/* ---- cabeçalho, barra de leitura e botão flutuante ---- */
+const topo = porId("topo"), zap = porId("zap"), nav = porId("nav"), abrirMenu = porId("abrirMenu"), progresso = porId("progresso");
 function marcarTopo(){
   topo.classList.toggle("solido", scrollY > 40 || nav.classList.contains("aberto"));
   zap.classList.toggle("visivel", scrollY > innerHeight * .8);
+  const total = document.documentElement.scrollHeight - innerHeight;
+  progresso.style.transform = `scaleX(${total > 0 ? scrollY / total : 0})`;
 }
 addEventListener("scroll", marcarTopo, {passive:true});
 marcarTopo();
@@ -27,21 +28,23 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && nav.classList.contains("aberto")) { menu(false); abrirMenu.focus(); }
 });
 
-/* ---- extrato: uma linha aberta por vez ---- */
-const linhas = [...porId("linhas").children];
-function abrirLinha(escolhida){
-  linhas.forEach(linha => {
-    const aberta = linha === escolhida && !linha.classList.contains("aberta");
-    linha.classList.toggle("aberta", aberta);
-    linha.querySelector("button").setAttribute("aria-expanded", String(aberta));
+/* ---- áreas: uma aberta por vez ---- */
+const itens = [...porId("lista").children];
+itens.forEach(item => item.querySelector("button").addEventListener("click", () => {
+  itens.forEach(outro => {
+    const aberto = outro === item && !outro.classList.contains("aberto");
+    outro.classList.toggle("aberto", aberto);
+    outro.querySelector("button").setAttribute("aria-expanded", String(aberto));
   });
-}
-linhas.forEach(linha => linha.querySelector("button").addEventListener("click", () => abrirLinha(linha)));
+}));
+
+/* ---- perguntas: uma aberta por vez ---- */
+const perguntas = [...document.querySelectorAll(".faq details")];
+perguntas.forEach(d => d.addEventListener("toggle", () => { if (d.open) perguntas.forEach(o => { if (o !== d) o.open = false; }); }));
 
 /* ---- conferidor: compara com o número publicado, sem enviar nada ---- */
 const NUMEROS_DO_ESCRITORIO = {"11962826161":"o WhatsApp"};
 const MINIMO_COM_DDD = 10;
-/* tira o +55 e o 0 de interurbano (com ou sem o código da operadora, ex.: 0 15 11...) */
 function soNumero(texto){
   const digitos = texto.replace(/\D/g, "");
   if (digitos.length > 11 && digitos.startsWith("55")) return digitos.slice(2);
@@ -59,29 +62,49 @@ porId("conferidor").addEventListener("submit", e => {
     : "Este número não é do escritório. Não pague nada e chame no (11) 96282-6161 para confirmar.";
 });
 
-/* ---- movimento ---- */
+/* ---- movimento: devagar e discreto ---- */
 if (window.gsap && window.ScrollTrigger && !menosMovimento) {
+  document.documentElement.classList.add("anima");
   gsap.registerPlugin(ScrollTrigger);
-  const titulo = porId("titulo");
 
-  /* abertura: a mesa sobe e o título nasce por trás dela */
+  if (window.Lenis) {
+    const lenis = new Lenis({duration:1.2, smoothWheel:true});
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+      const alvo = document.querySelector(a.getAttribute("href"));
+      if (alvo) { e.preventDefault(); lenis.scrollTo(alvo, {offset:-84}); }
+    }));
+  }
+
+  const suave = "power2.out";
+  /* abertura: linhas do título sobem de dentro de uma máscara; o retrato se abre de baixo */
+  document.querySelectorAll(".titulo h1 .l").forEach(l => { l.innerHTML = `<span style="display:inline-block">${l.innerHTML}</span>`; l.style.overflow = "hidden"; l.style.paddingBottom = ".06em"; });
   gsap.timeline({defaults:{ease:"power3.out"}})
-    .from("#mesa", {y:160, duration:1.3})
-    .from(titulo.children, {y:220, opacity:0, duration:1.3, stagger:.09}, .2);
-  /* ao rolar, o título desce para trás da mesa */
-  gsap.to(titulo, {y:() => innerHeight * .5, ease:"none",
-    scrollTrigger:{trigger:".abertura", start:"top top", end:() => "+=" + innerHeight * .9, scrub:true, invalidateOnRefresh:true}});
+    .from(".titulo h1 .l > span", {yPercent:110, duration:1.3, stagger:.12}, .15)
+    .from([".sobre", ".apoio", ".acoes"], {opacity:0, y:14, duration:1.1, stagger:.1}, .5)
+    .fromTo("#moldura", {clipPath:"inset(100% 0 0 0 round 200px 200px 6px 6px)"}, {clipPath:"inset(0% 0 0 0 round 200px 200px 6px 6px)", duration:1.6, ease:"power3.inOut"}, .1)
+    .from("#moldura img", {scale:1.12, duration:2.2, ease:suave}, .1);
+  gsap.to("#moldura img", {yPercent:8, ease:"none", scrollTrigger:{trigger:".abertura", start:"top top", end:"bottom top", scrub:true}});
 
-  /* pasta: a capa azul abre e mostra quem atende */
-  gsap.fromTo("#capa", {rotateY:0}, {rotateY:-96, ease:"power2.inOut",
-    scrollTrigger:{trigger:"#pasta", start:"top 70%", end:"center 45%", scrub:.8}});
-  gsap.from(".etiqueta", {y:24, opacity:0, duration:.7, ease:"power2.out", scrollTrigger:{trigger:"#pasta", start:"center 50%"}});
+  /* textos que entram de leve */
+  gsap.utils.toArray(".sobe").forEach(el => gsap.from(el, {opacity:0, y:18, duration:1.1, ease:suave, scrollTrigger:{trigger:el, start:"top 88%"}}));
 
-  /* extrato: o papel sai da impressora e as linhas são impressas uma a uma */
-  gsap.from("#papel", {yPercent:-100, clipPath:"inset(100% 0 0 0)", ease:"none",
-    scrollTrigger:{trigger:".areas", start:"top 75%", end:"top 5%", scrub:.6}});
-  gsap.fromTo(".impressora", {x:0}, {x:1.5, repeat:30, yoyo:true, duration:.04, ease:"none",
-    scrollTrigger:{trigger:".areas", start:"top 75%", toggleActions:"play none none none"}});
+  /* foto da sala: abre do centro */
+  gsap.fromTo(".foto-sala", {clipPath:"inset(12% 12% 12% 12%)"}, {clipPath:"inset(0% 0% 0% 0%)", ease:"none", scrollTrigger:{trigger:".foto-sala", start:"top 85%", end:"center 55%", scrub:.8}});
+  gsap.fromTo(".foto-sala img", {scale:1.15}, {scale:1, ease:"none", scrollTrigger:{trigger:".foto-sala", start:"top 85%", end:"bottom 30%", scrub:.8}});
+
+  /* áreas: as linhas se desenham uma a uma */
+  gsap.from(".item", {opacity:0, y:12, duration:.9, stagger:.07, ease:suave, scrollTrigger:{trigger:"#lista", start:"top 80%"}});
+
+  /* como funciona: o fio se preenche e acende cada passo */
+  const passos = [...document.querySelectorAll(".passo")], caixa = porId("passos");
+  ScrollTrigger.create({trigger:caixa, start:"top 75%", end:"bottom 55%", scrub:true, onUpdate:s => {
+    caixa.style.setProperty("--fio", s.progress.toFixed(3));
+    passos.forEach((p, i) => p.classList.toggle("aceso", s.progress >= i / (passos.length - 1) - .02));
+  }});
+  caixa.style.setProperty("--fio", 0);
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }

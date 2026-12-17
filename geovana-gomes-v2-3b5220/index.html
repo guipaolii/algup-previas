@@ -7,22 +7,26 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Geovana Gomes Advocacia | Direito bancário em Osasco e online</title>
 <meta name="description" content="Advocacia em direito bancário: fraudes, busca e apreensão, superendividamento, negativação e defesa de empresas. Sede em Osasco, atendimento online em todo o Brasil.">
-<meta name="theme-color" content="#1C2A5E">
+<meta name="theme-color" content="#0D1220">
 <link rel="preload" href="fontes/gelasio-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script src="js/lenis.min.js" defer></script>
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
 
 <header class="topo" id="topo">
   <div class="conteiner">
-    <a class="marca" href="#inicio" aria-label="Geovana Gomes Advocacia, início"><img src="img/logo-preto.webp" alt="" width="365" height="150"></a>
+    <a class="marca" href="#inicio" aria-label="Geovana Gomes Advocacia, início"><img src="img/logo-branco.webp" alt="" width="293" height="150"></a>
     <nav class="nav" id="nav" aria-label="Seções">
       <a href="#escritorio">Escritório</a>
       <a href="#areas">Áreas</a>
+      <a href="#como">Como funciona</a>
+      <a href="#perguntas">Perguntas</a>
       <a href="#conferir">Conferir contato</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -31,85 +35,101 @@
 </header>
 
 <main id="conteudo">
-<!-- ABERTURA: o título nasce atrás da mesa do escritório e volta para trás dela ao rolar -->
+<!-- ABERTURA: título à esquerda, retrato numa moldura que se abre devagar -->
 <section class="abertura" id="inicio">
-  <div class="titulo" id="titulo">
-    <h1>Quando o problema é <em>com o banco</em></h1>
-    <p>Advocacia em Osasco, com atendimento online em todo o Brasil</p>
-    <div class="acoes">
-      <a class="botao cheio" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Falar no WhatsApp</a>
-      <a class="botao vazado" href="#areas">Ver as áreas</a>
+  <div class="conteiner">
+    <div class="titulo" id="titulo">
+      <p class="sobre">Direito bancário · OAB/SP 434.528</p>
+      <h1><span class="l">Quando o problema</span> <span class="l">é <em>com o banco</em></span></h1>
+      <p class="apoio">Advocacia em Osasco, com atendimento online em todo o Brasil.</p>
+      <div class="acoes">
+        <a class="botao cheio" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="botao vazado" href="#areas">Ver as áreas</a>
+      </div>
     </div>
+    <figure class="moldura" id="moldura">
+      <img src="img/retrato-alto.webp" alt="Dra. Geovana Gomes Mendes no escritório" width="760" height="950" fetchpriority="high">
+    </figure>
   </div>
-  <img class="mesa" id="mesa" src="img/mesa.webp" srcset="img/mesa-720.webp 720w, img/mesa.webp 1080w" sizes="(min-width:900px) 1080px, 100vw" alt="Mesa do escritório, com notebook e as pastas azuis com o nome da advogada" width="1080" height="690" fetchpriority="high">
 </section>
 
-<!-- ESCRITÓRIO: a pasta azul do escritório, com o logo, abre a capa e mostra quem atende -->
+<!-- ESCRITÓRIO -->
 <section class="escritorio" id="escritorio">
   <div class="conteiner">
-    <div>
-      <h2>Uma advogada, <em>do começo ao fim</em></h2>
-      <p class="grande">Dra. Geovana Gomes Mendes lê o contrato e os extratos antes de qualquer passo, e explica o que encontrou.</p>
+    <figure class="foto-sala revela"><img src="img/sala.webp" alt="Mesa do escritório, com as pastas azuis com o nome da advogada" loading="lazy" width="760" height="760"></figure>
+    <div class="texto">
+      <h2 class="sobe">Uma advogada, <em>do começo ao fim</em></h2>
+      <p class="grande sobe">Dra. Geovana Gomes Mendes lê o contrato e os extratos antes de qualquer passo, e explica o que encontrou.</p>
       <ul class="valores">
-        <li><b>Online</b> Vídeo, ligação e WhatsApp, de qualquer estado.</li>
-        <li><b>Pessoas e empresas</b> Do golpe do PIX à execução da empresa.</li>
-        <li><b>Sigilo</b> O que você conta fica no escritório.</li>
+        <li class="sobe"><b>Online</b> Vídeo, ligação e WhatsApp, de qualquer estado.</li>
+        <li class="sobe"><b>Pessoas e empresas</b> Do golpe do PIX à execução da empresa.</li>
+        <li class="sobe"><b>Sigilo</b> O que você conta fica no escritório.</li>
       </ul>
-    </div>
-    <div class="pasta" id="pasta">
-      <div class="miolo">
-        <img src="img/retrato.webp" alt="Dra. Geovana Gomes Mendes no escritório" loading="lazy" width="720" height="900">
-        <p class="etiqueta">Dra. Geovana Gomes Mendes<b>OAB/SP 434.528</b></p>
-      </div>
-      <div class="capa" id="capa" aria-hidden="true">
-        <span class="frente"><img src="img/logo-branco.webp" alt="" width="293" height="150"></span>
-        <span class="verso"></span>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ÁREAS: um extrato que sai da impressora; cada linha abre -->
+<!-- ÁREAS: lista com linhas finas; cada uma abre -->
 <section class="areas" id="areas">
   <div class="conteiner">
-    <div class="areas-topo">
-      <h2>Sete áreas, <em>linha por linha</em></h2>
-      <p>Toque numa linha para abrir</p>
+    <div class="cabeca">
+      <h2 class="sobe">Sete áreas, <em>um só assunto</em></h2>
+      <p class="sobe">Conflitos com bancos e financeiras.</p>
     </div>
-    <div class="impressora" aria-hidden="true"><span></span></div>
-    <div class="papel" id="papel">
-      <p class="cabecalho"><span>Extrato de atuação</span><span>Geovana Gomes Advocacia</span></p>
-      <ul class="linhas" id="linhas">
-        <li class="linha aberta">
-          <button type="button" aria-expanded="true" aria-controls="l0"><span class="cod">PIX</span><span class="nome">Fraudes bancárias</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l0"><div><p>Golpe do PIX, boleto falso, falsa central e empréstimo que você não pediu.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20fraude%20banc%C3%A1ria" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l1"><span class="cod">VEÍC</span><span class="nome">Busca e apreensão</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l1"><div><p>Defesa de quem financiou o carro e recebeu a notificação do banco.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20busca%20e%20apreens%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l2"><span class="cod">DÍV</span><span class="nome">Superendividamento</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l2"><div><p>Quando as parcelas passam da renda: repactuar sem perder o mínimo para viver.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20superendividamento" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l3"><span class="cod">SPC</span><span class="nome">Negativação indevida</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l3"><div><p>Nome no Serasa ou no SPC por uma dívida que não é sua ou que já foi paga.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20negativa%C3%A7%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l4"><span class="cod">DANO</span><span class="nome">Danos morais</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l4"><div><p>Cobrança abusiva, bloqueio de conta e outros abusos de banco e financeira.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20danos%20morais" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l5"><span class="cod">EXEC</span><span class="nome">Execução de títulos</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l5"><div><p>Defesa da empresa e do sócio em cobranças do banco, com bloqueio ou penhora.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20execu%C3%A7%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-        <li class="linha">
-          <button type="button" aria-expanded="false" aria-controls="l6"><span class="cod">CHBK</span><span class="nome">Contestação de chargeback</span><span class="mais" aria-hidden="true"></span></button>
-          <div class="detalhe" id="l6"><div><p>Para lojistas com vendas estornadas pela operadora do cartão.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20chargeback" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
-        </li>
-      </ul>
-      <p class="rodape-papel"><span>Atendimento online</span><span>Todo o Brasil</span></p>
+    <ul class="lista" id="lista">
+      <li class="item aberto">
+        <button type="button" aria-expanded="true" aria-controls="a0"><span class="nome">Fraudes bancárias</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a0"><div><p>Golpe do PIX, boleto falso, falsa central e empréstimo que você não pediu.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20fraude%20banc%C3%A1ria" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a1"><span class="nome">Busca e apreensão</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a1"><div><p>Defesa de quem financiou o carro e recebeu a notificação do banco.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20busca%20e%20apreens%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a2"><span class="nome">Superendividamento</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a2"><div><p>Quando as parcelas passam da renda: repactuar sem perder o mínimo para viver.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20superendividamento" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a3"><span class="nome">Negativação indevida</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a3"><div><p>Nome no Serasa ou no SPC por uma dívida que não é sua ou que já foi paga.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20negativa%C3%A7%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a4"><span class="nome">Danos morais</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a4"><div><p>Cobrança abusiva, bloqueio de conta e outros abusos de banco e financeira.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20danos%20morais" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a5"><span class="nome">Execução de títulos</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a5"><div><p>Defesa da empresa e do sócio em cobranças do banco, com bloqueio ou penhora.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20execu%C3%A7%C3%A3o" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+      <li class="item">
+        <button type="button" aria-expanded="false" aria-controls="a6"><span class="nome">Contestação de chargeback</span><span class="sinal" aria-hidden="true"></span></button>
+        <div class="detalhe" id="a6"><div><p>Para lojistas com vendas estornadas pela operadora do cartão.</p><a href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site%2C%20sobre%20chargeback" target="_blank" rel="noopener">Falar sobre isso</a></div></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA: uma linha fina se preenche com a rolagem e acende cada passo -->
+<section class="como" id="como">
+  <div class="conteiner">
+    <h2 class="sobe">Como <em>funciona</em></h2>
+    <ol class="passos" id="passos">
+      <li class="passo"><span class="ponto" aria-hidden="true"></span><h3>Você chama no WhatsApp</h3><p>Conta em poucas linhas o que aconteceu.</p></li>
+      <li class="passo"><span class="ponto" aria-hidden="true"></span><h3>Manda os documentos</h3><p>Prints, extrato e contrato, pelo próprio WhatsApp.</p></li>
+      <li class="passo"><span class="ponto" aria-hidden="true"></span><h3>Conversa por vídeo</h3><p>Com calma, para você entender o caso antes de decidir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="perguntas" id="perguntas">
+  <div class="conteiner">
+    <h2 class="sobe">Perguntas <em>rápidas</em></h2>
+    <div class="faq">
+      <details><summary>Atende fora de Osasco?</summary><p>Sim. O atendimento é online e o processo é eletrônico.</p></details>
+      <details><summary>Atende empresas?</summary><p>Sim. Execuções, bloqueios, capital de giro e chargeback.</p></details>
+      <details><summary>Preciso ir ao escritório?</summary><p>Não. Tudo pode ser feito por vídeo, ligação ou WhatsApp.</p></details>
+      <details><summary>O que separar para a primeira conversa?</summary><p>Documento com foto, contrato, extratos e prints do que aconteceu.</p></details>
     </div>
   </div>
 </section>
@@ -118,25 +138,24 @@
 <section class="conferir" id="conferir">
   <div class="conteiner">
     <div>
-      <h2>Recebeu mensagem <em>em nome da advogada?</em></h2>
-      <p>No golpe do falso advogado, alguém usa o nome do escritório para pedir dinheiro. Digite o número que chamou você e confira na hora.</p>
+      <h2 class="sobe">Recebeu mensagem <em>em nome da advogada?</em></h2>
+      <p class="sobe">No golpe do falso advogado, alguém usa o nome do escritório para pedir dinheiro. Digite o número que chamou você e confira.</p>
     </div>
-    <form class="conferidor" id="conferidor" novalidate>
+    <form class="conferidor sobe" id="conferidor" novalidate>
       <label for="numero">Número com DDD</label>
-      <div class="linha-form"><input id="numero" type="tel" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="(11) 00000-0000"><button type="submit" class="botao tinta">Conferir</button></div>
+      <div class="linha-form"><input id="numero" type="tel" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="(11) 00000-0000"><button type="submit" class="botao cheio">Conferir</button></div>
       <p class="resultado" id="resultado" role="status" aria-live="polite"></p>
       <small>A conferência acontece no seu aparelho. O número não é enviado nem guardado.</small>
     </form>
   </div>
 </section>
 
-<!-- CONTATO: a divisa é a aba de uma pasta suspensa -->
+<!-- CONTATO -->
 <section class="contato" id="contato">
-  <svg class="aba" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64V40h120c18 0 26-6 34-18L166 6c6-4 10-6 18-6h260c8 0 12 2 18 6l12 16c8 12 16 18 34 18H1440v24Z"/></svg>
   <div class="conteiner">
-    <h2>Conte <em>o que aconteceu</em></h2>
-    <p class="sub">Mande os prints e o extrato pelo WhatsApp. A conversa segue por vídeo, se precisar.</p>
-    <a class="botao cheio grande-botao" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site" target="_blank" rel="noopener">Falar no WhatsApp (11) 96282-6161</a>
+    <h2 class="sobe">Conte <em>o que aconteceu</em></h2>
+    <p class="sub sobe">Mande os prints e o extrato pelo WhatsApp. A conversa segue por vídeo, se precisar.</p>
+    <a class="botao cheio sobe" href="https://wa.me/5511962826161?text=Ol%C3%A1%2C%20vim%20pelo%20site" target="_blank" rel="noopener">Falar no WhatsApp (11) 96282-6161</a>
     <dl>
       <div><dt>Sede</dt><dd>Osasco, SP<!-- confirmar endereço e horário --></dd></div>
       <div><dt>Atendimento</dt><dd>Online, em todo o Brasil</dd></div>
@@ -148,6 +167,7 @@
 </main>
 
 <footer class="rodape"><div class="conteiner">
+  <img src="img/logo-branco.webp" alt="Geovana Gomes Advocacia" width="293" height="150" loading="lazy">
   <p>Dra. Geovana Gomes Mendes, OAB/SP 434.528. Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB). Não há promessa de resultado: cada caso depende de análise individual. O escritório não pede pagamento por WhatsApp de números desconhecidos. <a href="#">Política de privacidade</a></p>
   <p>© 2026 Geovana Gomes Advocacia · Prévia AlgUp, não publicada</p>
 </div></footer>
