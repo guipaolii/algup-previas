@@ -179,7 +179,8 @@ em{font-style:italic;color:var(--champanhe)}
 .numeros small{display:block;margin-top:8px;font-size:13px;color:var(--cinza);line-height:1.4}
 
 /* ---------- brasil ---------- */
-.brasil{padding:clamp(90px,11vw,160px) 0;overflow:hidden}
+.brasil{padding:clamp(90px,11vw,160px) 0;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.brasil>.conteiner{width:100%}
 .brasil .conteiner{display:grid;gap:40px;align-items:center}
 .brasil .conteiner>*{min-width:0}
 .brasil p{margin-top:18px;color:var(--cinza);max-width:28em}
@@ -187,14 +188,18 @@ em{font-style:italic;color:var(--champanhe)}
 .canais li{padding:14px 0 14px 28px;border-top:1px solid var(--linha);position:relative}
 .canais li::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--champanhe)}
 .mapa svg{width:100%;max-width:560px;margin:0 auto;display:block;overflow:visible}
-.mapa circle{fill:#1F2843;transition:fill .6s}
-.mapa.aceso circle{fill:var(--champanhe);transition-delay:calc(var(--d) * 1.8s);animation:respira 5s ease-in-out calc(var(--d) * 5s + 2.5s) infinite}
-@keyframes respira{0%,100%{opacity:1}50%{opacity:.5}}
-.mapa .osasco{fill:#fff!important;animation:none!important}
-.mapa .onda{fill:none!important;stroke:var(--champanhe);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:onda 2.8s ease-out infinite!important}
-@keyframes onda{from{transform:scale(.4);opacity:1}to{transform:scale(4.5);opacity:0}}
-.mapa .rot{font:600 11px var(--texto);fill:var(--papel)}
-html:not(.anima) .mapa circle{fill:var(--champanhe)}
+.mapa svg path{transition:fill .35s}
+.mapa .estados path{fill:#1A2340;stroke:var(--noite);stroke-width:.8}
+.mapa .estados path.aceso{fill:#56608A}
+.mapa .estados path[data-uf="SP"].aceso{fill:var(--champanhe)}
+.mapa .arcos path{fill:none;stroke:var(--champanhe-2);stroke-width:.8;opacity:.45}
+.mapa .pino circle{fill:var(--champanhe)}
+.mapa .onda{fill:none!important;stroke:var(--champanhe);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:onda 2.6s ease-out infinite}
+@keyframes onda{from{transform:scale(.5);opacity:1}to{transform:scale(4);opacity:0}}
+.contador{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:30px}
+.contador b{font:400 clamp(64px,7vw,110px)/.9 var(--titulo);color:var(--champanhe);font-variant-numeric:tabular-nums;min-width:1.2em}
+.contador span{color:var(--cinza);font-size:14px;max-width:12ch;line-height:1.35}
+.contador .uf{font:italic 400 24px var(--titulo);color:var(--papel);min-width:2em}
 
 /* ---------- artigos ---------- */
 .artigos{padding:clamp(90px,11vw,160px) 0;background:var(--noite-2)}
@@ -216,3 +221,5 @@ html:not(.anima) .mapa circle{fill:var(--champanhe)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .pal>span{display:inline-block}
+html:not(.anima) .mapa .estados path{fill:#56608A}
+html:not(.anima) .mapa .estados path[data-uf="SP"]{fill:var(--champanhe)}

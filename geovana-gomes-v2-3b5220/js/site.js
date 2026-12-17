@@ -141,8 +141,22 @@ if (window.gsap && window.ScrollTrigger && !menosMovimento) {
     gsap.to(obj, {v:alvo, duration:1.8, ease:"power2.out", scrollTrigger:{trigger:"#numeros", start:"top 85%"}, onUpdate:() => el.textContent = Math.round(obj.v)});
   });
 
-  /* mapa: acende em onda a partir de Osasco */
-  ScrollTrigger.create({trigger:"#mapa", start:"top 72%", once:true, onEnter:() => porId("mapa").classList.add("aceso")});
+  /* mapa: os estados acendem de Osasco para fora, com a seção presa; linhas saem de Osasco e o contador vai a 27 */
+  (() => {
+    const sec = porId("brasil"), estados = [...sec.querySelectorAll(".estados path")], arcos = [...sec.querySelectorAll(".arcos path")];
+    const num = porId("ufs"), uf = porId("uf");
+    arcos.forEach(a => { const l = a.getTotalLength(); a.style.strokeDasharray = l; a.style.strokeDashoffset = l; });
+    num.textContent = "0";
+    const desktop = matchMedia("(min-width:900px)").matches, conta = {i:0};
+    gsap.timeline({scrollTrigger:{trigger:sec, start:desktop ? "top top" : "top 70%", end:desktop ? "+=150%" : "bottom 60%", scrub:true, pin:desktop}})
+      .to(conta, {i:estados.length, ease:"none", duration:1, onUpdate:() => {
+        const n = Math.round(conta.i);
+        estados.forEach((p, k) => p.classList.toggle("aceso", k < n));
+        num.textContent = n; uf.textContent = n ? estados[n - 1].dataset.uf : "";
+      }}, 0)
+      .to(arcos, {strokeDashoffset:0, ease:"none", stagger:.04, duration:.5}, .1)
+      .from(sec.querySelector(".mapa svg"), {scale:.92, rotate:-3, transformOrigin:"70% 70%", ease:"none", duration:1}, 0);
+  })();
 
   /* artigos entram em escada */
   gsap.from(".cartao", {opacity:0, y:30, duration:1.1, stagger:.12, ease:suave, scrollTrigger:{trigger:".cartoes", start:"top 82%"}});
