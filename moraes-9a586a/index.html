@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Advocacia Moraes · Advocacia em Guarulhos</title>
+<meta name="description" content="Advocacia Moraes, no Jardim São João, em Guarulhos: empresas, trabalho, família e defesa criminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ancizar+Serif:wght@300;400;800&family=Host+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#E6EAED; --papel:#F3F5F6; --tinta:#1B2733; --tinta-2:#56677A; --linha:#C3CCD3; --acento:#2F5D8A; --noite:#121B24;
+  --fonte-titulo:"Ancizar Serif", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06;
+}
+html{background:var(--fundo)}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.55 var(--fonte-texto);font-variant-numeric:oldstyle-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:300;letter-spacing:-.02em;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.6vw,6rem)}
+h2 b,h1 b{font-weight:800}
+p{margin:0}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.04em}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+
+/* faixa de prévia */
+.previa{background:var(--tinta);color:#E6EAED;font-size:.8125rem;text-align:center;padding:.5rem 1rem}
+
+/* nav */
+[data-nav]{top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.1rem max(20px,4vw);color:#fff;transition:color .4s}
+.nav-solida .nav, .nav.escura{color:var(--tinta)}
+[data-nav].nav-solida{background:rgba(230,234,237,.92);backdrop-filter:none}
+.marca{font-family:var(--fonte-titulo);font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;font-size:.9375rem}
+.nav a{text-decoration:none}
+.nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}
+.nav ul a:hover{background-size:100% 1px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.4rem;border-radius:2px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:500;font-size:.9375rem;border:1px solid transparent;transition:background .3s,color .3s}
+.btn:hover{background:var(--acento)}
+.btn.claro{background:#fff;color:var(--tinta)}
+.btn.claro:hover{background:var(--acento);color:#fff}
+.btn.fio{background:transparent;border-color:currentColor;color:inherit}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{background:#fff;color:var(--tinta)}
+.nav-solida .nav .btn{background:var(--tinta);color:#fff}
+
+/* ===== TOPO + MOMENTO-ASSINATURA ===== */
+.topo{position:relative}
+.palco{position:relative}
+.heroarea{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff}
+.cidade{position:absolute;inset:0 0 auto;height:max(100svh,620px);overflow:hidden;background:#222}
+.pin-ok .cidade{height:100%}
+.cidade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cidade .cor{opacity:0}
+.cidade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,27,36,.25) 0%,rgba(18,27,36,.2) 35%,rgba(18,27,36,.85) 100%)}
+.cidade .veu{position:absolute;inset:0;z-index:1;background:rgba(18,27,36,.42);opacity:0}
+.hero-texto{position:absolute;inset:auto max(20px,4vw) 7vh;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;z-index:2}
+.hero-texto h1{font-size:clamp(3.2rem,8.6vw,9.8rem)}
+.hero-lado{max-width:24ch;display:grid;gap:1.4rem;font-size:1.0625rem;line-height:1.45}
+.hero-lado p{color:rgba(255,255,255,.86)}
+
+.canal-grid{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(24px,4vw,72px);padding:clamp(96px,12vw,180px) max(20px,4vw)}
+.canal-texto h2{font-size:clamp(2.4rem,4.6vw,5rem)}
+.regras{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:0;max-width:34ch}
+.regras li{display:grid;grid-template-columns:2.2rem 1fr;padding:1rem 0;border-top:1px solid var(--linha);line-height:1.4}
+.regras li span{font-family:var(--fonte-titulo);font-weight:800;font-variant-numeric:lining-nums}
+.fone{position:relative;width:clamp(250px,21vw,320px);aspect-ratio:9/18.6;border-radius:44px;border:10px solid #0c1218;background:#0c1218;box-shadow:0 30px 70px -30px rgba(18,27,36,.55)}
+.fone::before{content:"";position:absolute;top:10px;left:50%;width:30%;height:22px;border-radius:12px;background:#0c1218;transform:translateX(-50%);z-index:4}
+.tela{position:absolute;inset:0;border-radius:34px;overflow:hidden;background:#0d151d}
+.tela-fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.chat{position:absolute;inset:0;display:flex;flex-direction:column;z-index:3;color:#fff;font-size:.875rem}
+.chat-topo{display:flex;align-items:center;gap:.6rem;padding:44px 14px 12px;background:rgba(12,18,24,.82)}
+.chat-avatar{width:34px;height:34px;border-radius:50%;background:#3a4856;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800}
+.chat-nome{font-weight:600;line-height:1.15}
+.chat-sub{font-size:.75rem;opacity:.75}
+.selo{display:inline-flex;align-items:center;gap:.25rem;margin-top:.15rem;padding:.1rem .45rem;border-radius:2px;background:var(--acento);font-size:.6875rem;font-weight:600}
+.conversa{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:14px}
+.balao{max-width:86%;padding:.55rem .7rem;border-radius:6px 6px 6px 1px;background:#F3F5F6;color:var(--tinta);line-height:1.35}
+.balao.eu{align-self:flex-end;border-radius:6px 6px 1px 6px;background:#d6e2ee}
+.balao small{display:block;margin-top:.2rem;font-size:.6875rem;color:var(--tinta-2);text-align:right}
+.conversa[hidden]{display:none}
+.alerta{display:block;font-size:.75rem;color:#ffd6d0;background:rgba(140,30,20,.55);padding:.35rem .6rem;border-radius:2px;align-self:center;text-align:center}
+.canal-lado{display:grid;gap:1.2rem;justify-items:start}
+.troca{display:inline-grid;grid-auto-flow:column;border:1px solid var(--tinta);border-radius:2px;padding:3px;position:relative}
+.troca button{position:relative;z-index:1;min-height:44px;padding:0 1rem;border:0;background:none;font:500 .9375rem var(--fonte-texto);color:var(--tinta);cursor:pointer;transition:color .35s}
+.troca button[aria-selected="true"]{color:#fff}
+.troca .marcador{position:absolute;top:3px;bottom:3px;left:3px;background:var(--tinta);border-radius:1px;transition:transform .5s cubic-bezier(.16,1,.3,1),width .5s cubic-bezier(.16,1,.3,1)}
+.sinais{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9375rem;color:var(--tinta-2);max-width:28ch}
+.sinais li::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.6rem;background:currentColor;vertical-align:.1em}
+.sinais[hidden]{display:none}
+
+/* pinado (só desktop animado) */
+.pin-ok .palco{position:sticky;top:0;height:100vh;overflow:hidden}
+.pin-ok .topo{height:320vh}
+.pin-ok .heroarea{position:absolute;inset:0;height:auto;min-height:0;overflow:visible}
+.pin-ok .canal-grid{position:absolute;inset:0;padding-block:0}
+.pin-ok .tela{background:transparent}
+.pin-ok .fone{background:transparent}
+.pin-ok .tela-fundo{opacity:0}
+.pin-ok .cidade{z-index:0}
+.pin-ok .canal-grid{z-index:1}
+.pin-ok .canal-texto,.pin-ok .canal-lado,.pin-ok .fone{opacity:0}
+
+/* ===== ATUAÇÃO (abas) ===== */
+.secao{padding:clamp(96px,11vw,200px) 0}
+.atuacao-topo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.atuacao-topo p{max-width:36ch;color:var(--tinta-2);justify-self:end}
+.abas{display:flex;gap:0;border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}
+.abas button{flex:none;min-height:56px;padding:0 1.6rem 0 0;margin-right:1.6rem;border:0;background:none;font:300 clamp(1.4rem,2.6vw,2.4rem) var(--fonte-titulo);color:var(--tinta-2);cursor:pointer;position:relative;transition:color .35s}
+.abas button[aria-selected="true"]{color:var(--tinta);font-weight:800}
+.abas button::after{content:"";position:absolute;left:0;right:1.6rem;bottom:-1px;height:2px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.abas button[aria-selected="true"]::after{transform:scaleX(1)}
+.paineis{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,80px);margin-top:clamp(32px,4vw,56px)}
+.painel-fotos{position:relative;aspect-ratio:16/10;overflow:hidden;background:#cfd6dc}
+.painel-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1),transform 1.6s cubic-bezier(.16,1,.3,1)}
+.painel-fotos img.ativa{clip-path:inset(0 0 0 0);transform:none;z-index:1}
+.painel-fotos img.saindo{clip-path:inset(0 0 0 0);z-index:0}
+.painel{align-self:end}
+.painel[hidden]{display:none}
+.painel h3{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:800;margin-bottom:1.6rem}
+.painel ul{list-style:none;margin:0;padding:0}
+.painel li{padding:.9rem 0;border-top:1px solid var(--linha);font-size:1.125rem}
+.painel .nota{margin-top:1.4rem;color:var(--tinta-2);font-size:.9375rem}
+
+/* ===== COMO FUNCIONA (sticky) ===== */
+.passos{background:var(--papel)}
+.passos-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,96px)}
+.passos-fixo{position:sticky;top:14vh;align-self:start}
+.passos-fixo p{margin-top:1.4rem;color:var(--tinta-2);max-width:30ch}
+.cartoes{display:grid;gap:clamp(56px,8vw,120px)}
+.cartao{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:end}
+.cartao:nth-child(even){grid-template-columns:1fr 1fr}
+.cartao:nth-child(even) figure{order:2}
+.cartao figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.cartao:nth-child(3) figure{aspect-ratio:3/4}
+.cartao figure img{width:100%;height:100%;object-fit:cover}
+.cartao .n{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(3rem,5vw,5rem);line-height:1;font-variant-numeric:lining-nums;color:var(--acento)}
+.cartao h3{font-size:clamp(1.6rem,2.4vw,2.4rem);font-weight:400;margin:.6rem 0 .8rem}
+.cartao p{color:var(--tinta-2);max-width:30ch}
+
+/* ===== GUARULHOS (carrossel) ===== */
+.cidade-sec{overflow:hidden}
+.carrossel-topo{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem}
+.setas{display:flex;gap:.5rem}
+.setas button{width:52px;height:52px;border:1px solid var(--tinta);background:none;border-radius:2px;cursor:pointer;color:var(--tinta);transition:background .3s,color .3s}
+.setas button:hover{background:var(--tinta);color:#fff}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(20px,4vw);cursor:grab;-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{display:none}
+.trilho.arrastando{cursor:grabbing;scroll-snap-type:none}
+.trilho figure{flex:none;margin:0;scroll-snap-align:start;user-select:none}
+.trilho img{height:clamp(320px,52vh,560px);width:auto;object-fit:cover;pointer-events:none}
+.trilho figure:nth-child(1) img{aspect-ratio:16/10}
+.trilho figure:nth-child(2) img{aspect-ratio:3/4}
+.trilho figure:nth-child(3) img{aspect-ratio:4/3}
+.trilho figure:nth-child(4) img{aspect-ratio:4/5}
+.trilho figure:nth-child(5) img{aspect-ratio:16/9}
+.trilho figure:nth-child(6) img{aspect-ratio:3/4}
+.trilho figcaption{margin-top:.7rem;font-size:.875rem;color:var(--tinta-2)}
+
+/* ===== ESCRITÓRIO ===== */
+.escritorio-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,96px);align-items:center}
+.escritorio-grid figure{margin:0;aspect-ratio:4/5;margin-left:calc(-1 * max(20px,4vw))}
+.escritorio-grid figcaption{margin-top:.7rem;font-size:.8125rem;color:var(--tinta-2);padding-left:max(20px,4vw)}
+.endereco{font-family:var(--fonte-titulo);font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1.15;margin:1.6rem 0}
+.dados{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.6rem;margin:0 0 2rem;max-width:44ch}
+.dados dt{color:var(--tinta-2)}
+.dados dd{margin:0}
+
+/* ===== PERGUNTAS (acordeão) ===== */
+.perguntas-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,5vw,96px)}
+.perguntas-grid figure{margin:1.8rem 0 0;aspect-ratio:1;max-width:260px;overflow:hidden}
+.acc{border-top:1px solid var(--tinta)}
+.acc-item{border-bottom:1px solid var(--linha)}
+.acc-item button{width:100%;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:72px;padding:1rem 0;border:0;background:none;text-align:left;font:400 clamp(1.15rem,1.6vw,1.5rem)/1.25 var(--fonte-titulo);color:var(--tinta);cursor:pointer}
+.acc-item .mais{position:relative;width:18px;height:18px;flex:none}
+.acc-item .mais::before,.acc-item .mais::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.acc-item .mais::after{transform:rotate(90deg)}
+.acc-item button[aria-expanded="true"] .mais::after{transform:rotate(0)}
+.acc-resp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)}
+.acc-resp > div{overflow:hidden}
+.acc-resp p{padding:0 0 1.4rem;color:var(--tinta-2);max-width:56ch}
+.acc-item.aberto .acc-resp{grid-template-rows:1fr}
+
+/* ===== CONTATO (janela redonda) ===== */
+.contato{position:relative;min-height:110vh;color:#fff;display:grid;align-items:end;overflow:hidden;background:var(--noite)}
+.contato .janela{position:absolute;inset:0;clip-path:circle(var(--raio,75%) at 72% 42%)}
+.contato .janela img{width:100%;height:100%;object-fit:cover}
+.contato .janela::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,27,36,.2),rgba(18,27,36,.85))}
+.contato-texto{position:relative;z-index:2;padding:0 max(20px,4vw) 12vh;display:grid;gap:2rem}
+.contato-texto h2{font-size:clamp(2.8rem,7vw,8rem);max-width:12ch}
+.contato-botoes{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* ===== RODAPÉ ===== */
+footer{background:var(--noite);color:#C9D2DA;padding:clamp(72px,8vw,120px) max(20px,4vw) 40px;font-size:.875rem}
+.rod-nome{font-family:var(--fonte-titulo);font-weight:800;color:#fff;letter-spacing:-.02em}
+.rod-grid{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #2b3a48}
+.rod-grid p{margin:0 0 .6rem;line-height:1.5}
+.rod-grid strong{color:#fff;font-weight:500}
+.rod-legal{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid #2b3a48;display:grid;gap:.4rem;color:#8d9aa7;font-size:.8125rem}
+
+.zap-fixo{display:none}
+
+/* ===== CELULAR ===== */
+@media (max-width:899px){
+  .nav ul{display:none}
+  .nav .btn{display:none}
+  .hero-texto{grid-template-columns:1fr;bottom:5vh}
+  .hero-texto h1{font-size:clamp(3rem,14vw,5.6rem)}
+  .canal-grid{grid-template-columns:1fr;justify-items:start}
+  .fone{justify-self:center;width:min(78vw,300px)}
+  .atuacao-topo,.paineis,.passos-grid,.escritorio-grid,.perguntas-grid{grid-template-columns:1fr}
+  .atuacao-topo p{justify-self:start}
+  .passos-fixo{position:relative;top:0}
+  .cartao,.cartao:nth-child(even){grid-template-columns:1fr}
+  .cartao:nth-child(even) figure{order:0}
+  .cartao figure{aspect-ratio:4/3}
+  .escritorio-grid figure{margin-left:calc(-1 * max(20px,4vw));margin-right:calc(-1 * max(20px,4vw));aspect-ratio:4/3}
+  .rod-grid{grid-template-columns:1fr}
+  .carrossel-topo{flex-direction:column;align-items:start}
+  .trilho img{height:300px}
+  .zap-fixo{display:inline-flex;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}
+  .zap-fixo.longe{transform:translateY(140%);opacity:0}
+  .abas button{font-size:1.3rem;padding-right:0;margin-right:1.1rem}
+  .abas button::after{right:0}
+  .contato{min-height:100svh}
+  .contato .janela{clip-path:circle(var(--raio,90%) at 60% 35%)}
+}
+.is-estatico .cidade .cor{opacity:0}
+.is-estatico .contato .janela{--raio:150%}
+</style>
+</head>
+<body>
+<header data-nav>
+  <div class="previa">Prévia de site feita pela AlgUp Digital para Moraes. Textos e fotos para aprovação.</div>
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#topo">Advocacia Moraes</a>
+    <ul>
+      <li><a href="#atuacao">Atuação</a></li>
+      <li><a href="#escritorio">Escritório</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn zap" href="#" data-zap>WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+<!-- TOPO + MOMENTO-ASSINATURA: a cidade encolhe para dentro do celular -->
+<section class="topo" id="topo">
+  <div class="palco">
+    <div class="cidade" aria-hidden="true">
+      <img class="pb" src="img/guarulhos.webp" alt="" fetchpriority="high">
+      <img class="cor" src="img/guarulhos-cor.webp" alt="">
+      <div class="veu"></div>
+    </div>
+    <div class="heroarea" data-hero>
+      <div class="hero-texto">
+        <h1 data-linhas>Advocacia<br><b>em Guarulhos.</b></h1>
+        <div class="hero-lado">
+          <p>Empresas, trabalho, família e defesa criminal. No Jardim São João.</p>
+          <a class="btn claro" href="#" data-zap data-magnetico-proprio><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3z"/></svg>Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="canal-grid" id="canal">
+      <div class="canal-texto">
+        <h2>Um número.<br><b>Um escritório.</b></h2>
+        <ol class="regras">
+          <li><span>1</span>O escritório não pede pagamento por WhatsApp de número desconhecido.</li>
+          <li><span>2</span>Só o número deste site fala pelo escritório.</li>
+          <li><span>3</span>Na dúvida, ligue ou venha ao Jardim São João.</li>
+        </ol>
+      </div>
+
+      <div class="fone" aria-label="Exemplo de conversa no WhatsApp">
+        <div class="tela">
+          <img class="tela-fundo" src="img/guarulhos-cor.webp" alt="" loading="lazy">
+          <div class="chat">
+            <div class="chat-topo">
+              <div class="chat-avatar" aria-hidden="true">M</div>
+              <div>
+                <div class="chat-nome" data-chat-nome>Advocacia Moraes</div>
+                <div class="chat-sub" data-chat-sub><span class="selo">canal oficial</span></div>
+              </div>
+            </div>
+            <div class="conversa" id="conv-oficial">
+              <div class="balao eu">Olá, vim pelo site. Quero marcar uma conversa sobre um caso de família.<small>14:02</small></div>
+              <div class="balao">Olá! Recebemos sua mensagem. Qual dia fica melhor para vir ao escritório?<small>14:05</small></div>
+            </div>
+            <div class="conversa" id="conv-falsa" hidden>
+              <span class="alerta">Número que não está no site</span>
+              <div class="balao">Aqui é do escritório. Seu processo foi liberado. Para receber, pague hoje a taxa no pix abaixo.<small>09:41</small></div>
+              <div class="balao">Urgente, o prazo acaba às 12h.<small>09:41</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canal-lado">
+        <div class="troca" role="tablist" aria-label="Comparar mensagens">
+          <span class="marcador" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" aria-controls="conv-oficial" data-conv="oficial">Do escritório</button>
+          <button role="tab" aria-selected="false" aria-controls="conv-falsa" data-conv="falsa">Falsa</button>
+        </div>
+        <ul class="sinais" data-sinais="oficial">
+          <li>Número igual ao do site</li>
+          <li>Marca a conversa, não cobra</li>
+          <li>Dúvida jurídica só com o advogado</li>
+        </ul>
+        <ul class="sinais" data-sinais="falsa" hidden>
+          <li>Número desconhecido</li>
+          <li>Pede pix ou taxa</li>
+          <li>Cria pressa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATUAÇÃO -->
+<section class="secao" id="atuacao">
+  <div class="wrap">
+    <div class="atuacao-topo">
+      <h2 data-linhas>Onde o escritório<br><b>atua.</b></h2>
+      <p>Quatro frentes, atendidas no mesmo endereço.</p>
+    </div>
+    <div class="abas" role="tablist" aria-label="Áreas de atuação">
+      <button role="tab" id="t-emp" aria-selected="true" aria-controls="p-emp">Empresas</button>
+      <button role="tab" id="t-tra" aria-selected="false" aria-controls="p-tra">Trabalho</button>
+      <button role="tab" id="t-fam" aria-selected="false" aria-controls="p-fam">Família</button>
+      <button role="tab" id="t-cri" aria-selected="false" aria-controls="p-cri">Criminal</button>
+    </div>
+    <div class="paineis">
+      <div class="painel-fotos">
+        <img class="ativa" data-foto="p-emp" src="img/empresas.webp" alt="Fachada de prédio comercial com janelas em fileira" loading="lazy">
+        <img data-foto="p-tra" src="img/trabalho.webp" alt="Galpão de fábrica com corredor e prateleiras" loading="lazy">
+        <img data-foto="p-fam" src="img/familia.webp" alt="Família de mãos dadas caminhando numa estrada, de costas" loading="lazy">
+        <img data-foto="p-cri" src="img/criminal.webp" alt="Corredor com colunas e faixas de sol no chão" loading="lazy">
+      </div>
+      <div>
+        <div class="painel" role="tabpanel" id="p-emp" aria-labelledby="t-emp">
+          <h3>Empresas</h3>
+          <ul><li>Marcas e patentes</li><li>Recuperação de crédito</li><li>Tributos e execuções fiscais</li></ul>
+        </div>
+        <div class="painel" role="tabpanel" id="p-tra" aria-labelledby="t-tra" hidden>
+          <h3>Trabalho</h3>
+          <ul><li>Cálculo trabalhista</li><li>Reclamação trabalhista</li><li>Defesa na Justiça do Trabalho</li></ul>
+        </div>
+        <div class="painel" role="tabpanel" id="p-fam" aria-labelledby="t-fam" hidden>
+          <h3>Família</h3>
+          <ul><li>Divórcio</li><li>Pensão alimentícia</li><li>Herança e inventário</li></ul>
+        </div>
+        <div class="painel" role="tabpanel" id="p-cri" aria-labelledby="t-cri" hidden>
+          <h3>Criminal</h3>
+          <ul><li>Defesa em processo criminal</li></ul><!-- confirmar o escopo criminal -->
+          <p class="nota">Todo mundo tem direito a um advogado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="secao passos" id="como">
+  <div class="wrap passos-grid">
+    <div class="passos-fixo">
+      <h2 data-linhas>Do anúncio<br><b>à conversa.</b></h2>
+      <p>Do Google ao WhatsApp oficial, e dali ao escritório.</p>
+    </div>
+    <div class="cartoes">
+      <article class="cartao">
+        <figure><img src="img/passo-mensagem.webp" alt="Luz de janela desenhada na parede e no chão" loading="lazy"></figure>
+        <div><div class="n">1</div><h3>Mensagem</h3><p>Conte o assunto em poucas linhas, pelo número oficial.</p></div>
+      </article>
+      <article class="cartao">
+        <figure><img src="img/passo-agenda.webp" alt="Caneta assinando uma folha em branco" loading="lazy"></figure>
+        <div><div class="n">2</div><h3>Agendamento</h3><p>A equipe marca o dia e o horário com você.</p></div>
+      </article>
+      <article class="cartao">
+        <figure><img src="img/passo-escritorio.webp" alt="Sol entrando por janelas altas num corredor claro" loading="lazy"></figure>
+        <div><div class="n">3</div><h3>Conversa</h3><p>No escritório, com o advogado.</p></div>
+      </article>
+      <article class="cartao">
+        <figure><img src="img/passo-documentos.webp" alt="Pastas de arquivo cheias de papéis" loading="lazy"></figure>
+        <div><div class="n">4</div><h3>Documentos</h3><p>RG, CPF e o que tiver do caso.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GUARULHOS -->
+<section class="secao cidade-sec" aria-labelledby="h-cidade">
+  <div class="wrap carrossel-topo">
+    <h2 id="h-cidade" data-linhas>Guarulhos,<br><b>bairro a bairro.</b></h2>
+    <div class="setas"><button type="button" data-seta="-1" aria-label="Foto anterior">&#8592;</button><button type="button" data-seta="1" aria-label="Próxima foto">&#8594;</button></div>
+  </div>
+  <div class="trilho" tabindex="0" aria-label="Fotos de Guarulhos, arraste para o lado">
+    <figure><img src="img/entardecer.webp" alt="Prédios de Guarulhos contra o céu do entardecer" loading="lazy"><figcaption>Fim de tarde no centro</figcaption></figure>
+    <figure><img src="img/predio.webp" alt="Quina de prédio de vidro vista de baixo" loading="lazy"><figcaption>Empresas</figcaption></figure>
+    <figure><img src="img/rua-rotary.webp" alt="Avenida Rotary com a Rua Dona Olga, em Guarulhos" loading="lazy"><figcaption>Av. Rotary</figcaption></figure>
+    <figure><img src="img/colunata.webp" alt="Corredor externo com colunas e sombra" loading="lazy"><figcaption>Fórum, cartório, repartição</figcaption></figure>
+    <figure><img src="img/av-bonsucesso.webp" alt="Avenida Armando Bei, no Bonsucesso, com caminhão passando" loading="lazy"><figcaption>Bonsucesso</figcaption></figure>
+    <figure><img src="img/chave.webp" alt="Mão girando a chave na porta de casa" loading="lazy"><figcaption>Família e casa</figcaption></figure>
+  </div>
+</section>
+
+<!-- ESCRITÓRIO -->
+<section class="secao" id="escritorio">
+  <div class="wrap escritorio-grid">
+    <figure class="moldura" data-revelar="esquerda"><img src="img/sala.webp" alt="Sala de escritório com mesa e luz da janela" loading="lazy"><figcaption>Foto ilustrativa.</figcaption></figure>
+    <div>
+      <h2 data-linhas>O escritório<br><b>de esquina.</b></h2>
+      <p class="endereco">Av. Florianópolis, 379<br>Jardim São João, Guarulhos/<span class="sc">SP</span></p><!-- confirmar endereço atual -->
+      <dl class="dados">
+        <dt>Referência</dt><dd>Em cima do salão, quase em frente ao Supermercado Lopes</dd>
+        <dt>De ônibus</dt><dd>Até o Terminal São João</dd>
+        <dt>Horário</dt><dd>a confirmar</dd><!-- confirmar -->
+      </dl>
+      <a class="btn fio" href="https://www.google.com/maps/search/?api=1&query=Av.+Florian%C3%B3polis%2C+379%2C+Jardim+S%C3%A3o+Jo%C3%A3o%2C+Guarulhos+SP" target="_blank" rel="noopener">Ver como chegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="secao passos" id="perguntas">
+  <div class="wrap perguntas-grid">
+    <div>
+      <h2 data-linhas>Perguntas<br><b>frequentes.</b></h2>
+      <figure class="moldura" data-revelar="baixo"><img src="img/passo-agenda.webp" alt="" loading="lazy" style="filter:contrast(1.05)"></figure>
+    </div>
+    <div class="acc">
+      <div class="acc-item"><button aria-expanded="false">Vocês tiram dúvida jurídica pelo WhatsApp?<span class="mais" aria-hidden="true"></span></button><div class="acc-resp"><div><p>Não. O WhatsApp serve para agendar e passar informações. A orientação é dada pelo advogado, na conversa.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">Como sei que a mensagem é mesmo do escritório?<span class="mais" aria-hidden="true"></span></button><div class="acc-resp"><div><p>Confira o número com o deste site. O escritório não pede pagamento por WhatsApp de número desconhecido.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">Atendem empresas?<span class="mais" aria-hidden="true"></span></button><div class="acc-resp"><div><p>Sim: marcas e patentes, recuperação de crédito, tributos e execuções fiscais.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">Como chego vindo de São Paulo?<span class="mais" aria-hidden="true"></span></button><div class="acc-resp"><div><p>Metrô até a estação Armênia, ônibus Jardim Fortaleza e descida no Terminal São João.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="janela"><img src="img/entardecer.webp" alt="" loading="lazy"></div>
+  <div class="contato-texto">
+    <h2 data-linhas>Fale pelo<br><b>número oficial.</b></h2>
+    <div class="contato-botoes">
+      <a class="btn claro" href="#" data-zap data-magnetico-proprio>Falar pelo WhatsApp</a>
+      <a class="btn fio" href="#" data-confirmar>Ligar para o escritório</a><!-- confirmar telefone -->
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><div class="rod-nome" data-encaixar>Advocacia Moraes</div></div>
+  <div class="rod-grid">
+    <div>
+      <p><strong>Av. Florianópolis, 379, Jardim São João</strong><br>Guarulhos/<span class="sc">SP</span></p>
+      <p>WhatsApp oficial: a confirmar<br>Horário: a confirmar</p>
+    </div>
+    <div>
+      <p><strong>Dr. Moraes</strong> (nome completo a confirmar)<br><span class="sc">OAB/SP</span> nº a confirmar</p>
+      <p>Registro da sociedade: a confirmar</p>
+    </div>
+    <div>
+      <p><a href="#">Política de privacidade</a></p>
+      <p>Fotos: Pexels e Wikimedia Commons (Humanoo, domínio público; FernandoSantos e Boris Karpuk, CC BY-SA 3.0; Brazuca100, CC BY-SA 4.0)</p>
+    </div>
+  </div>
+  <div class="rod-legal">
+    <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+    <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+  </div>
+</footer>
+
+<a class="btn zap-fixo" href="#" data-zap aria-label="Falar pelo WhatsApp">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const estatico = document.documentElement.classList.contains('is-estatico');
+
+  /* WhatsApp: número oficial a confirmar com o Dr. Moraes. Mensagem neutra. */
+  const ZAP_NUM = ''; // confirmar: WhatsApp da empresa (o que o anúncio do Google usa)
+  const msg = encodeURIComponent('Olá, vim pelo site da Advocacia Moraes e gostaria de agendar um atendimento.');
+  $$('[data-zap]').forEach(a => { a.href = `https://wa.me/${ZAP_NUM}?text=${msg}`; a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* Troca falsa × oficial no celular */
+  const troca = $('.troca'), marcador = $('.troca .marcador');
+  const posMarcador = () => { const b = $('.troca [aria-selected="true"]'); marcador.style.width = b.offsetWidth + 'px'; marcador.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
+  $$('.troca button').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.conv;
+    $$('.troca button').forEach(x => x.setAttribute('aria-selected', x === b));
+    $('#conv-oficial').hidden = v !== 'oficial'; $('#conv-falsa').hidden = v !== 'falsa';
+    $$('[data-sinais]').forEach(u => u.hidden = u.dataset.sinais !== v);
+    $('[data-chat-nome]').textContent = v === 'oficial' ? 'Advocacia Moraes' : '+55 11 9•••• ••••';
+    $('[data-chat-sub]').innerHTML = v === 'oficial' ? '<span class="selo">canal oficial</span>' : 'visto por último hoje';
+    posMarcador();
+    if (window.gsap && !estatico) gsap.from(`#conv-${v} > *`, { y: 14, opacity: 0, duration: .7, ease: 'expo.out', stagger: .08 });
+  }));
+  document.fonts.ready.then(posMarcador); addEventListener('resize', posMarcador);
+
+  /* Abas de atuação */
+  const abas = $$('.abas [role="tab"]');
+  const ativar = b => {
+    abas.forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
+    const id = b.getAttribute('aria-controls');
+    $$('.painel-fotos img').forEach(i => { i.classList.toggle('saindo', i.classList.contains('ativa') && i.dataset.foto !== id); i.classList.toggle('ativa', i.dataset.foto === id); });
+    if (window.gsap && !estatico) gsap.from(`#${id} li, #${id} h3`, { x: 24, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06 });
+  };
+  abas.forEach((b, i) => {
+    b.addEventListener('click', () => ativar(b));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = abas[(i + d + abas.length) % abas.length]; n.focus(); ativar(n); } });
+  });
+
+  /* Carrossel arrastável */
+  const trilho = $('.trilho');
+  let ini = null;
+  trilho.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; ini = { x: e.clientX, s: trilho.scrollLeft }; trilho.classList.add('arrastando'); trilho.setPointerCapture(e.pointerId); });
+  trilho.addEventListener('pointermove', e => { if (ini) trilho.scrollLeft = ini.s - (e.clientX - ini.x); });
+  const solta = () => { ini = null; trilho.classList.remove('arrastando'); };
+  trilho.addEventListener('pointerup', solta); trilho.addEventListener('pointercancel', solta);
+  $$('[data-seta]').forEach(b => b.addEventListener('click', () => trilho.scrollBy({ left: Number(b.dataset.seta) * trilho.clientWidth * .6, behavior: 'smooth' })));
+
+  /* Acordeão */
+  $$('.acc-item button').forEach(b => b.addEventListener('click', () => {
+    const it = b.parentElement, abrir = !it.classList.contains('aberto');
+    $$('.acc-item').forEach(x => { x.classList.remove('aberto'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (abrir) { it.classList.add('aberto'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  const fixo = $('.zap-fixo'); const verFixo = () => fixo.classList.toggle('longe', scrollY < innerHeight * .7); verFixo(); addEventListener('scroll', verFixo, { passive: true });
+  $('[data-confirmar]')?.addEventListener('click', e => e.preventDefault());
+
+  if (estatico || !window.gsap) return;
+
+  /* CTA magnético próprio (leve) */
+  if (matchMedia('(hover: hover)').matches) $$('[data-magnetico-proprio]').forEach(el => {
+    const x = gsap.quickTo(el, 'x', { duration: .6, ease: 'expo.out' }), y = gsap.quickTo(el, 'y', { duration: .6, ease: 'expo.out' });
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .35); });
+    el.addEventListener('pointerleave', () => { x(0); y(0); });
+  });
+
+  /* Cartões dos passos: entram de lado, a foto com leve zoom (sem fade-up genérico) */
+  $$('.cartao').forEach((c, i) => {
+    gsap.from(c.querySelector('figure'), { clipPath: i % 2 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 80%', once: true } });
+    gsap.from(c.querySelector('img'), { scale: 1.15, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 80%', once: true } });
+  });
+
+  /* Contato: janela redonda que abre */
+  gsap.fromTo('.contato', { '--raio': '14%' }, { '--raio': '120%', ease: 'none', scrollTrigger: { trigger: '.contato', start: 'top 85%', end: 'top 10%', scrub: true } });
+
+  /* MOMENTO-ASSINATURA: a cidade encolhe para dentro da tela do celular e ganha cor */
+  gsap.matchMedia().add('(min-width: 900px)', () => {
+    document.documentElement.classList.add('pin-ok');
+    ScrollTrigger.refresh();
+    const palco = $('.palco'), tela = $('.tela'), cidade = $('.cidade');
+    const alvo = () => {
+      const p = palco.getBoundingClientRect(), t = tela.getBoundingClientRect();
+      return `inset(${t.top - p.top}px ${p.right - t.right}px ${p.bottom - t.bottom}px ${t.left - p.left}px round 34px)`;
+    };
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.topo', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } });
+    tl.set(cidade, { clipPath: 'inset(0px 0px 0px 0px round 0px)' })
+      .to('.hero-texto', { opacity: 0, y: -40, duration: .25, ease: 'power2.in' }, 0)
+      .to('.fone', { opacity: 1, duration: .15 }, .3)
+      .to(cidade, { clipPath: alvo, duration: .55, ease: 'power3.inOut' }, .1)
+      .to('.cidade .cor', { opacity: 1, duration: .3 }, .3)
+      .to('.cidade .veu', { opacity: 1, duration: .2 }, .5)
+      .to('.canal-texto', { opacity: 1, duration: .2 }, .55)
+      .from('.canal-texto h2', { y: 40, duration: .25, ease: 'expo.out' }, .55)
+      .to('.canal-lado', { opacity: 1, duration: .2 }, .62)
+      .from('.regras li', { x: -30, opacity: 0, stagger: .05, duration: .2 }, .62)
+      .from('.chat', { opacity: 0, duration: .12 }, .5)
+      .from('#conv-oficial > *', { y: 20, opacity: 0, stagger: .08, duration: .15 }, .62)
+      .to({}, { duration: .25 });
+    return () => document.documentElement.classList.remove('pin-ok');
+  });
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+<!-- algup-cliques --><script>(function(){try{var h=location.hostname;if(h!=='guipaolii.github.io')return;var S=localStorage;if(/[?&]gui/.test(location.search))S.setItem('algup-gui','1');if(S.getItem('algup-gui'))return;var v=S.getItem('algup-v');if(!v){v=Math.random().toString(36).slice(2,12);S.setItem('algup-v',v);}var U='https://yssnfwkxbzdfiuvpakua.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc25md2t4YnpkZml1dnBha3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyOTA4MjcsImV4cCI6MjEwODg2NjgyN30.l4ermnoD-Od3BOk-Rp1ZynoxAf66Qbmj9jJlMw_SIPc',P='moraes-9a586a',t0=Date.now(),id=null;function f(fn,b){return fetch(U+fn,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});}f('registrar_visita',{p_slug:P,p_visitante:v,p_tela:innerWidth||0}).then(function(r){return r.json();}).then(function(x){id=x;}).catch(function(){});function fim(){if(id)f('tempo_visita',{p_id:id,p_segundos:Math.round((Date.now()-t0)/1000)}).catch(function(){});}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fim();});addEventListener('pagehide',fim);}catch(e){}})();</script><!-- /algup-cliques -->
+</body>
+</html>
