@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Advocacia Moraes · Guarulhos</title>
+<meta name="description" content="Advocacia para empresas e pessoas em Guarulhos, com atendimento pelo WhatsApp oficial do escritório.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#12161D; --painel:#1A2029; --tinta:#E4E8EE; --tinta-2:#8591A3; --linha:#2A3240; --acento:#6E8FD6;
+  --fonte-titulo:"Young Serif", "Iowan Old Style", Georgia, serif;
+  --fonte-texto:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --grao:.06; --corpo:1.06rem;
+}
+body{font-variant-numeric:oldstyle-nums}
+.sigla{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* faixa da prévia */
+.previa{position:absolute;left:0;right:0;top:0;z-index:60;background:#0B0E13;color:var(--tinta-2);font-size:.8rem;text-align:center;padding:.5rem 1rem;border-bottom:1px solid var(--linha)}
+
+/* nav */
+[data-nav]{top:33px;transition:transform .6s cubic-bezier(.16,1,.3,1),top .3s,background-color .4s}
+[data-nav].fundo{background:rgba(18,22,29,.88);backdrop-filter:blur(6px);top:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.1rem}
+.marca{font-family:var(--fonte-titulo);font-size:1.25rem;text-decoration:none}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--tinta-2)}
+.nav ul a:hover{color:var(--tinta)}
+.botao{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:0 1.4rem;border-radius:3px;background:var(--tinta);color:var(--fundo);text-decoration:none;font-weight:600;font-size:.98rem;border:0;cursor:pointer;font-family:inherit}
+.botao.vazado{background:transparent;color:var(--tinta);border:1px solid var(--linha)}
+.botao:hover{background:#fff}
+.botao.vazado:hover{background:var(--painel)}
+.bola{width:8px;height:8px;border-radius:50%;background:#4FBF7F;flex:none}
+
+/* hero */
+.hero{min-height:100svh;padding-top:140px;padding-bottom:4vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:end;position:relative}
+.hero > *{min-width:0}
+.hero-topo{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-size:clamp(2.3rem,4.6vw,4.8rem);line-height:1.02;letter-spacing:-.015em}
+.hero h1 .mascara > span{white-space:nowrap}
+.mascara{display:block;overflow:hidden;padding-bottom:.08em}
+.mascara > span{display:block}
+.hero-foto{justify-self:end;width:min(20vw,300px);aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:2px}
+.hero-foto img{width:100%;height:100%;object-fit:cover}
+.cidade-gigante{align-self:end;margin-top:3vh;font-family:var(--fonte-titulo);text-transform:uppercase;background-size:cover;letter-spacing:-.02em}
+.cidade-caixa{min-width:0;width:100%}
+.hero-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--linha);padding-top:1.4rem}
+.hero-base p{color:var(--tinta-2);max-width:42ch}
+.hero-base .acoes{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* seções */
+section{position:relative}
+.titulo-sec{font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.015em}
+.apoio{color:var(--tinta-2);max-width:46ch;margin-top:1rem}
+
+/* atuação: acordeão horizontal */
+.atuacao{padding-block:clamp(110px,14vw,200px) clamp(90px,10vw,150px)}
+.atuacao-cab{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sanfona{display:flex;gap:10px;height:min(72vh,640px)}
+.painel{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:2px;cursor:pointer;transition:flex 1s cubic-bezier(.16,1,.3,1);background:var(--painel);border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.painel.ativo{flex:3.4}
+.painel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.16,1,.3,1),filter 1s}
+.painel:not(.ativo) img{filter:brightness(.45)}
+.painel.ativo img{transform:scale(1)}
+.painel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,29,0) 35%,rgba(18,22,29,.88))}
+.painel-texto{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.6rem}
+.painel h3{font-size:clamp(1.6rem,2.6vw,2.6rem);white-space:nowrap}
+.painel .det{margin-top:.6rem;color:#C9D0DA;max-width:38ch;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.painel.ativo .det{opacity:1;transform:none;transition-delay:.25s}
+.painel .det span{display:inline-block;border:1px solid rgba(228,232,238,.28);padding:.15rem .6rem;border-radius:2px;margin:.4rem .3rem 0 0;font-size:.88rem}
+
+/* conferidor */
+.conferir{padding-block:clamp(90px,9vw,140px);background:var(--painel)}
+.conferir-grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:5vw;align-items:center}
+.conferir-foto{aspect-ratio:4/5;border-radius:2px}
+.form-conf{margin-top:2.2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.form-conf label{flex-basis:100%;color:var(--tinta-2);font-size:.92rem}
+.form-conf input{flex:1;min-width:220px;min-height:56px;background:var(--fundo);border:1px solid var(--linha);border-radius:3px;color:var(--tinta);font:inherit;font-size:1.25rem;padding:0 1rem;font-variant-numeric:tabular-nums}
+.form-conf input:focus{outline:2px solid var(--acento);outline-offset:2px}
+.resultado{margin-top:1.8rem;min-height:120px;display:flex;align-items:center;gap:1.6rem}
+.carimbo{flex:none;width:118px;height:118px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;text-align:center;font-family:var(--fonte-titulo);font-size:1rem;line-height:1.05;text-transform:uppercase;transform:rotate(-12deg);opacity:0;padding:.6rem}
+.carimbo.nao{color:#E0837A}
+.carimbo.sim{color:var(--acento)}
+.resultado p{color:var(--tinta-2);max-width:36ch}
+.regras{list-style:none;margin:2.4rem 0 0;padding:0;border-top:1px solid var(--linha)}
+.regras li{padding:.95rem 0;border-bottom:1px solid var(--linha);display:flex;gap:1rem}
+.regras li::before{content:"";flex:none;width:14px;height:1px;background:var(--acento);margin-top:.8em}
+
+/* passos */
+.passos{padding-block:clamp(120px,13vw,220px) clamp(80px,8vw,120px)}
+.trilha{position:relative;margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}
+.fio{position:absolute;left:0;right:0;top:0;height:1px;background:var(--linha)}
+.fio i{position:absolute;inset:0;background:var(--acento);transform-origin:left;transform:scaleX(1)}
+.passo{padding-top:2rem;transition:opacity .6s}
+.passo .n{font-family:var(--fonte-titulo);font-size:1.1rem;color:var(--acento)}
+.passo h3{font-size:clamp(1.4rem,2vw,1.9rem);margin:.6rem 0 1.2rem}
+.passo .moldura{aspect-ratio:4/3;border-radius:2px}
+.passo:nth-child(3) .moldura{aspect-ratio:3/4}
+.passo:nth-child(4) .moldura{aspect-ratio:1/1}
+.passo p{color:var(--tinta-2);margin-top:1rem;max-width:30ch}
+
+/* o que levar */
+.levar{padding-block:clamp(90px,9vw,140px)}
+.levar-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:3rem}
+.objeto{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;margin:0}
+.objeto:nth-child(even){margin-top:12vh}
+.objeto img{width:100%;height:100%;object-fit:cover}
+.objeto figcaption{position:absolute;left:1.1rem;bottom:1rem;font-family:var(--fonte-titulo);font-size:clamp(1.3rem,2vw,2rem);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.objeto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,12,16,.7));pointer-events:none}
+.objeto figcaption{z-index:2}
+.persiana{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column}
+.persiana i{flex:1;background:var(--fundo);transform-origin:top}
+
+/* mosaico */
+.cidade{padding-block:clamp(120px,12vw,200px);overflow:hidden}
+.cidade-cab{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;margin-bottom:4rem}
+.mosaico{grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:300px 300px;--mosaico-gap:10px}
+.mosaico figure{border-radius:2px}
+.mosaico figure:nth-child(1){grid-row:1/3}
+.mosaico figure:nth-child(4){grid-column:2/4}
+.mosaico figcaption{position:absolute;left:.9rem;bottom:.7rem;font-size:.85rem;color:#D4DAE2;z-index:2}
+
+/* escritório */
+.escritorio{padding-bottom:clamp(100px,10vw,160px)}
+.larga{position:relative;aspect-ratio:21/9;border-radius:2px}
+.larga::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,29,.85),rgba(18,22,29,.1) 60%)}
+.larga-texto{position:absolute;z-index:2;left:max(20px,4vw);bottom:3vw;max-width:520px}
+.larga-texto p{color:#C9D0DA;margin-top:1rem}
+.larga-texto .acoes{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap}
+.legenda-foto{color:var(--tinta-2);font-size:.82rem;margin-top:.7rem}
+
+/* perguntas */
+.perguntas{padding-block:clamp(80px,8vw,130px);border-top:1px solid var(--linha)}
+.perg-grade{display:grid;grid-template-columns:1fr 1.5fr;gap:5vw}
+.perg-foto{aspect-ratio:3/4;margin-top:2.4rem;max-width:300px;border-radius:2px}
+.pergunta{border-bottom:1px solid var(--linha)}
+.pergunta summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.5rem 0;font-family:var(--fonte-titulo);font-size:clamp(1.2rem,1.8vw,1.6rem)}
+.pergunta summary::-webkit-details-marker{display:none}
+.pergunta summary::after{content:"+";font-family:var(--fonte-texto);color:var(--tinta-2);transition:transform .5s}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resp{overflow:hidden}
+.pergunta .resp p{padding-bottom:1.5rem;color:var(--tinta-2);max-width:52ch}
+
+/* contato */
+.contato{position:relative;min-height:92vh;display:grid;align-items:end;overflow:hidden}
+.contato .fundo-foto{position:absolute;inset:0}
+.contato .fundo-foto img{width:100%;height:100%;object-fit:cover}
+.contato .fundo-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,29,.35),rgba(18,22,29,.92))}
+.contato-texto{position:relative;z-index:2;padding-block:12vh 10vh}
+.contato h2{font-size:clamp(2.8rem,7vw,7rem);line-height:1;max-width:11ch}
+.contato .acoes{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;align-items:center}
+.contato .botao.grande{min-height:64px;padding:0 2rem;font-size:1.1rem}
+
+/* rodapé */
+footer{padding-block:5rem 7rem;border-top:1px solid var(--linha);color:var(--tinta-2);font-size:.9rem}
+.rod-nome{font-family:var(--fonte-titulo);color:var(--tinta);margin-bottom:3rem}
+.rod-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem}
+.rod-grade strong{color:var(--tinta);font-weight:500;display:block;margin-bottom:.4rem}
+.legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--linha);font-size:.82rem;line-height:1.6}
+
+.wa-fixo{display:none}
+
+@media (max-width:860px){
+  .nav ul{display:none}
+  [data-nav] .botao{display:none}
+  .hero{padding-top:150px;min-height:auto}
+  .hero h1 .mascara > span{white-space:normal}
+  .previa{font-size:.72rem}
+  .hero-topo{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.3rem,10vw,3.4rem)}
+  .hero-topo{display:contents}
+  .hero h1{order:1}
+  .cidade-caixa{order:2}
+  .hero-foto{order:3;justify-self:stretch;width:100%;aspect-ratio:16/10;margin:1.2rem 0 1.6rem}
+  .hero-base{order:4}
+  .sanfona{flex-direction:column;height:auto}
+  .painel{flex:none;height:110px}
+  .painel.ativo{flex:none;height:420px}
+  .painel h3{white-space:normal}
+  .painel:not(.ativo) .det{display:none}
+  .painel-texto{padding:1.2rem}
+  .mosaico figure:nth-child(4){grid-column:1/3}
+  .conferir-grade,.cidade-cab,.perg-grade,.rod-grade{grid-template-columns:1fr}
+  .conferir-foto{aspect-ratio:16/10}
+  .trilha{grid-template-columns:1fr;gap:3rem}
+  .levar-grade{grid-template-columns:1fr 1fr}
+  .objeto:nth-child(even){margin-top:6vh}
+  .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px 180px}
+  .mosaico figure:nth-child(1){grid-row:auto;grid-column:1/3}
+  .larga{aspect-ratio:4/5}
+  .larga::after{background:linear-gradient(180deg,rgba(18,22,29,.1),rgba(18,22,29,.9) 70%)}
+  .perg-foto{display:none}
+  .wa-fixo{display:flex;position:fixed;right:16px;bottom:16px;z-index:70;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia de site feita pela AlgUp Digital para Moraes Advogado. Textos e fotos para aprovação.</div>
+
+<header data-nav>
+  <div class="wrap nav">
+    <a class="marca" href="#topo">Advocacia Moraes</a>
+    <ul>
+      <li><a href="#atuacao" data-rolar>Atuação</a></li>
+      <li><a href="#conferir" data-rolar>Conferir número</a></li>
+      <li><a href="#escritorio" data-rolar>Escritório</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <!-- confirmar: número do WhatsApp oficial da empresa (o do anúncio). Os links wa.me estão sem número. -->
+    <a class="botao" href="https://wa.me/?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Advocacia%20Moraes." target="_blank" rel="noopener"><span class="bola"></span>WhatsApp oficial</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero wrap">
+    <div class="hero-topo">
+      <h1 class="sobe"><span class="mascara"><span>Advocacia para</span></span><span class="mascara"><span>empresas e pessoas,</span></span><span class="mascara"><span>aqui em</span></span></h1>
+      <div class="hero-foto persianado">
+        <img src="img/assinatura.webp" alt="Mãos assinando um documento sobre a mesa" fetchpriority="high">
+      </div>
+    </div>
+    <div class="cidade-caixa">
+      <h2 class="cidade-gigante" data-encaixar data-texto-foto style="--foto:url(img/cidade.webp)" aria-label="Guarulhos">Guarulhos</h2>
+    </div>
+    <div class="hero-base">
+      <p>Atendimento no Jardim São João e por mensagem, sempre pelo número oficial do escritório.</p>
+      <div class="acoes">
+        <a class="botao magnetico" href="https://wa.me/?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Advocacia%20Moraes." target="_blank" rel="noopener"><span class="bola"></span>Falar pelo WhatsApp</a>
+        <a class="botao vazado" href="#conferir">Conferir um número</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="atuacao wrap" id="atuacao">
+    <div class="atuacao-cab">
+      <h2 class="titulo-sec sobe"><span class="mascara"><span>Onde atuamos</span></span></h2>
+      <p class="apoio">Toque em cada área para ver o que entra nela.</p>
+    </div>
+    <div class="sanfona" role="list">
+      <button class="painel ativo" role="listitem" aria-expanded="true">
+        <img src="img/empresas.webp" alt="Fachada de prédio comercial com janelas em grade" loading="lazy">
+        <div class="painel-texto"><h3>Empresas</h3>
+          <div class="det">O dia a dia jurídico do seu negócio.<br><span>Marcas e patentes</span><span>Recuperação de crédito</span><span>Tributos</span><span>Execuções fiscais</span></div></div>
+      </button>
+      <button class="painel" role="listitem" aria-expanded="false">
+        <img src="img/trabalho.webp" alt="Galpão de armazém com prateleiras e equipe" loading="lazy">
+        <div class="painel-texto"><h3>Trabalho</h3><div class="det">Relações de trabalho, do contrato ao encerramento.</div></div>
+      </button>
+      <button class="painel" role="listitem" aria-expanded="false">
+        <img src="img/familia.webp" alt="Família caminhando de mãos dadas por uma estrada" loading="lazy">
+        <div class="painel-texto"><h3>Família</h3><div class="det">Divórcio, guarda, pensão e partilha.</div></div>
+      </button>
+      <button class="painel" role="listitem" aria-expanded="false">
+        <img src="img/criminal.webp" alt="Estrada à noite com postes acesos na neblina" loading="lazy">
+        <div class="painel-texto"><h3>Criminal</h3><div class="det">Acompanhamento em inquérito e processo.<!-- confirmar escopo --></div></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="conferir" id="conferir">
+    <div class="wrap conferir-grade">
+      <div class="moldura conferir-foto"><img src="img/conferir.webp" alt="Notebook e caderno sobre mesa escura" loading="lazy"></div>
+      <div>
+        <h2 class="titulo-sec sobe"><span class="mascara"><span>Recebeu mensagem</span></span><span class="mascara"><span>em nosso nome?</span></span></h2>
+        <p class="apoio">Golpistas usam o nome de advogados para pedir dinheiro. Antes de responder, confira o número aqui.</p>
+        <form class="form-conf" id="form-conf" novalidate>
+          <label for="numero">Número que falou com você</label>
+          <input id="numero" type="tel" inputmode="tel" placeholder="(11) 9 0000-0000" autocomplete="off">
+          <button class="botao" type="submit">Conferir</button>
+        </form>
+        <div class="resultado" aria-live="polite">
+          <div class="carimbo" id="carimbo"></div>
+          <p id="msg-conf">O resultado aparece aqui.</p>
+        </div>
+        <ul class="regras">
+          <li>O escritório não pede pagamento por WhatsApp de número desconhecido.</li>
+          <li>Na dúvida, não pague nada e fale pelo botão deste site.</li>
+          <li>Um número só: o que está nesta página.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="passos wrap" id="como">
+    <h2 class="titulo-sec sobe"><span class="mascara"><span>Como começa</span></span></h2>
+    <div class="trilha">
+      <div class="fio"><i></i></div>
+      <div class="passo">
+        <span class="n num">1</span><h3>Você manda mensagem</h3>
+        <div class="moldura"><img src="img/passo-1.webp" alt="Xícara de café e bloco de notas sobre a mesa" loading="lazy"></div>
+        <p>Pelo WhatsApp oficial, contando o caso em poucas linhas.</p>
+      </div>
+      <div class="passo">
+        <span class="n num">2</span><h3>Primeira conversa</h3>
+        <div class="moldura"><img src="img/passo-2.webp" alt="Caneta assinando uma folha branca" loading="lazy"></div>
+        <p>No escritório, com os documentos em mãos.<!-- confirmar se também por vídeo --></p>
+      </div>
+      <div class="passo">
+        <span class="n num">3</span><h3>Caminho definido</h3>
+        <div class="moldura"><img src="img/passo-3.webp" alt="Mesa de reunião vazia com cadeiras" loading="lazy"></div>
+        <p>Você sai sabendo os próximos passos e os prazos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="levar wrap">
+    <h2 class="titulo-sec sobe"><span class="mascara"><span>Para a primeira conversa</span></span></h2>
+    <p class="apoio">Separe o que tiver. O que faltar, a gente pede depois.</p>
+    <div class="levar-grade">
+      <figure class="objeto persianado"><img src="img/levar-documentos.webp" alt="Pilha de pastas e documentos" loading="lazy"><figcaption>Documentos</figcaption></figure>
+      <figure class="objeto persianado"><img src="img/levar-contratos.webp" alt="Fichários de contratos empilhados" loading="lazy"><figcaption>Contratos</figcaption></figure>
+      <figure class="objeto persianado"><img src="img/levar-notificacoes.webp" alt="Maço de papéis amarrados" loading="lazy"><figcaption>Notificações</figcaption></figure>
+      <figure class="objeto persianado"><img src="img/levar-perguntas.webp" alt="Caneta-tinteiro sobre papel branco" loading="lazy"><figcaption>Perguntas</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cidade wrap">
+    <div class="cidade-cab">
+      <h2 class="titulo-sec sobe"><span class="mascara"><span>Guarulhos,</span></span><span class="mascara"><span>de perto</span></span></h2>
+      <p class="apoio">Para quem trabalha, empreende e mora na cidade.</p>
+    </div>
+    <div class="mosaico" data-mosaico>
+      <figure class="moldura" data-velocidade="-5"><img src="img/entardecer.webp" alt="Prédios de Guarulhos ao entardecer" loading="lazy"><figcaption>Guarulhos ao entardecer</figcaption></figure>
+      <figure class="moldura" data-velocidade="7"><img src="img/concreto.webp" alt="Parede de concreto com pilares" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="-9"><img src="img/luz.webp" alt="Luz de janela desenhando sombras no piso" loading="lazy"></figure>
+      <figure class="moldura" data-velocidade="4"><img src="img/rua.webp" alt="Rua arborizada de Guarulhos" loading="lazy"><figcaption>Rua de Guarulhos</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="escritorio wrap" id="escritorio">
+    <div class="moldura larga">
+      <img src="img/escritorio.webp" alt="Corredor claro de escritório com portas de vidro" loading="lazy">
+      <div class="larga-texto">
+        <h2 class="titulo-sec">O escritório</h2>
+        <!-- confirmar: endereço veio do site antigo; horário não existe em nenhum lugar -->
+        <p>Av. Florianópolis, 379, Jardim São João, Guarulhos.<br>Horário: a confirmar.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.google.com/maps/search/?api=1&query=Av.+Florian%C3%B3polis+379+Jardim+S%C3%A3o+Jo%C3%A3o+Guarulhos" target="_blank" rel="noopener">Ver como chegar</a>
+        </div>
+      </div>
+    </div>
+    <p class="legenda-foto">Foto ilustrativa. Entra a foto real do escritório.</p>
+  </section>
+
+  <section class="perguntas wrap">
+    <div class="perg-grade">
+      <div>
+        <h2 class="titulo-sec sobe"><span class="mascara"><span>Perguntas</span></span></h2>
+        <div class="moldura perg-foto"><img src="img/passo-2.webp" alt="" loading="lazy"></div>
+      </div>
+      <div>
+        <details class="pergunta"><summary>Como começo?</summary><div class="resp"><p>Mande uma mensagem pelo WhatsApp oficial contando o caso em poucas linhas. A resposta vem do mesmo número.</p></div></details>
+        <details class="pergunta"><summary>Como sei que é mesmo o escritório?</summary><div class="resp"><p>Só vale o número publicado neste site. Use o conferidor acima antes de responder qualquer mensagem.</p></div></details>
+        <details class="pergunta"><summary>Atende por vídeo?</summary><div class="resp"><p>A confirmar com o escritório.<!-- confirmar --></p></div></details>
+        <details class="pergunta"><summary>O que levo na primeira conversa?</summary><div class="resp"><p>Documentos pessoais ou da empresa, contratos e qualquer notificação recebida.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="fundo-foto"><img src="img/noite.webp" alt="Rua iluminada por postes em noite de neblina" loading="lazy"></div>
+    <div class="wrap contato-texto">
+      <h2 class="sobe"><span class="mascara"><span>Um número.</span></span><span class="mascara"><span>Um escritório.</span></span></h2>
+      <div class="acoes">
+        <a class="botao grande magnetico" href="https://wa.me/?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Advocacia%20Moraes." target="_blank" rel="noopener"><span class="bola"></span>Falar pelo WhatsApp</a>
+        <!-- confirmar: telefone fixo -->
+        <a class="botao vazado" href="#contato">Ligar para o escritório</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod-nome" data-encaixar>Advocacia Moraes</div>
+    <div class="rod-grade">
+      <div><strong>Dr. Moraes</strong><span class="sigla">OAB</span>/<span class="sigla">SP</span> nº a confirmar<br>Registro da sociedade: a confirmar</div>
+      <div><strong>Endereço</strong>Av. Florianópolis, 379<br>Jardim São João, Guarulhos/<span class="sigla">SP</span></div>
+      <div><strong>Atendimento</strong>WhatsApp oficial: a confirmar<br>Horário: a confirmar</div>
+    </div>
+    <div class="legal">
+      Este site tem caráter meramente informativo (Provimento 205/2021 do <span class="sigla">CFOAB</span>). O escritório não solicita pagamentos por WhatsApp de números desconhecidos. <a href="#">Política de privacidade</a>.<br>
+      Fotos: Pexels; Guarulhos por Humanoo (domínio público), FernandoSantos (CC BY-SA 3.0) e Boris Karpuk (CC BY-SA 3.0), via Wikimedia Commons.
+    </div>
+  </div>
+</footer>
+
+<a class="botao wa-fixo" href="https://wa.me/?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Advocacia%20Moraes." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><span class="bola"></span>WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+(() => {
+  const qs = (s, r = document) => [...r.querySelectorAll(s)];
+  const estatico = document.documentElement.classList.contains('is-estatico') || !window.gsap;
+  const toque = matchMedia('(hover: none)').matches;
+
+  // Acordeão horizontal (funciona também no estático)
+  const paineis = qs('.painel');
+  const abrir = p => paineis.forEach(x => { const on = x === p; x.classList.toggle('ativo', on); x.setAttribute('aria-expanded', on); });
+  paineis.forEach(p => { p.addEventListener('click', () => abrir(p)); p.addEventListener('focus', () => abrir(p));
+    if (!toque) p.addEventListener('mouseenter', () => abrir(p)); });
+
+  // Conferidor de número
+  const OFICIAIS = []; // confirmar: números oficiais do escritório, só dígitos com DDD (ex.: '11XXXXXXXXX')
+  const carimbo = document.getElementById('carimbo'), msg = document.getElementById('msg-conf'), campo = document.getElementById('numero');
+  campo.addEventListener('input', () => { let d = campo.value.replace(/\D/g, '').slice(0, 11);
+    campo.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2,3)} ${d.slice(3,7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d; });
+  document.getElementById('form-conf').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = campo.value.replace(/\D/g, '').replace(/^55/, '');
+    if (d.length < 10) { msg.textContent = 'Digite o número completo, com DDD.'; carimbo.style.opacity = 0; return; }
+    const ok = OFICIAIS.includes(d);
+    carimbo.className = 'carimbo ' + (ok ? 'sim' : 'nao');
+    carimbo.textContent = ok ? 'Confere' : 'Não confere';
+    msg.textContent = ok ? 'Este é o número oficial do escritório. Pode seguir a conversa.'
+                         : 'Este número não é do escritório. Não pague nada e fale com a gente pelo botão abaixo.';
+    if (window.gsap && !estatico) gsap.fromTo(carimbo, { opacity: 0, scale: 1.8, rotate: -30 }, { opacity: 1, scale: 1, rotate: -12, duration: .5, ease: 'power4.in' });
+    else carimbo.style.opacity = 1;
+  });
+
+  // Perguntas com altura animada
+  qs('details.pergunta').forEach(d => {
+    const s = d.querySelector('summary'), r = d.querySelector('.resp');
+    s.addEventListener('click', e => {
+      if (estatico) return;
+      e.preventDefault();
+      if (d.open) gsap.to(r, { height: 0, duration: .5, ease: 'power3.inOut', onComplete: () => { d.open = false; r.style.height = ''; } });
+      else { d.open = true; gsap.fromTo(r, { height: 0 }, { height: r.scrollHeight, duration: .7, ease: 'expo.out', onComplete: () => r.style.height = '' }); }
+    });
+  });
+
+  // nav ganha fundo depois do hero
+  const nav = document.querySelector('[data-nav]'), previa = document.querySelector('.previa');
+  const ajustaNav = () => { const f = scrollY > 40; nav.classList.toggle('fundo', f); nav.style.top = f ? '0px' : previa.offsetHeight + 'px'; };
+  ajustaNav(); addEventListener('scroll', ajustaNav, { passive: true }); addEventListener('resize', ajustaNav);
+
+  if (estatico) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const EASE = 'expo.out';
+
+  // Títulos sobem de dentro da máscara
+  qs('.sobe').forEach((t, i) => {
+    const linhas = qs('.mascara > span', t);
+    const noHero = !!t.closest('.hero');
+    gsap.fromTo(linhas, { yPercent: 110 }, { yPercent: 0, duration: 1.3, ease: EASE, stagger: .1, delay: noHero ? .15 : 0,
+      scrollTrigger: noHero ? null : { trigger: t, start: 'top 85%', once: true } });
+  });
+  // GUARULHOS sobe junto
+  gsap.fromTo('.cidade-gigante', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.5, ease: EASE, delay: .45 });
+
+  // Persiana: a foto chega em tiras horizontais que recolhem
+  qs('.persianado').forEach(box => {
+    const p = document.createElement('div'); p.className = 'persiana'; p.setAttribute('aria-hidden', 'true');
+    const n = box.classList.contains('hero-foto') ? 7 : 5;
+    p.innerHTML = '<i></i>'.repeat(n); box.appendChild(p);
+    const noHero = !!box.closest('.hero');
+    gsap.fromTo(p.children, { scaleY: 1 }, { scaleY: 0, duration: 1.1, ease: 'expo.inOut', stagger: .07, delay: noHero ? .5 : 0,
+      scrollTrigger: noHero ? null : { trigger: box, start: 'top 85%', once: true }, onComplete: () => p.remove() });
+    gsap.fromTo(box.querySelector('img'), { scale: 1.2 }, { scale: 1, duration: 1.8, ease: EASE, delay: noHero ? .5 : 0,
+      scrollTrigger: noHero ? null : { trigger: box, start: 'top 85%', once: true } });
+  });
+
+  // Painéis de atuação entram em escada
+  gsap.fromTo('.painel', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.inOut', stagger: .09,
+    scrollTrigger: { trigger: '.sanfona', start: 'top 80%', once: true } });
+
+  // Passos: o fio enche com a rolagem e o passo da vez acende
+  const passos = qs('.passo');
+  gsap.fromTo('.fio i', { scaleX: 0 }, { scaleX: 1, ease: 'none',
+    scrollTrigger: { trigger: '.trilha', start: 'top 75%', end: 'bottom 60%', scrub: true,
+      onUpdate: s => passos.forEach((p, i) => p.style.opacity = s.progress >= i / passos.length - .02 ? 1 : .35) } });
+  passos.forEach(p => p.style.opacity = .35);
+
+  // Foto do contato com zoom lento
+  gsap.fromTo('.contato .fundo-foto img', { scale: 1.15 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.contato', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.fromTo('.larga img', { scale: 1.12 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.larga', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // CTA magnético
+  if (!toque) qs('.magnetico').forEach(b => {
+    const xTo = gsap.quickTo(b, 'x', { duration: .6, ease: 'power3' }), yTo = gsap.quickTo(b, 'y', { duration: .6, ease: 'power3' });
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .4); });
+    b.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+  });
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+<!-- algup-cliques --><script>(function(){try{var h=location.hostname;if(h!=='guipaolii.github.io')return;var S=localStorage;if(/[?&]gui/.test(location.search))S.setItem('algup-gui','1');if(S.getItem('algup-gui'))return;var v=S.getItem('algup-v');if(!v){v=Math.random().toString(36).slice(2,12);S.setItem('algup-v',v);}var U='https://yssnfwkxbzdfiuvpakua.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc25md2t4YnpkZml1dnBha3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyOTA4MjcsImV4cCI6MjEwODg2NjgyN30.l4ermnoD-Od3BOk-Rp1ZynoxAf66Qbmj9jJlMw_SIPc',P='moraes-advogado-e47b00',t0=Date.now(),id=null;function f(fn,b){return fetch(U+fn,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});}f('registrar_visita',{p_slug:P,p_visitante:v,p_tela:innerWidth||0}).then(function(r){return r.json();}).then(function(x){id=x;}).catch(function(){});function fim(){if(id)f('tempo_visita',{p_id:id,p_segundos:Math.round((Date.now()-t0)/1000)}).catch(function(){});}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fim();});addEventListener('pagehide',fim);}catch(e){}})();</script><!-- /algup-cliques -->
+</body>
+</html>
