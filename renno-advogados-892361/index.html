@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rennó Advogados · Família e sucessões em Mogi Mirim e Santa Rita do Sapucaí</title>
+<meta name="description" content="Escritório fundado em 1996, com sedes em Mogi Mirim (SP) e Santa Rita do Sapucaí (MG). Família e sucessões, trabalhista, penal e cível.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Rennó Advogados">
+<meta property="og:description" content="Família e sucessões, dos dois lados da divisa. Mogi Mirim (SP) e Santa Rita do Sapucaí (MG).">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0F1419">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=switzer@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#0F1419; --sup:#151B21; --tinta:#E6E2DC; --tinta-2:#8B8F94; --linha:#27313A; --acento:#B87A4B;
+  --fonte-titulo:"Gambarino","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --fonte-texto:"Switzer","Helvetica Neue",Arial,sans-serif;
+  --grao:.06; --largura:1440px;
+  --d1:clamp(3.2rem,9vw,9.5rem); --d2:clamp(2.4rem,5.6vw,5.6rem); --d3:clamp(1.7rem,2.8vw,2.6rem);
+}
+body{font-variant-numeric:oldstyle-nums}
+figure{margin:0}
+.num,.tel{font-variant-numeric:tabular-nums lining-nums}
+.sigla{font-variant-caps:all-small-caps;letter-spacing:.02em}
+h1,h2,h3{letter-spacing:-.01em}
+.pequeno{font-size:.875rem;color:var(--tinta-2)}
+
+/* faixa da prévia */
+.faixa-previa{background:#0A0E12;color:var(--tinta-2);font-size:.8125rem;text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--linha)}
+
+/* nav */
+[data-nav]{display:flex;justify-content:center;pointer-events:none;top:46px;transition:transform .6s cubic-bezier(.16,1,.3,1),top .4s}
+[data-nav].nav-solida{top:12px}
+.nav-in{pointer-events:auto;display:flex;gap:.25rem;align-items:center;background:rgb(15 20 25 / .78);border:1px solid rgb(230 226 220 / .14);border-radius:4px;padding:.3rem;backdrop-filter:blur(6px)}
+.nav-in a{text-decoration:none;font-size:.875rem;padding:.55rem .8rem;border-radius:3px}
+.nav-in a:hover{background:rgb(230 226 220 / .08)}
+.nav-in .nav-zap{background:var(--tinta);color:var(--fundo)}
+.nav-in .nav-zap:hover{background:#fff}
+
+/* HERO · nome nas bordas */
+.hero{position:relative;height:calc(100svh - 38px);min-height:560px}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(10 14 18 / .55),rgb(10 14 18 / .25) 40%,rgb(10 14 18 / .7))}
+.canto{position:absolute;z-index:2;font-family:var(--fonte-titulo);font-size:clamp(1.6rem,3.6vw,3.6rem);line-height:1;color:var(--tinta)}
+.canto.tl{left:max(20px,3vw);top:max(20px,3vw)}
+.canto.tr{right:max(20px,3vw);top:max(20px,3vw);text-align:right}
+.canto.bl,.canto.br{bottom:max(20px,3vw);font-size:clamp(1.1rem,2vw,1.9rem)}
+.canto.bl{left:max(20px,3vw)} .canto.br{right:max(20px,3vw);text-align:right}
+.canto small{display:block;font-family:var(--fonte-texto);font-size:.8125rem;color:#c9c6c0;margin-top:.45rem}
+.hero-meio{position:absolute;z-index:2;left:max(20px,3vw);top:50%;transform:translateY(-46%);max-width:min(92vw,980px)}
+.hero h1{font-size:var(--d1);line-height:.92}
+.hero-pe{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin-top:2rem}
+.hero-pe p{color:#d4d0ca;max-width:30ch}
+.cta{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.4rem;background:var(--tinta);color:var(--fundo);text-decoration:none;font-weight:500;border-radius:3px}
+.cta:hover{background:#fff}
+.cta-fio{display:inline-flex;align-items:center;min-height:52px;padding:0 1.2rem;border:1px solid rgb(230 226 220 / .35);border-radius:3px;text-decoration:none}
+.cta-fio:hover{border-color:var(--tinta)}
+
+/* seções */
+section{position:relative}
+.sec-divisa{padding:clamp(110px,14vw,200px) 0 clamp(90px,10vw,150px)}
+.sec-familia{padding:clamp(96px,10vw,160px) 0 clamp(120px,12vw,220px);background:var(--sup)}
+.sec-areas{padding:clamp(96px,9vw,140px) 0}
+.sec-quem{padding:clamp(120px,13vw,240px) 0;background:var(--sup)}
+.sec-conversa{padding:clamp(100px,10vw,170px) 0}
+.sec-escritorio{padding:clamp(96px,9vw,140px) 0 clamp(120px,12vw,200px);background:var(--sup)}
+.sec-contato{padding:clamp(110px,12vw,200px) 0 clamp(90px,8vw,130px)}
+h2{font-size:var(--d2);line-height:.95}
+
+/* DIVISA (assinatura) */
+.divisa-topo{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem 6vw;align-items:end;margin-bottom:clamp(48px,6vw,90px)}
+.divisa-topo p{max-width:38ch;color:#cfcbc5}
+.faixa{--faixa-gap:14px;position:relative}
+.faixa figure{width:clamp(240px,30vw,470px);aspect-ratio:4/3;overflow:hidden;position:relative}
+.faixa figure img{width:100%;height:100%;object-fit:cover}
+.faixa.mg figure{width:clamp(260px,36vw,560px);aspect-ratio:16/10}
+.faixa figcaption{position:absolute;left:.8rem;bottom:.7rem;font-size:.8125rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+.uf{position:absolute;z-index:3;top:50%;transform:translateY(-50%);font-family:var(--fonte-titulo);font-size:clamp(3.2rem,7vw,6.5rem);color:var(--tinta);mix-blend-mode:difference;pointer-events:none}
+.faixa.sp .uf{left:max(20px,3vw)} .faixa.mg .uf{right:max(20px,3vw)}
+.linha-divisa{position:relative;height:1px;margin:clamp(26px,3.4vw,44px) max(20px,3vw);background:repeating-linear-gradient(90deg,var(--acento) 0 14px,transparent 14px 24px);transform-origin:left}
+.linha-divisa span{position:absolute;right:0;top:-1.9rem;font-size:.8125rem;color:var(--acento)}
+
+/* FAMÍLIA */
+.fam-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,110px);align-items:start}
+.fam-fotos{position:sticky;top:12vh;aspect-ratio:4/5;overflow:hidden}
+.fam-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fam-fotos img+img{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+.fam-fotos figcaption{position:absolute;left:1rem;bottom:1rem;z-index:3;font-size:.8125rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+.fam-lista{margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--linha)}
+.fam-lista details{border-bottom:1px solid var(--linha)}
+.fam-lista summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;min-height:48px;font-family:var(--fonte-titulo);font-size:var(--d3);line-height:1.05;transition:color .3s}
+.fam-lista summary::-webkit-details-marker{display:none}
+.fam-lista summary::after{content:"";flex:none;width:14px;height:14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fam-lista details[open] summary::after{transform:rotate(-135deg)}
+.fam-lista details:not([open]) summary{color:#b9b6b1}
+.fam-lista summary:hover{color:var(--tinta)}
+.fam-lista .resposta p{padding:0 0 1.4rem;color:#cfcbc5;max-width:44ch}
+.fam-lista details[open] summary{color:var(--tinta)}
+.fam-lista details[open]{border-bottom-color:var(--acento)}
+
+/* ÁREAS */
+.areas-grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,100px);align-items:end}
+.areas-foto{aspect-ratio:3/4}
+.indice{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem}
+.indice li{border-top:1px solid var(--linha)}
+.indice a{position:relative;display:flex;align-items:center;min-height:58px;text-decoration:none;font-size:1.0625rem}
+.indice a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--acento);transform:scaleX(0);transform-origin:right;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.indice a:hover::after,.indice a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* QUEM ATENDE */
+.quem-grade{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px)}
+.quem-fixo{position:sticky;top:14vh;align-self:start}
+.ano{font-family:var(--fonte-titulo);font-size:clamp(6rem,17vw,16rem);line-height:.9;color:var(--tinta)}
+.quem-fixo p{max-width:32ch;color:#cfcbc5;margin-top:1rem}
+.quem-foto{margin-top:2rem;aspect-ratio:16/10;max-width:520px}
+.pessoas{list-style:none;margin:0;padding:0}
+.pessoa{padding:clamp(40px,7vh,80px) 0;border-top:1px solid var(--linha);transition:opacity .6s}
+.pessoa h3{font-size:var(--d3);line-height:1.05}
+.pessoa p{margin-top:.8rem;color:#cfcbc5;max-width:40ch}
+.pessoa .papel{color:var(--acento);font-size:.875rem;margin-top:.6rem}
+.js-quem .pessoa{opacity:.32}
+.js-quem .pessoa.ativa{opacity:1}
+
+/* 1ª CONVERSA */
+.conversa-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:clamp(40px,5vw,72px)}
+.conversa-topo p{max-width:34ch;color:#cfcbc5}
+.objetos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.objeto:nth-child(2){margin-top:clamp(0px,6vw,90px)}
+.objeto:nth-child(3){margin-top:clamp(0px,2.5vw,36px)}
+.objeto .moldura{aspect-ratio:3/4;position:relative}
+.persiana{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;z-index:2}
+.persiana i{flex:1;background:var(--fundo);transform-origin:top}
+.palavra{font-family:var(--fonte-titulo);font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;margin-top:1rem;overflow:hidden}
+.palavra span{display:block}
+.objeto p{color:#cfcbc5;margin-top:.4rem;max-width:30ch}
+
+/* ESCRITÓRIO · mosaico próprio */
+.esc-topo{display:grid;grid-template-columns:1fr 1fr;gap:2rem 6vw;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.mosaico{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:clamp(10px,1.2vw,16px);align-items:start}
+.mosaico figure{margin:0;overflow:hidden}
+.mosaico .c1{aspect-ratio:4/5}
+.mosaico .c2{aspect-ratio:3/5;margin-top:clamp(40px,8vw,120px)}
+.mosaico .c3{aspect-ratio:1/1;margin-top:clamp(10px,3vw,40px)}
+.mosaico figure img{width:100%;height:100%;object-fit:cover}
+.perguntas{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:2rem 6vw}
+.pergunta{border-top:1px solid var(--linha)}
+.pergunta summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:64px;font-size:1.125rem;font-weight:500}
+.pergunta summary::after{content:"+";font-size:1.5rem;font-weight:400;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pergunta[open] summary::after{transform:rotate(45deg)}
+.pergunta .resposta p{padding-bottom:1.3rem;color:#cfcbc5;max-width:52ch}
+
+/* CONTATO · abas */
+.contato-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,100px);align-items:stretch}
+.abas{display:flex;gap:.4rem;margin:2rem 0 1.6rem;flex-wrap:wrap}
+.abas button{font:inherit;color:var(--tinta);background:none;border:1px solid var(--linha);border-radius:3px;min-height:48px;padding:0 1.1rem;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.abas button[aria-selected="true"]{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.painel{display:grid;gap:1rem}
+.painel[hidden]{display:none}
+.painel+.painel{margin-top:2.4rem}
+.js-abas .painel+.painel{margin-top:0}
+.painel h3{font-size:var(--d3)}
+.painel address{font-style:normal;color:#cfcbc5;max-width:34ch}
+.painel .botoes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
+.dados{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--linha);display:grid;gap:.3rem;color:#cfcbc5}
+.contato-fotos{position:relative;min-height:420px;overflow:hidden}
+.contato-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+.contato-fotos img.fora{clip-path:inset(0 0 0 100%)}
+.contato-fotos figcaption{position:absolute;left:1rem;bottom:1rem;z-index:2;font-size:.8125rem;color:#fff;text-shadow:0 1px 8px rgb(0 0 0 / .6)}
+
+/* RODAPÉ */
+footer{border-top:1px solid var(--linha);padding:clamp(70px,8vw,120px) 0 2.2rem;background:#0A0E12}
+.rod-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}
+.rod-grade>div:nth-child(1){grid-column:span 5}
+.rod-grade>div:nth-child(2){grid-column:span 4}
+.rod-grade>div:nth-child(3){grid-column:span 3}
+footer p{color:#b9b6b1;font-size:.9375rem}
+footer .nome-grande{font-family:var(--fonte-titulo);color:var(--tinta);margin-top:clamp(48px,6vw,90px)}
+.legal{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--linha);display:grid;gap:.5rem}
+.legal p{font-size:.8125rem;color:#9a9da1}
+.legal details summary{cursor:pointer;font-size:.8125rem;color:#c9c6c0;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.legal details p{margin-top:.4rem;max-width:70ch}
+
+.zap-fixo{display:none}
+
+@media (max-width:900px){
+  .divisa-topo,.fam-grade,.areas-grade,.quem-grade,.esc-topo,.perguntas,.contato-grade{grid-template-columns:1fr}
+  .fam-fotos{position:relative;top:0;aspect-ratio:4/3}
+  .quem-fixo{position:relative;top:0}
+  .areas-foto{aspect-ratio:16/10;order:2}
+  .rod-grade>div{grid-column:1/-1 !important}
+  .contato-fotos{min-height:300px}
+}
+@media (max-width:640px){
+  [data-nav]{display:none}
+  .hero{height:calc(100svh - 60px)}
+  .zap-fixo.oculto{opacity:0;pointer-events:none;transform:translateY(12px)}
+  .zap-fixo{transition:opacity .4s,transform .4s;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.2rem;border-radius:3px;background:var(--tinta);color:var(--fundo);text-decoration:none;font-weight:500;box-shadow:0 6px 24px rgb(0 0 0 / .4)}
+  .canto.tl,.canto.tr{font-size:1.5rem}
+  .canto.bl,.canto.br{font-size:1rem;max-width:44vw}
+  .canto.br small,.canto.bl small{display:none}
+  .hero h1{font-size:14vw}
+  .hero-meio{transform:translateY(-52%)}
+  .hero-pe .cta-fio{display:none}
+  .indice{grid-template-columns:1fr}
+  .objetos{grid-template-columns:1fr 1fr}
+  .objeto:nth-child(2){margin-top:40px}
+  .objeto:nth-child(3){grid-column:1/-1;margin-top:0}
+  .objeto:nth-child(3) .moldura{aspect-ratio:16/10}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .mosaico .c3{grid-column:1/-1;aspect-ratio:16/10;margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Rennó Advogados.</div>
+
+<header data-nav>
+  <nav class="nav-in" aria-label="Menu">
+    <a href="#atuacao" data-rolar>Atuação</a>
+    <a href="#escritorio" data-rolar>Escritório</a>
+    <a href="#contato" data-rolar>Contato</a>
+    <a class="nav-zap" href="https://wa.me/5519981754551?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Renn%C3%B3%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO · esqueleto C: o nome nos 4 cantos -->
+  <section class="hero" data-hero>
+    <div class="hero-foto" data-encolher><img src="img/hero-santarita.webp" alt="Telhados de Santa Rita do Sapucaí com a serra do Sul de Minas ao fundo" fetchpriority="high"></div>
+    <div class="canto tl">Rennó</div>
+    <div class="canto tr">Advogados</div>
+    <div class="canto bl">Mogi Mirim, SP<small>Av. Brasil, 1201</small></div>
+    <div class="canto br">Santa Rita do Sapucaí, MG<small>Al. José Cleto Duarte, 45</small></div>
+    <div class="hero-meio">
+      <h1 data-linhas>Família<br>e sucessões,<br>dos dois lados<br>da divisa.</h1>
+      <div class="hero-pe">
+        <a class="cta" href="https://wa.me/5519981754551?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Renn%C3%B3%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" data-magnetico>Falar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- A DIVISA · momento-assinatura: duas faixas em sentidos opostos -->
+  <section class="sec-divisa" id="escritorio" aria-label="As duas sedes">
+    <div class="wrap divisa-topo">
+      <h2 data-linhas>Duas sedes,<br>uma de cada lado.</h2>
+      <p>Fundado em 1996 por Rogério Rennó, com sede em Mogi Mirim e em Santa Rita do Sapucaí, no Sul de Minas.</p>
+    </div>
+    <div class="faixa sp" data-faixa-fotos="-22">
+      <span class="uf sigla" aria-hidden="true">SP</span>
+      <div class="faixa-trilho">
+        <figure><img src="img/mm-matriz.webp" alt="Igreja Matriz de São José, no centro de Mogi Mirim" loading="lazy"></figure>
+        <figure><img src="img/mm-praca.webp" alt="Praça São José, em Mogi Mirim" loading="lazy"></figure>
+        <figure><img src="img/mm-matriz-praca.webp" alt="A Matriz vista entre as árvores da praça" loading="lazy"></figure>
+        <figure><img src="img/mm-rodovia.webp" alt="Rodovia na saída de Mogi Mirim" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="linha-divisa" aria-hidden="true"><span>divisa SP / MG</span></div>
+    <div class="faixa mg" data-faixa-fotos="22">
+      <span class="uf sigla" aria-hidden="true">MG</span>
+      <div class="faixa-trilho">
+        <figure><img src="img/sr-rio.webp" alt="Rio Sapucaí atravessando Santa Rita do Sapucaí" loading="lazy"></figure>
+        <figure><img src="img/sr-telhados.webp" alt="Telhados de Santa Rita do Sapucaí vistos do alto" loading="lazy"></figure>
+        <figure><img src="img/sr-serra.webp" alt="Prédios de Santa Rita do Sapucaí diante da serra" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMÍLIA E SUCESSÕES · acordeão que troca a foto -->
+  <section class="sec-familia" id="atuacao">
+    <div class="wrap fam-grade">
+      <figure class="fam-fotos" data-revelar="baixo">
+        <img src="img/fam-estrada.webp" alt="Família de mãos dadas caminhando por uma estrada" loading="lazy">
+        <img src="img/fam-guarda.webp" alt="Mãe e filho de mãos dadas" loading="lazy">
+        <img src="img/fam-testamento.webp" alt="Caneta assinando um documento" loading="lazy">
+      </figure>
+      <div>
+        <h2 data-linhas>Família<br>e sucessões</h2>
+        <div class="fam-lista">
+          <details name="familia" data-foto="0" open><summary>Divórcio e partilha</summary><div class="resposta"><div><p>Consensual ou litigioso, com a divisão dos bens e o regime do casamento.</p></div></div></details>
+          <details name="familia" data-foto="1"><summary>Guarda e convivência</summary><div class="resposta"><div><p>Guarda, visitas e rotina dos filhos, pensadas a partir da criança.</p></div></div></details>
+          <details name="familia" data-foto="0"><summary>Pensão alimentícia</summary><div class="resposta"><div><p>Pedido, revisão, exoneração e cobrança de pensão em atraso.</p></div></div></details>
+          <details name="familia" data-foto="2"><summary>Inventário e testamento</summary><div class="resposta"><div><p>Do arrolamento à partilha, em cartório ou na Justiça.</p></div></div></details>
+          <details name="familia" data-foto="0"><summary>União estável</summary><div class="resposta"><div><p>Reconhecimento, dissolução e o que acontece com os bens do casal.</p></div></div></details>
+          <details name="familia" data-foto="2"><summary>Planejamento sucessório</summary><div class="resposta"><div><p>Doação, pacto antenupcial e testamento, feitos com calma e antecedência.</p></div></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTRAS ÁREAS -->
+  <section class="sec-areas">
+    <div class="wrap areas-grade">
+      <figure class="moldura parallax areas-foto" data-revelar="esquerda" data-parallax="7"><img src="img/esc-sala.webp" alt="Sala de trabalho com janelas amplas" loading="lazy"></figure>
+      <div>
+        <h2 data-linhas>Também<br>atuamos em</h2>
+        <ul class="indice">
+          <li><a href="#contato">Trabalhista</a></li>
+          <li><a href="#contato">Penal e Tribunal do Júri</a></li>
+          <li><a href="#contato">Cível e contratos</a></li>
+          <li><a href="#contato">Imobiliário</a></li>
+          <li><a href="#contato">Previdenciário</a></li>
+          <li><a href="#contato">Direito administrativo</a></li>
+          <li><a href="#contato">Recuperação de crédito</a></li>
+          <li><a href="#contato">Shopping centers e franquias</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM ATENDE -->
+  <section class="sec-quem" aria-label="Quem atende">
+    <div class="wrap quem-grade">
+      <div class="quem-fixo">
+        <div class="ano num">1996</div>
+        <p>O ano em que Rogério Rennó abriu o escritório.</p>
+        <figure class="moldura parallax quem-foto" data-revelar="baixo" data-parallax="6"><img src="img/mos-janela.webp" alt="Luz da tarde entrando pela janela de uma sala" loading="lazy"></figure>
+      </div>
+      <ul class="pessoas">
+        <li class="pessoa"><h3>Rogério Toledo Rennó</h3><p class="papel">Fundador</p><p>Formado pela <span class="sigla">UFRJ</span> em 1972. Atua na área penal, com experiência no Tribunal do Júri.</p></li><!-- confirmar OAB -->
+        <li class="pessoa"><h3>Antônio Portugal Rennó Neto</h3><p class="papel">Sócio</p><p>Contencioso cível e administrativo. Foi Procurador-Geral do Município de Santa Rita do Sapucaí.</p></li><!-- confirmar OAB -->
+        <li class="pessoa"><h3>João Esteves Rennó</h3><p class="papel">Sócio</p><p>Coordena a área trabalhista. Formado pela Faculdade de Direito do Sul de Minas em 2009.</p></li><!-- confirmar OAB -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRIMEIRA CONVERSA · persianas, 1 palavra por foto -->
+  <section class="sec-conversa">
+    <div class="wrap">
+      <div class="conversa-topo">
+        <h2 data-linhas>Para a primeira<br>conversa</h2>
+        <p>Traga o que tiver à mão; o resto a gente organiza junto.</p>
+      </div>
+      <div class="objetos">
+        <div class="objeto"><div class="moldura" data-persiana><img src="img/doc-pilha.webp" alt="Pilha de papéis antigos" loading="lazy"></div><div class="palavra"><span>Documentos</span></div><p>RG, CPF e comprovante de endereço.</p></div>
+        <div class="objeto"><div class="moldura" data-persiana><img src="img/doc-chave.webp" alt="Mão segurando a chave de uma porta" loading="lazy"></div><div class="palavra"><span>Certidões</span></div><p>Casamento, nascimento, óbito e escrituras dos imóveis.</p></div>
+        <div class="objeto"><div class="moldura" data-persiana><img src="img/doc-caneta.webp" alt="Caneta tinteiro sobre papel em branco" loading="lazy"></div><div class="palavra"><span>Perguntas</span></div><p>Anote o que você quer entender antes de decidir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O ESCRITÓRIO · mosaico + perguntas -->
+  <section class="sec-escritorio" aria-label="Perguntas">
+    <div class="wrap">
+      <div class="esc-topo">
+        <h2 data-linhas>Sem pressa<br>e sem juridiquês</h2>
+        <p class="pequeno" style="font-size:1rem;color:#cfcbc5;max-width:36ch">De segunda a sexta, das 9h às 17h, nas duas sedes.</p>
+      </div>
+      <div class="mosaico" data-meu-mosaico>
+        <figure class="c1" data-vel="-5"><img src="img/mos-ponte.webp" alt="Família atravessando uma ponte de madeira" loading="lazy"></figure>
+        <figure class="c2" data-vel="8"><img src="img/mos-cadeira.webp" alt="Cadeira branca junto à janela com cortina" loading="lazy"></figure>
+        <figure class="c3" data-vel="-2"><img src="img/mos-papeis.webp" alt="Pilha de documentos e óculos sobre a mesa" loading="lazy"></figure>
+      </div>
+      <div class="perguntas">
+        <h3 style="font-size:var(--d3)">Dúvidas comuns</h3>
+        <div>
+          <details class="pergunta"><summary>Divórcio precisa ir à Justiça?</summary><div class="resposta"><div><p>Com acordo, muitas vezes pode ser feito em cartório, sempre com advogado. Cada caso é avaliado na primeira conversa.</p></div></div></details>
+          <details class="pergunta"><summary>Inventário pode ser feito em cartório?</summary><div class="resposta"><div><p>Em muitos casos, sim, quando há acordo entre os herdeiros. Quando não há, o caminho é judicial.</p></div></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO · abas SP / MG -->
+  <section class="sec-contato" id="contato">
+    <div class="wrap contato-grade">
+      <div>
+        <h2 data-linhas>Escolha<br>a sede</h2>
+        <div class="abas" role="tablist" aria-label="Sedes" hidden>
+          <button role="tab" id="aba-sp" aria-controls="painel-sp" aria-selected="true">Mogi Mirim, SP</button>
+          <button role="tab" id="aba-mg" aria-controls="painel-mg" aria-selected="false" tabindex="-1">Santa Rita do Sapucaí, MG</button>
+        </div>
+        <div class="painel" id="painel-sp" role="tabpanel" aria-labelledby="aba-sp">
+          <h3>Mogi Mirim</h3>
+          <address>Av. Brasil, 1201, Centro<br>Mogi Mirim, SP, <span class="num">13800-026</span></address>
+          <p class="tel">Telefone <a href="tel:+551938042060">(19) 3804-2060</a></p>
+          <div class="botoes">
+            <a class="cta" href="https://wa.me/5519981754551?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Renn%C3%B3%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento%20em%20Mogi%20Mirim." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+            <a class="cta-fio" href="https://www.google.com/maps/search/?api=1&query=Av.%20Brasil%2C%201201%2C%20Centro%2C%20Mogi%20Mirim%20SP" target="_blank" rel="noopener">Ver como chegar</a>
+          </div>
+        </div>
+        <div class="painel" id="painel-mg" role="tabpanel" aria-labelledby="aba-mg">
+          <h3>Santa Rita do Sapucaí</h3>
+          <address>Alameda José Cleto Duarte, 45, sala 02, Centro<br>Santa Rita do Sapucaí, MG, <span class="num">37540-000</span></address>
+          <p class="tel">Telefone <a href="tel:+553534713270">(35) 3471-3270</a></p>
+          <div class="botoes">
+            <a class="cta" href="https://wa.me/5535998140441?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Renn%C3%B3%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento%20em%20Santa%20Rita%20do%20Sapuca%C3%AD." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+            <a class="cta-fio" href="https://www.google.com/maps/search/?api=1&query=Alameda%20Jos%C3%A9%20Cleto%20Duarte%2C%2045%2C%20Santa%20Rita%20do%20Sapuca%C3%AD%20MG" target="_blank" rel="noopener">Ver como chegar</a>
+          </div>
+        </div>
+        <div class="dados">
+          <p>Segunda a sexta, das 9h às 17h</p>
+          <p><a href="mailto:contato@rennoadvocacia.com.br">contato@rennoadvocacia.com.br</a></p>
+        </div>
+      </div>
+      <figure class="contato-fotos" data-revelar="direita">
+        <img data-sede="sp" src="img/mm-matriz.webp" alt="Centro de Mogi Mirim" loading="lazy">
+        <img data-sede="mg" class="fora" src="img/sr-telhados.webp" alt="Centro de Santa Rita do Sapucaí" loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod-grade">
+      <div><p>Rennó Advogados. Fundado em 1996.</p><p>Família e sucessões, trabalhista, penal, cível e administrativo.</p></div>
+      <div><p>Av. Brasil, 1201, Centro, Mogi Mirim, SP</p><p>Alameda José Cleto Duarte, 45, sala 02, Centro, Santa Rita do Sapucaí, MG</p></div>
+      <div><p class="tel">(19) 3804-2060<br>(35) 3471-3270</p><p>Segunda a sexta, 9h às 17h</p></div>
+    </div>
+    <div class="nome-grande" data-encaixar>Rennó Advogados</div>
+    <div class="legal">
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos. Na dúvida, ligue para o telefone fixo da sede.</p>
+      <details><summary>Política de privacidade</summary><p>Os dados enviados por WhatsApp, telefone ou e-mail são usados só para responder ao seu contato e não são compartilhados com terceiros.</p></details>
+      <p>Fotos: Wikimedia Commons (Diana Breitenbach, Blamed, Paulo Humberto, WOtP, Fronteira e GivFNZ; licenças CC BY-SA 3.0, CC BY 4.0 e CC0; cor alterada) e Pexels.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5519981754551?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Renn%C3%B3%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+/* Efeitos próprios do site Rennó (não fazem parte do kit). Tudo começa visível no HTML;
+   o JS só monta estados iniciais quando pode animar. */
+(() => {
+  const qs = (s, r = document) => [...r.querySelectorAll(s)];
+  const estatico = document.documentElement.classList.contains('is-estatico') || !window.gsap;
+
+  // Abas SP / MG (funcionam também no modo estático).
+  const tabs = qs('.abas [role=tab]'), lista = document.querySelector('.abas');
+  if (lista) {
+    lista.hidden = false; document.querySelector('.contato-grade').classList.add('js-abas');
+    const fotos = qs('.contato-fotos img');
+    const escolher = (b, foco) => {
+      tabs.forEach(t => { const on = t === b; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+      const sede = b.id.replace('aba-', '');
+      fotos.forEach(f => f.classList.toggle('fora', f.dataset.sede !== sede));
+      if (foco) b.focus();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => escolher(b));
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') escolher(tabs[(i + 1) % 2], true); });
+    });
+    escolher(tabs[0]);
+  }
+
+  // Acordeão de família: a foto troca com uma cortina diagonal.
+  const fam = qs('.fam-fotos img'); let atual = 0;
+  const trocar = n => {
+    if (n === atual || !fam[n]) return;
+    const nova = fam[n]; fam.forEach(f => f.style.zIndex = 0); fam[atual].style.zIndex = 1; nova.style.zIndex = 2;
+    if (estatico) { fam.forEach((f, i) => f.style.clipPath = i === n ? 'none' : ''); atual = n; return; }
+    gsap.fromTo(nova, { clipPath: 'polygon(0 0,0 0,0 100%,0 100%)' }, { clipPath: 'polygon(0 0,130% 0,100% 100%,0 100%)', duration: 1.1, ease: 'expo.inOut' });
+    gsap.fromTo(nova, { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'expo.out' });
+    atual = n;
+  };
+  qs('.fam-lista details').forEach(d => d.addEventListener('toggle', () => { if (d.open) trocar(Number(d.dataset.foto)); }));
+
+  const zap = document.querySelector('.zap-fixo'), heroEl = document.querySelector('.hero');
+  if (zap && heroEl && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => zap.classList.toggle('oculto', e.intersectionRatio > 0.35), { threshold: [0, .35, 1] }).observe(heroEl);
+
+  if (estatico) return;
+
+  // Linha da divisa que se desenha com a rolagem.
+  const ld = document.querySelector('.linha-divisa');
+  if (ld) gsap.fromTo(ld, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: ld, start: 'top 85%', end: 'top 40%', scrub: true } });
+
+  // Quem atende: o nome no centro da tela acende.
+  const grade = document.querySelector('.quem-grade'), pessoas = qs('.pessoa');
+  if (grade) { grade.classList.add('js-quem');
+    pessoas.forEach(p => ScrollTrigger.create({ trigger: p, start: 'top 62%', end: 'bottom 42%',
+      onToggle: s => { if (s.isActive) pessoas.forEach(x => x.classList.toggle('ativa', x === p)); } }));
+    pessoas[0].classList.add('ativa'); }
+
+  // Persianas horizontais + palavra que sobe (1 palavra por foto).
+  qs('[data-persiana]').forEach((box, k) => {
+    const cam = document.createElement('div'); cam.className = 'persiana'; cam.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 7; i++) cam.appendChild(document.createElement('i'));
+    box.appendChild(cam);
+    const img = box.querySelector('img'), pal = box.parentElement.querySelector('.palavra span');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 82%', once: true }, delay: k * 0.12, onComplete: () => cam.remove() });
+    tl.to(cam.children, { scaleY: 0, duration: 1.05, ease: 'expo.inOut', stagger: 0.06 })
+      .fromTo(img, { scale: 1.15 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0)
+      .fromTo(pal, { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out' }, 0.45);
+  });
+
+  // Mosaico próprio: abre do centro para fora e as colunas andam em velocidades diferentes.
+  qs('[data-meu-mosaico]').forEach(g => {
+    const f = qs('figure', g);
+    gsap.fromTo(f, { clipPath: 'inset(50% 50% 50% 50%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut',
+      stagger: { each: 0.12, from: 'center' }, scrollTrigger: { trigger: g, start: 'top 80%', once: true } });
+    f.forEach(x => { const v = Number(x.dataset.vel || 0);
+      gsap.fromTo(x, { yPercent: -v }, { yPercent: v, ease: 'none', scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo(x.querySelector('img'), { scale: 1.18 }, { scale: 1.02, ease: 'none', scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  });
+
+  // Ao voltar de outra aba, recalcula posições (evita travar).
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ScrollTrigger.refresh(); });
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+<!-- algup-cliques --><script>(function(){try{var h=location.hostname;if(h!=='guipaolii.github.io')return;var S=localStorage;if(/[?&]gui/.test(location.search))S.setItem('algup-gui','1');if(S.getItem('algup-gui'))return;var v=S.getItem('algup-v');if(!v){v=Math.random().toString(36).slice(2,12);S.setItem('algup-v',v);}var U='https://yssnfwkxbzdfiuvpakua.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc25md2t4YnpkZml1dnBha3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyOTA4MjcsImV4cCI6MjEwODg2NjgyN30.l4ermnoD-Od3BOk-Rp1ZynoxAf66Qbmj9jJlMw_SIPc',P='renno-advogados-892361',t0=Date.now(),id=null;function f(fn,b){return fetch(U+fn,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});}f('registrar_visita',{p_slug:P,p_visitante:v,p_tela:innerWidth||0}).then(function(r){return r.json();}).then(function(x){id=x;}).catch(function(){});function fim(){if(id)f('tempo_visita',{p_id:id,p_segundos:Math.round((Date.now()-t0)/1000)}).catch(function(){});}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fim();});addEventListener('pagehide',fim);}catch(e){}})();</script><!-- /algup-cliques -->
+</body>
+</html>
