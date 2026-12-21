@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tsukigima Dassisti Advogados · Advocacia previdenciária em Indaiatuba</title>
+<meta name="description" content="INSS, trabalho e cível em Indaiatuba, com a Dra. Ana Paula C. Sbizera Dassisti e o Dr. Murilo Tsukigima Dassisti.">
+<meta property="og:title" content="Tsukigima Dassisti Advogados · Indaiatuba">
+<meta property="og:description" content="Advocacia previdenciária, trabalhista e cível no Centro de Indaiatuba.">
+<meta property="og:image" content="img/avenida-anoitecer.webp">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rowan@300,400,600&f[]=synonym@400,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#1A1512; --fundo-2:#221B17; --tinta:#EAE3DA; --tinta-2:#A69A8C; --linha:#3A3029; --acento:#E8C22F;
+  --fonte-titulo:'Rowan', 'Iowan Old Style', Georgia, serif;
+  --fonte-texto:'Synonym', 'Avenir Next', 'Segoe UI', sans-serif;
+  --corpo:1.1875rem; --grao:.06; --largura:1480px;
+}
+body{font-variant-numeric:oldstyle-nums}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.sigla{font-variant-caps:all-small-caps;letter-spacing:.02em}
+
+/* faixa da prévia */
+.faixa-previa{background:var(--acento);color:#1A1512;font-size:.875rem;line-height:1.35;padding:8px max(20px,4vw);text-align:left}
+
+/* nav */
+.nav{color:var(--tinta)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
+.nav.nav-solida{background:rgba(26,21,18,.92);backdrop-filter:blur(6px)}
+.marca{font-family:var(--fonte-titulo);font-weight:600;font-size:1.25rem;text-decoration:none;letter-spacing:-.01em;line-height:1.05}
+.marca small{display:block;font-family:var(--fonte-texto);font-weight:400;font-size:.8rem;color:var(--tinta-2);letter-spacing:.01em}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:1rem}
+.botao{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:3px;text-decoration:none;font-weight:500;font-size:1.05rem;transition:background-color .3s,color .3s,transform .3s}
+.botao-cheio{background:var(--tinta);color:#1A1512}
+.botao-cheio:hover{background:var(--acento)}
+.botao-linha{border:1px solid var(--linha);color:var(--tinta)}
+.botao-linha:hover{border-color:var(--tinta)}
+.nav .botao{min-height:44px;padding:0 18px;font-size:.95rem}
+
+/* ===== tela dividida (esqueleto G) ===== */
+.dividida{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.painel{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--fundo-2)}
+.painel figure{position:absolute;inset:0;margin:0}
+.painel figure img{width:100%;height:100%;object-fit:cover}
+.painel figure:first-child{z-index:2}
+.painel .f-socios{background:radial-gradient(120% 80% at 50% 100%, #3a2f27 0%, #1A1512 70%)}
+.painel .f-socios img{object-fit:contain;object-position:50% 100%;height:88%;position:absolute;bottom:0;left:0}
+.painel .risco-fundo{position:absolute;left:8%;right:8%;top:34%;height:22%;opacity:.9}
+.painel figcaption{position:absolute;left:24px;bottom:20px;font-size:.85rem;color:var(--tinta);background:rgba(26,21,18,.7);padding:4px 10px;border-radius:2px}
+.coluna{padding:0 max(20px,4vw) 0 max(24px,4.5vw)}
+.bloco{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:120px;max-width:640px}
+.bloco-hero{justify-content:flex-end;padding-bottom:12vh}
+h1{font-weight:300;font-size:clamp(3.1rem,6.2vw,7.2rem);letter-spacing:-.025em;line-height:.98}
+h1 .grifo{position:relative;display:inline-block;font-weight:600}
+.risco{position:absolute;left:-2%;width:104%;bottom:-.08em;height:.32em;z-index:-1;overflow:visible;pointer-events:none}
+.risco path{fill:none;stroke:var(--acento);stroke-linecap:round}
+.hero-apoio{margin-top:34px;font-size:1.3rem;line-height:1.45;color:var(--tinta);max-width:30ch}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.bloco h2{font-weight:300;font-size:clamp(2.4rem,4.4vw,4.6rem);letter-spacing:-.02em;line-height:1}
+.bloco p{margin-top:22px;font-size:1.25rem;line-height:1.5;color:var(--tinta-2);max-width:34ch}
+.socio{border-top:1px solid var(--linha);padding:20px 0;display:grid;gap:4px}
+.socio:first-of-type{margin-top:36px}
+.socio strong{font-family:var(--fonte-titulo);font-weight:400;font-size:1.7rem;line-height:1.1}
+.socio span{color:var(--tinta-2)}
+.so-celular{display:none}
+
+/* ===== manifesto ===== */
+.manifesto{position:relative;min-height:120vh;display:grid;align-items:center;overflow:hidden}
+.manifesto video,.manifesto .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.manifesto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--fundo) 0%,rgba(26,21,18,.35) 30%,rgba(26,21,18,.35) 70%,var(--fundo) 100%)}
+.manifesto p{position:relative;z-index:2;font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(2rem,4.3vw,4.4rem);line-height:1.12;letter-spacing:-.015em;max-width:22ch;margin-left:auto;margin-right:8vw}
+.manifesto p b{font-weight:600}
+
+/* ===== atuação: abas + pilha ===== */
+.atuacao{padding:200px 0 160px}
+.atuacao-topo{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:end}
+.atuacao h2,.docs h2,.passos h2,.perguntas h2,.cidade h2{font-weight:300;font-size:clamp(2.6rem,5.2vw,5.4rem);letter-spacing:-.02em}
+.abas-lista{display:none;gap:8px;flex-wrap:wrap}
+.abas-on .abas-lista{display:flex}
+.aba{font:inherit;font-size:1.05rem;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--tinta);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.aba[aria-selected="true"]{background:var(--tinta);color:#1A1512;border-color:var(--tinta)}
+.aba:hover{border-color:var(--tinta)}
+.area{display:grid;grid-template-columns:5fr 7fr;gap:5vw;margin-top:72px;align-items:start}
+.abas-on .area:not(.ativa){display:none}
+.area + .area{margin-top:96px}
+.abas-on .area + .area{margin-top:72px}
+.pilha{position:relative;aspect-ratio:4/5;max-width:440px}
+.pilha figure{position:absolute;inset:0;margin:0;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.pilha figure img{width:100%;height:100%;object-fit:cover}
+.pilha figure:nth-child(1){transform:rotate(-5deg) translate(-6%,4%)}
+.pilha figure:nth-child(2){transform:rotate(3deg) translate(5%,-2%)}
+.pilha:hover figure:nth-child(1){transform:rotate(-9deg) translate(-16%,6%)}
+.pilha:hover figure:nth-child(2){transform:rotate(7deg) translate(15%,-4%)}
+.area h3{font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(1.8rem,2.6vw,2.6rem);margin-bottom:18px}
+.area ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.area li{padding:16px 0;border-bottom:1px solid var(--linha);font-size:1.2rem;display:flex;justify-content:space-between;gap:20px;transition:padding .4s cubic-bezier(.16,1,.3,1),color .3s}
+.area li:hover{padding-left:12px;color:#fff}
+
+/* ===== documentos (interativo) ===== */
+.docs{padding:160px 0;background:var(--fundo-2);border-block:1px solid var(--linha)}
+.docs-topo p{margin-top:18px;color:var(--tinta-2);font-size:1.2rem;max-width:40ch}
+.docs-escolha{display:none;flex-wrap:wrap;gap:8px;margin-top:40px}
+.docs-on .docs-escolha{display:flex}
+.docs-corpo{display:grid;grid-template-columns:5fr 7fr;gap:5vw;margin-top:48px;align-items:start}
+.docs-foto{aspect-ratio:4/5;border-radius:4px}
+.docs-lista{display:grid;gap:40px}
+.docs-on .docs-lista > section:not(.ativa){display:none}
+.docs-lista h3{font-family:var(--fonte-titulo);font-weight:600;font-size:1.9rem;margin-bottom:14px}
+.docs-on .docs-lista h3{display:none}
+.docs-lista ol{margin:0;padding:0;list-style:none;counter-reset:d}
+.docs-lista li{counter-increment:d;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linha);font-size:1.3rem}
+.docs-lista li::before{content:counter(d);font-family:var(--fonte-titulo);color:var(--tinta-2);font-size:1rem}
+.docs-lista li span{position:relative;justify-self:start}
+.docs-lista li span i{position:absolute;left:-6px;right:-6px;bottom:2px;height:.5em;background:var(--acento);opacity:.38;z-index:0;border-radius:2px;transform-origin:left center}
+.docs-lista li span em{position:relative;z-index:1;font-style:normal}
+.docs-nota{margin-top:24px;font-size:1rem;color:var(--tinta-2)}
+
+/* ===== expandir (avenida) ===== */
+.abrir{height:200vh;position:relative}
+.abrir-palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.abrir-foto{position:absolute;inset:0;margin:0}
+.abrir-foto img{width:100%;height:100%;object-fit:cover}
+.abrir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,21,18,.85),rgba(26,21,18,.1) 60%)}
+.abrir-texto{position:absolute;left:max(20px,4vw);bottom:9vh;z-index:2;max-width:22ch}
+.abrir-texto h2{font-weight:300;font-size:clamp(2.4rem,5vw,5.2rem);letter-spacing:-.02em;line-height:1}
+.abrir-texto p{margin-top:16px;font-size:1.2rem;color:var(--tinta)}
+
+/* ===== passos ===== */
+.passos{padding:200px 0 120px}
+.passos ol{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:3vw;align-items:start}
+.passos li:nth-child(2){margin-top:120px}
+.passos li:nth-child(3){margin-top:40px}
+.passos .moldura{border-radius:4px}
+.passos li:nth-child(1) .moldura{aspect-ratio:4/5}
+.passos li:nth-child(2) .moldura{aspect-ratio:1/1}
+.passos li:nth-child(3) .moldura{aspect-ratio:3/4}
+.passo-n{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:4.2rem;line-height:1;margin-top:22px;color:var(--acento)}
+.passos h3{font-family:var(--fonte-titulo);font-weight:600;font-size:1.7rem;margin-top:8px}
+.passos li p{margin-top:8px;color:var(--tinta-2);font-size:1.15rem;max-width:28ch}
+
+/* ===== mosaico (assinatura) ===== */
+.cidade{padding:120px 0 220px;overflow:hidden}
+.cidade-topo{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cidade-topo p{color:var(--tinta-2);font-size:1.15rem;max-width:30ch}
+.mosaico{grid-template-columns:repeat(4,1fr);--mosaico-gap:14px;margin-top:64px}
+.mosaico figure{border-radius:3px}
+.mosaico figure img{width:100%;height:100%;object-fit:cover}
+.mosaico .alto{grid-row:span 2;aspect-ratio:3/5}
+.mosaico .largo{grid-column:span 2;aspect-ratio:16/9}
+.mosaico .quad{aspect-ratio:1/1}
+.mosaico figcaption{position:absolute;left:10px;bottom:8px;font-size:.8rem;color:var(--tinta);background:rgba(26,21,18,.72);padding:3px 8px;border-radius:2px}
+
+/* ===== perguntas ===== */
+.perguntas{padding:160px 0;border-top:1px solid var(--linha)}
+.perguntas .wrap{display:grid;grid-template-columns:5fr 7fr;gap:5vw}
+.perguntas .moldura{aspect-ratio:4/5;border-radius:4px;margin-top:40px;max-width:380px}
+details.pergunta{border-bottom:1px solid var(--linha)}
+details.pergunta:first-of-type{border-top:1px solid var(--linha)}
+details.pergunta summary{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:26px 0;font-family:var(--fonte-titulo);font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.2}
+details.pergunta summary::after{content:"+";font-family:var(--fonte-texto);font-size:1.6rem;line-height:1;transition:transform .5s cubic-bezier(.16,1,.3,1);color:var(--acento)}
+details.pergunta[open] summary::after{transform:rotate(45deg)}
+details.pergunta .resposta p{padding-bottom:26px;color:var(--tinta-2);font-size:1.2rem;max-width:46ch}
+
+/* ===== contato ===== */
+.contato{position:relative;padding:180px 0;overflow:hidden}
+.contato > .moldura{position:absolute;inset:0}
+.contato > .moldura img{opacity:.35}
+.contato::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fundo) 25%,rgba(26,21,18,.5));z-index:1}
+.contato .wrap{position:relative;z-index:2}
+.contato h2{font-weight:300;font-size:clamp(2.8rem,6vw,6.4rem);letter-spacing:-.025em;max-width:12ch}
+.contato-grade{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:24px 6vw;margin-top:56px;font-size:1.2rem}
+.contato-grade dt{color:var(--tinta-2);font-size:.95rem;margin-bottom:6px}
+.contato-grade dd{margin:0}
+.contato-grade a{text-decoration:none;border-bottom:1px solid var(--linha)}
+.contato-grade a:hover{border-color:var(--acento)}
+.contato .hero-acoes{margin-top:48px}
+
+/* ===== rodapé ===== */
+.rodape{padding:80px 0 40px;border-top:1px solid var(--linha)}
+.rodape-nome{position:relative;font-family:var(--fonte-titulo);font-weight:300;letter-spacing:-.03em;color:var(--tinta)}
+.rodape-risco{display:block;width:38%;height:26px;margin-top:4px}
+.rodape-info{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;margin-top:48px;font-size:1rem;color:var(--tinta-2)}
+.rodape-info strong{display:block;color:var(--tinta);font-weight:500}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--linha);font-size:.9rem;color:var(--tinta-2);display:grid;gap:8px}
+.legal a{color:var(--tinta)}
+
+.zap-fixo{display:none}
+
+/* ===== celular ===== */
+@media (max-width: 900px){
+  .nav ul{display:none}
+  .dividida{grid-template-columns:1fr}
+  .painel{display:none}
+  .coluna{padding:0 20px}
+  .bloco{min-height:auto;padding-block:64px}
+  .bloco-hero{padding-top:110px;padding-bottom:56px}
+  h1{font-size:clamp(2.8rem,13.2vw,4.4rem)}
+  .so-celular{display:block;margin:0 0 30px;border-radius:4px;aspect-ratio:4/3}
+  .bloco-hero .so-celular{aspect-ratio:1/1;background:radial-gradient(120% 80% at 50% 100%, #3a2f27 0%, #1A1512 70%);margin-bottom:28px}
+  .bloco-hero .so-celular img{object-fit:contain;object-position:50% 100%}
+  .manifesto{min-height:90vh}
+  .manifesto p{margin:0 20px;font-size:clamp(1.8rem,8vw,2.6rem)}
+  .atuacao{padding:110px 0 90px}
+  .atuacao-topo,.area,.docs-corpo,.perguntas .wrap{grid-template-columns:1fr;gap:32px}
+  .pilha{max-width:78%;margin:10px auto 20px}
+  .docs{padding:100px 0}
+  .docs-foto{aspect-ratio:16/10}
+  .docs-lista li{font-size:1.15rem;grid-template-columns:34px 1fr}
+  .abrir{height:150vh}
+  .passos{padding:110px 0 60px}
+  .passos ol{grid-template-columns:1fr;gap:56px}
+  .passos li:nth-child(n){margin-top:0}
+  .cidade{padding:60px 0 120px}
+  .mosaico{grid-template-columns:1fr 1fr;--mosaico-gap:8px;grid-auto-flow:dense}
+  .mosaico .largo{grid-column:span 2}
+  .perguntas{padding:100px 0}
+  .perguntas .moldura{display:none}
+  .contato{padding:110px 0}
+  .contato-grade{grid-template-columns:1fr}
+  .rodape-info{grid-template-columns:1fr}
+  .zap-fixo{display:inline-flex;min-height:56px;padding:0 22px;border-radius:999px;background:var(--acento);color:#1A1512;font-weight:500;align-items:center;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .faixa-previa{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Tsukigima Dassisti Advogados.</div>
+
+<header class="nav" data-nav style="top:auto">
+  <div class="wrap">
+    <a class="marca" href="#topo">Tsukigima Dassisti<small>Advogados · Indaiatuba</small></a>
+    <ul>
+      <li><a href="#atuacao" data-rolar>Atuação</a></li>
+      <li><a href="#documentos" data-rolar>Documentos</a></li>
+      <li><a href="#contato" data-rolar>Contato</a></li>
+    </ul>
+    <a class="botao botao-cheio" href="https://wa.me/5519982274614?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- 1. Tela dividida: foto presa à esquerda, frases à direita -->
+<section class="dividida">
+  <div class="painel" aria-hidden="true">
+    <figure class="f-socios">
+      <svg class="risco risco-fundo" viewBox="0 0 600 60" preserveAspectRatio="none"><path pathLength="1" d="M10 40 C 120 22, 240 46, 360 28 S 540 30, 592 18" stroke-width="34" filter="url(#pincel)"/></svg>
+      <img src="img/socios.webp" alt="" fetchpriority="high">
+    </figure>
+    <figure><img src="img/carteira-trabalho.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/maos-trabalho.webp" alt="" loading="lazy"></figure>
+  </div>
+
+  <div class="coluna">
+    <div class="bloco bloco-hero" data-hero data-foto="0">
+      <figure class="so-celular moldura"><img src="img/socios.webp" alt="Dra. Ana Paula e Dr. Murilo, advogados do escritório"></figure>
+      <h1 data-linhas>Advocacia<br><span class="grifo">previdenciária<svg class="risco" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 26 C 120 12, 260 32, 380 18 S 560 24, 594 14" stroke-width="18" filter="url(#pincel)"/></svg></span><br>em Indaiatuba.</h1>
+      <p class="hero-apoio">INSS, trabalho e cível, com a Dra. Ana Paula e o Dr. Murilo.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-cheio" data-ima href="https://wa.me/5519982274614?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+        <a class="botao botao-linha num" href="tel:+551938944144">Ligar (19) 3894-4144</a>
+      </div>
+    </div>
+
+    <div class="bloco" data-foto="1">
+      <figure class="so-celular moldura"><img src="img/carteira-trabalho.webp" alt="Carteira de trabalho sobre a mesa" loading="lazy"></figure>
+      <h2 data-linhas>Quem atende</h2>
+      <div class="socio"><strong>Dra. Ana Paula C. Sbizera Dassisti</strong><span><span class="sigla">OAB</span>/<span class="sigla">SP</span> <span class="num">381.169</span></span></div>
+      <div class="socio"><strong>Dr. Murilo Tsukigima Dassisti</strong><span><span class="sigla">OAB</span>/<span class="sigla">SP</span> <span class="num">438.841</span></span></div>
+    </div>
+
+    <div class="bloco" data-foto="2">
+      <figure class="so-celular moldura"><img src="img/maos-trabalho.webp" alt="Mãos de quem trabalhou a vida inteira" loading="lazy"></figure>
+      <h2 data-linhas>Cada período conta.</h2>
+      <p>Antes de pedir ao <span class="sigla">INSS</span>, conferimos carteira, carnês e <span class="sigla">CNIS</span>, mês a mês.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 2. Manifesto que acende sobre vídeo -->
+<section class="manifesto" aria-label="Como trabalhamos">
+  <img class="poster" src="img/sombra-janela.webp" alt="" loading="lazy">
+  <video src="img/sombra-janela.mp4" poster="img/sombra-janela.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+  <p data-acende>Aposentadoria, auxílio e pensão são direitos de <b>quem trabalhou</b> e contribuiu. Explicamos o caminho com calma e acompanhamos o pedido até a resposta.</p>
+</section>
+
+<!-- 3. Atuação: abas + pilha de fotos -->
+<section class="atuacao" id="atuacao">
+  <div class="wrap" data-abas>
+    <div class="atuacao-topo">
+      <h2 data-linhas>Onde atuamos</h2>
+      <div class="abas-lista" role="tablist" aria-label="Áreas de atuação">
+        <button class="aba" role="tab" aria-selected="true" aria-controls="area-inss" id="aba-inss">INSS</button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="area-trabalho" id="aba-trabalho">Trabalho</button>
+        <button class="aba" role="tab" aria-selected="false" aria-controls="area-civel" id="aba-civel">Cível e consumidor</button>
+      </div>
+    </div>
+
+    <div class="area ativa" id="area-inss" role="tabpanel" aria-labelledby="aba-inss">
+      <div class="pilha">
+        <figure><img src="img/casal-rua.webp" alt="Casal de idosos caminhando na rua" loading="lazy"></figure>
+        <figure><img src="img/maos-descanso.webp" alt="Mãos em descanso" loading="lazy"></figure>
+        <figure><img src="img/casal-parque.webp" alt="Casal caminhando no parque" loading="lazy"></figure>
+      </div>
+      <div>
+        <h3>Previdenciário</h3>
+        <ul>
+          <li>Aposentadoria por idade, urbana e rural</li>
+          <li>Aposentadoria por tempo de contribuição</li>
+          <li>Aposentadoria especial, por insalubridade</li>
+          <li>Auxílio-doença e aposentadoria por invalidez</li>
+          <li>Auxílio-acidente</li>
+          <li><span><span class="sigla">BPC</span>/<span class="sigla">LOAS</span></span></li>
+          <li>Pensão por morte</li>
+          <li>Revisão de benefício</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="area" id="area-trabalho" role="tabpanel" aria-labelledby="aba-trabalho">
+      <div class="pilha">
+        <figure><img src="img/mao-bolso.webp" alt="Mão de trabalhador" loading="lazy"></figure>
+        <figure><img src="img/luz-parede.webp" alt="Luz da janela na parede" loading="lazy"></figure>
+        <figure><img src="img/carteira-trabalho.webp" alt="Carteira de trabalho" loading="lazy"></figure>
+      </div>
+      <div>
+        <h3>Trabalhista</h3>
+        <ul>
+          <li>Acidente de trabalho</li>
+          <li>Insalubridade e periculosidade</li>
+          <li>Horas extras</li>
+          <li>Rescisão do contrato</li>
+          <li>Danos morais</li>
+          <li>Consultoria preventiva</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="area" id="area-civel" role="tabpanel" aria-labelledby="aba-civel">
+      <div class="pilha">
+        <figure><img src="img/papeis-antigos.webp" alt="Pilha de papéis antigos" loading="lazy"></figure>
+        <figure><img src="img/varanda.webp" alt="Cadeira de balanço na varanda" loading="lazy"></figure>
+        <figure><img src="img/pastas.webp" alt="Pastas de documentos" loading="lazy"></figure>
+      </div>
+      <div>
+        <h3>Cível e consumidor</h3>
+        <ul>
+          <li>Danos morais</li>
+          <li>Contratos e cobranças</li>
+          <li>Inventários</li>
+          <li>Imobiliário</li>
+          <li>Direito do consumidor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. O que levar (interativo) -->
+<section class="docs" id="documentos">
+  <div class="wrap" data-docs>
+    <div class="docs-topo">
+      <h2 data-linhas>O que levar na<br>primeira conversa</h2>
+      <p>Escolha o seu caso. RG, CPF e comprovante de endereço valem para todos.</p>
+    </div>
+    <div class="docs-escolha" role="tablist" aria-label="Escolha o benefício">
+      <button class="aba" role="tab" aria-selected="true" data-alvo="d-idade">Aposentadoria por idade</button>
+      <button class="aba" role="tab" aria-selected="false" data-alvo="d-tempo">Tempo de contribuição</button>
+      <button class="aba" role="tab" aria-selected="false" data-alvo="d-especial">Aposentadoria especial</button>
+      <button class="aba" role="tab" aria-selected="false" data-alvo="d-doenca">Auxílio-doença</button>
+      <button class="aba" role="tab" aria-selected="false" data-alvo="d-loas"><span class="sigla">BPC</span>/<span class="sigla">LOAS</span></button>
+      <button class="aba" role="tab" aria-selected="false" data-alvo="d-pensao">Pensão por morte</button>
+    </div>
+    <div class="docs-corpo">
+      <figure class="moldura docs-foto"><img src="img/documentos-mesa.webp" alt="Documentos espalhados sobre a mesa" loading="lazy"></figure>
+      <div class="docs-lista">
+        <section id="d-idade" class="ativa"><ol>
+          <li><span><i></i><em>Todas as carteiras de trabalho</em></span></li>
+          <li><span><i></i><em>Carnês de autônomo</em></span></li>
+          <li><span><i></i><em>Extrato do <span class="sigla">CNIS</span> (Meu <span class="sigla">INSS</span>)</em></span></li>
+          <li><span><i></i><em>Provas de trabalho rural</em></span></li>
+        </ol></section>
+        <section id="d-tempo"><ol>
+          <li><span><i></i><em>Todas as carteiras de trabalho</em></span></li>
+          <li><span><i></i><em>Carnês e guias pagas</em></span></li>
+          <li><span><i></i><em>Extrato do <span class="sigla">CNIS</span></em></span></li>
+        </ol></section>
+        <section id="d-especial"><ol>
+          <li><span><i></i><em>Carteiras de trabalho</em></span></li>
+          <li><span><i></i><em><span class="sigla">PPP</span> de cada empresa</em></span></li>
+          <li><span><i></i><em>Laudos da empresa, se tiver</em></span></li>
+        </ol></section>
+        <section id="d-doenca"><ol>
+          <li><span><i></i><em>Laudos, exames e receitas</em></span></li>
+          <li><span><i></i><em>Atestado médico recente</em></span></li>
+          <li><span><i></i><em>Carta do <span class="sigla">INSS</span>, se foi negado</em></span></li>
+        </ol></section>
+        <section id="d-loas"><ol>
+          <li><span><i></i><em>CadÚnico atualizado</em></span></li>
+          <li><span><i></i><em>Documentos de todos da casa</em></span></li>
+          <li><span><i></i><em>Comprovantes de renda da família</em></span></li>
+        </ol></section>
+        <section id="d-pensao"><ol>
+          <li><span><i></i><em>Certidão de óbito</em></span></li>
+          <li><span><i></i><em>Prova do casamento ou união</em></span></li>
+          <li><span><i></i><em>Carteiras de quem faleceu</em></span></li>
+        </ol></section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Avenida que abre até a tela cheia -->
+<section class="abrir" data-abrir aria-label="Endereço">
+  <div class="abrir-palco">
+    <figure class="abrir-foto"><img src="img/avenida-anoitecer.webp" alt="Avenida Presidente Vargas, em Indaiatuba, ao anoitecer" loading="lazy"></figure>
+    <div class="abrir-texto">
+      <h2>Perto de casa,<br>no Centro.</h2>
+      <p>Rua Vinte e Quatro de Maio, <span class="num">1.487</span>, Indaiatuba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Passos -->
+<section class="passos">
+  <div class="wrap">
+    <h2 data-linhas>Como funciona</h2>
+    <ol>
+      <li><figure class="moldura parallax"><img src="img/casal-costas.webp" alt="Casal conversando enquanto caminha" loading="lazy"></figure><span class="passo-n num">1</span><h3>Conversa</h3><p>Pelo WhatsApp ou no escritório.</p></li>
+      <li><figure class="moldura parallax"><img src="img/pastas.webp" alt="Pastas de documentos" loading="lazy"></figure><span class="passo-n num">2</span><h3>Conferência</h3><p>Olhamos documentos e o <span class="sigla">CNIS</span>, período por período.</p></li>
+      <li><figure class="moldura parallax"><img src="img/papeis-antigos.webp" alt="Papéis organizados" loading="lazy"></figure><span class="passo-n num">3</span><h3>Pedido</h3><p>Pedido feito, avisamos cada andamento.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. Mosaico de Indaiatuba (assinatura) -->
+<section class="cidade" aria-label="Indaiatuba">
+  <div class="wrap">
+    <div class="cidade-topo">
+      <h2 data-linhas>Indaiatuba</h2>
+      <p>Do Centro ao Parque Ecológico.</p>
+    </div>
+    <div class="mosaico" data-mosaico>
+      <figure class="moldura alto" data-velocidade="-6"><img src="img/arvore-noite.webp" alt="Árvore iluminada à noite em Indaiatuba" loading="lazy" style="object-position:40% 50%"></figure>
+      <figure class="moldura largo" data-velocidade="4"><img src="img/cidade-noite.webp" alt="Indaiatuba vista do alto ao anoitecer" loading="lazy"><figcaption>Anoitecer em Indaiatuba</figcaption></figure>
+      <figure class="moldura alto" data-velocidade="-9"><img src="img/praca-amanhecer.webp" alt="Praça ao amanhecer" loading="lazy" style="object-position:30% 50%"></figure>
+      <figure class="moldura quad" data-velocidade="7"><img src="img/casarao-pau-preto.webp" alt="Casarão Pau-Preto, sede da Fundação Pró-Memória" loading="lazy"></figure>
+      <figure class="moldura quad" data-velocidade="3"><img src="img/varanda.webp" alt="Cadeira na varanda ao fim da tarde" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Perguntas -->
+<section class="perguntas">
+  <div class="wrap">
+    <div>
+      <h2 data-linhas>Perguntas</h2>
+      <figure class="moldura"><img src="img/maos-descanso.webp" alt="Mãos em descanso" loading="lazy"></figure>
+    </div>
+    <div>
+      <details class="pergunta"><summary><span>Preciso ir ao escritório?</span></summary><div class="resposta"><div><p>Não para começar. Conte o caso pelo WhatsApp e mande os documentos por foto.</p></div></div></details>
+      <details class="pergunta"><summary><span>O <span class="sigla">INSS</span> negou meu pedido. E agora?</span></summary><div class="resposta"><div><p>Traga a carta do <span class="sigla">INSS</span>. Ela diz o motivo, e a análise começa por ele.</p></div></div></details>
+      <details class="pergunta"><summary><span>O que é o <span class="sigla">CNIS</span>?</span></summary><div class="resposta"><div><p>O extrato dos seus vínculos e contribuições, no aplicativo Meu <span class="sigla">INSS</span>.</p></div></div></details>
+      <details class="pergunta"><summary><span>Vocês atendem causas de trabalho?</span></summary><div class="resposta"><div><p>Sim, e também em causas cíveis e de consumidor.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contato -->
+<section class="contato" id="contato">
+  <figure class="moldura"><img src="img/candelaria-telhados.webp" alt="" loading="lazy"></figure>
+  <div class="wrap">
+    <h2 data-linhas>Vamos conversar sobre o seu caso.</h2>
+    <dl class="contato-grade">
+      <div><dt>Endereço</dt><dd>Rua Vinte e Quatro de Maio, <span class="num">1.487</span><br>Centro, Indaiatuba</dd></div>
+      <div><dt>Telefones</dt><dd><a class="num" href="tel:+551938944144">(19) 3894-4144</a><br><a class="num" href="https://wa.me/5519982274614" target="_blank" rel="noopener">(19) 98227-4614</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:contato@tdassistiadvogados.com.br">contato@tdassistiadvogados.com.br</a></dd></div>
+    </dl>
+    <div class="hero-acoes">
+      <a class="botao botao-cheio" data-ima href="https://wa.me/5519982274614?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      <a class="botao botao-linha" href="https://www.google.com/maps/search/?api=1&query=Rua+Vinte+e+Quatro+de+Maio+1487+Centro+Indaiatuba+SP" target="_blank" rel="noopener">Ver como chegar</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-nome" data-encaixar>Tsukigima Dassisti</div>
+    <svg class="rodape-risco risco-solto" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 24 C 140 12, 280 30, 420 18 S 560 22, 594 16" stroke-width="16" filter="url(#pincel)" fill="none" stroke="#E8C22F" stroke-linecap="round"/></svg>
+    <div class="rodape-info">
+      <div><strong>Tsukigima Dassisti Advogados</strong>Rua Vinte e Quatro de Maio, 1.487, Centro<br>Indaiatuba, SP, CEP 13330-060</div>
+      <div><strong>Dra. Ana Paula C. Sbizera Dassisti</strong>OAB/SP 381.169<br><strong style="margin-top:10px">Dr. Murilo Tsukigima Dassisti</strong>OAB/SP 438.841</div>
+      <div><strong>Contato</strong>(19) 3894-4144<br>(19) 98227-4614<br>contato@tdassistiadvogados.com.br</div>
+    </div>
+    <div class="legal">
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      <p><a href="#topo">Política de privacidade</a> · © 2026 Tsukigima Dassisti Advogados</p>
+      <p>Fotos: Pexels; Indaiatuba no Wikimedia Commons por Elber R. Unquaker (CC0), Cassio Sampaio (CC BY-SA 3.0), Danilo Bertelli (CC BY 3.0), Diogo Marques (CC BY-SA 4.0), Samuel Kosoba (CC BY 3.0) e Gentil Gonçales Filho (CC BY-SA 3.0).</p>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5519982274614?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">WhatsApp</a>
+
+<!-- textura de pincel do risco amarelo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pincel" x="-5%" y="-60%" width="110%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+/* Efeitos próprios deste site. Interações (abas, seletor) funcionam sempre; animações só fora do modo estático. */
+(() => {
+  const qs = (s, r = document) => [...r.querySelectorAll(s)];
+  const estatico = /[?&]estatico\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anima = !estatico && window.gsap;
+  const EASE = 'expo.out';
+
+  /* Abas de atuação com pilha de fotos que se espalha */
+  const abas = document.querySelector('[data-abas]');
+  if (abas) {
+    abas.classList.add('abas-on');
+    const botoes = qs('[role=tab]', abas);
+    const abrir = (b) => {
+      botoes.forEach(x => x.setAttribute('aria-selected', x === b));
+      qs('.area', abas).forEach(a => a.classList.toggle('ativa', a.id === b.getAttribute('aria-controls')));
+      const area = document.getElementById(b.getAttribute('aria-controls'));
+      if (anima) {
+        gsap.fromTo(qs('.pilha figure', area), { y: 80, rotate: (i) => [-14, 10, -4][i], opacity: 0 },
+          { y: 0, rotate: (i) => [-5, 3, 0][i], opacity: 1, duration: 1.1, ease: EASE, stagger: .09, clearProps: 'transform' });
+        gsap.fromTo(qs('li', area), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: .9, ease: EASE, stagger: .04 });
+        ScrollTrigger.refresh();
+      }
+    };
+    botoes.forEach(b => b.addEventListener('click', () => abrir(b)));
+  }
+
+  /* Seletor "o que levar": a lista aparece e o risco amarelo grifa item por item */
+  const docs = document.querySelector('[data-docs]');
+  if (docs) {
+    docs.classList.add('docs-on');
+    const botoes = qs('[role=tab]', docs);
+    const grifar = (sec) => { if (!anima) return;
+      gsap.fromTo(qs('li', sec), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7, ease: EASE, stagger: .08 });
+      gsap.fromTo(qs('li i', sec), { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power3.inOut', stagger: .12, delay: .2 }); };
+    botoes.forEach(b => b.addEventListener('click', () => {
+      botoes.forEach(x => x.setAttribute('aria-selected', x === b));
+      qs('.docs-lista > section', docs).forEach(s => s.classList.toggle('ativa', s.id === b.dataset.alvo));
+      grifar(document.getElementById(b.dataset.alvo));
+    }));
+    if (anima) ScrollTrigger.create({ trigger: docs, start: 'top 60%', once: true, onEnter: () => grifar(docs.querySelector('.docs-lista .ativa')) });
+  }
+
+  if (!anima) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Risco de pincel que se pinta */
+  qs('.risco path, .risco-solto path').forEach((p, i) => {
+    gsap.set(p, { strokeDasharray: 1, strokeDashoffset: 1 });
+    const noHero = p.closest('[data-hero]') || p.closest('.painel');
+    gsap.to(p, { strokeDashoffset: 0, duration: 1.4, ease: 'power3.inOut', delay: noHero ? 1.1 : 0,
+      scrollTrigger: noHero ? null : { trigger: p.closest('svg'), start: 'top 90%', once: true } });
+  });
+
+  /* Tela dividida: a foto presa troca por uma cortina diagonal */
+  const painel = document.querySelector('.painel');
+  if (painel && matchMedia('(min-width: 901px)').matches) {
+    const figs = qs('figure', painel);
+    let atual = 0, z = 3;
+    const mostrar = (i) => { if (i === atual) return; atual = i;
+      const f = figs[i]; f.style.zIndex = ++z;
+      gsap.fromTo(f, { clipPath: 'polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)' },
+        { clipPath: 'polygon(0% -40%, 140% -40%, 100% 100%, 0% 100%)', duration: 1.15, ease: 'expo.inOut' });
+      gsap.fromTo(f.querySelector('img'), { scale: 1.18 }, { scale: 1, duration: 1.6, ease: EASE }); };
+    qs('[data-foto]').forEach(b => ScrollTrigger.create({ trigger: b, start: 'top 55%', end: 'bottom 55%',
+      onEnter: () => mostrar(+b.dataset.foto), onEnterBack: () => mostrar(+b.dataset.foto) }));
+  }
+
+  /* Manifesto: palavra por palavra acende com a rolagem */
+  qs('[data-acende]').forEach(p => {
+    const nos = [...p.childNodes]; p.textContent = '';
+    nos.forEach(n => {
+      const alvo = n.nodeType === 3 ? p : p.appendChild(document.createElement(n.nodeName));
+      n.textContent.split(/(\s+)/).forEach(t => { if (!t) return;
+        if (/^\s+$/.test(t)) alvo.append(t); else { const s = document.createElement('span'); s.className = 'pal'; s.textContent = t; alvo.append(s); } });
+    });
+    gsap.fromTo(qs('.pal', p), { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none',
+      scrollTrigger: { trigger: p, start: 'top 75%', end: 'bottom 40%', scrub: true } });
+  });
+
+  /* Avenida que abre até a tela cheia */
+  qs('[data-abrir]').forEach(sec => {
+    const foto = sec.querySelector('.abrir-foto'), txt = sec.querySelector('.abrir-texto');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true } });
+    tl.fromTo(foto, { clipPath: 'inset(22% 30% 22% 30% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', duration: 1 })
+      .fromTo(foto.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', duration: 1 }, 0)
+      .fromTo(txt, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: 'none' }, .65);
+  });
+
+  /* Fotos dos passos: parallax leve dentro da moldura */
+  qs('.passos .parallax img').forEach(img => gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  /* CTA magnético */
+  if (matchMedia('(hover: hover)').matches) qs('[data-ima]').forEach(b => {
+    const x = gsap.quickTo(b, 'x', { duration: .6, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: .6, ease: 'power3.out' });
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .25); y((e.clientY - r.top - r.height / 2) * .3); });
+    b.addEventListener('mouseleave', () => { x(0); y(0); });
+  });
+
+  /* vídeo só toca quando visível; volta ao estado certo quando a aba retorna */
+  const v = document.querySelector('.manifesto video');
+  if (v) { v.preload = 'auto'; new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ScrollTrigger.refresh(); });
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+<!-- algup-cliques --><script>(function(){try{var h=location.hostname;if(h!=='guipaolii.github.io')return;var S=localStorage;if(/[?&]gui/.test(location.search))S.setItem('algup-gui','1');if(S.getItem('algup-gui'))return;var v=S.getItem('algup-v');if(!v){v=Math.random().toString(36).slice(2,12);S.setItem('algup-v',v);}var U='https://yssnfwkxbzdfiuvpakua.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc25md2t4YnpkZml1dnBha3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyOTA4MjcsImV4cCI6MjEwODg2NjgyN30.l4ermnoD-Od3BOk-Rp1ZynoxAf66Qbmj9jJlMw_SIPc',P='tsukigima-dassisti-advogados-906d0d',t0=Date.now(),id=null;function f(fn,b){return fetch(U+fn,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});}f('registrar_visita',{p_slug:P,p_visitante:v,p_tela:innerWidth||0}).then(function(r){return r.json();}).then(function(x){id=x;}).catch(function(){});function fim(){if(id)f('tempo_visita',{p_id:id,p_segundos:Math.round((Date.now()-t0)/1000)}).catch(function(){});}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fim();});addEventListener('pagehide',fim);}catch(e){}})();</script><!-- /algup-cliques -->
+</body>
+</html>
