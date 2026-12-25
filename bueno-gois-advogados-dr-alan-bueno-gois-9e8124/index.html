@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bueno Góis Advogados · Advocacia trabalhista em São Bernardo do Campo</title>
+<meta name="description" content="Advocacia trabalhista, previdenciária, criminal e cível em São Bernardo do Campo. Atendimento direto com o Dr. Alan Bueno Góis.">
+<meta property="og:title" content="Bueno Góis Advogados · São Bernardo do Campo">
+<meta property="og:description" content="Advocacia trabalhista em São Bernardo do Campo. Prévia de site feita pela AlgUp Digital.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{
+  --fundo:#E9E6DF; --papel:#F3F1EC; --tinta:#1A1C1E; --tinta-2:#6F6D68; --linha:#CFCAC0; --grafite:#121314; --acento:#1A1C1E;
+  --fonte-titulo:"Anybody","Arial Narrow",Arial,sans-serif; --fonte-texto:"Source Serif 4",Georgia,serif;
+  --corpo:1.0625rem; --grao:.06; --largura:1440px;
+}
+body{font-variant-numeric:oldstyle-nums}
+h1,h2,h3{font-variation-settings:"wdth" 62;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:.92}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.02em}
+.rotulo{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-weight:500;font-size:.875rem;letter-spacing:.01em;color:var(--tinta-2)}
+.num{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-variant-numeric:tabular-nums}
+
+/* faixa da prévia */
+.faixa-previa{background:var(--tinta);color:#E9E6DF;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-size:.8125rem;text-align:center;padding:.55rem 1rem;position:relative;z-index:60}
+
+/* nav */
+[data-nav]{top:2.1rem;color:#E9E6DF}
+[data-nav].nav-solida{background:rgb(18 19 20 / .92);top:0;backdrop-filter:none}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1rem}
+.marca{font-family:var(--fonte-titulo);font-weight:800;font-variation-settings:"wdth" 70;font-size:1.35rem;text-decoration:none;text-transform:uppercase;letter-spacing:.01em}
+.marca small{font-weight:400;font-variation-settings:"wdth" 100;text-transform:none;font-size:.8rem;opacity:.7;margin-left:.4rem}
+.nav-links{display:flex;gap:1.6rem;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-size:.95rem}
+.nav-links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.75rem 1.25rem;border-radius:3px;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-weight:600;font-size:1rem;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1),background-color .3s}
+.btn-claro{background:#E9E6DF;color:var(--tinta)}
+.btn-claro:hover{background:#fff}
+.btn-escuro{background:var(--tinta);color:#E9E6DF}
+.btn-escuro:hover{background:#000}
+.btn:active{transform:scale(.97)}
+
+/* HERO */
+.hero{background:var(--grafite);color:#E9E6DF;padding-top:clamp(7rem,14vh,10rem);padding-bottom:clamp(3rem,7vh,5rem);overflow:hidden}
+.hero-grade{display:grid;grid-template-columns:1fr minmax(260px,34%);gap:clamp(1.5rem,4vw,4rem);align-items:end}
+.hero h1{font-size:clamp(3.3rem,10.6vw,11.2rem);font-variation-settings:"wdth" 58}
+.hero h1 .fino{font-weight:200;font-variation-settings:"wdth" 58}
+.hero-apoio{margin-top:2rem;max-width:34ch;font-size:clamp(1.05rem,1.4vw,1.25rem);color:#C9C6BF}
+.hero-acoes{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center}
+.hero-acoes .link{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;text-underline-offset:.3em}
+.retrato{position:relative;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.tira{border:1px solid #3A3C3F;border-radius:2px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:8px 0}
+.tira i{width:9px;height:9px;border-radius:50%;background:#E9E6DF;display:block}
+.retrato .moldura{aspect-ratio:4/5.2;border-radius:2px}
+.retrato figcaption{grid-column:2;margin-top:.7rem;font-size:.875rem;color:#A9A6A0;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100}
+
+/* seções */
+section{position:relative}
+.sec-titulo{font-size:clamp(2.3rem,5.6vw,5.4rem)}
+.intro{max-width:44ch;color:var(--tinta-2);margin-top:1.1rem}
+
+/* CARTÃO DE PONTO */
+.ponto{padding-block:clamp(6rem,12vw,11rem) clamp(5rem,9vw,8rem)}
+.ponto-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:clamp(1rem,2.4vw,1.8rem)}
+.cartao-cab{display:flex;justify-content:space-between;border-bottom:2px solid var(--tinta);padding-bottom:.7rem;margin-bottom:.4rem}
+.cartao ol{list-style:none;margin:0;padding:0}
+.cartao li{border-bottom:1px dashed var(--linha)}
+.cartao button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:64px;display:grid;grid-template-columns:5.2rem 1fr auto;align-items:center;gap:1rem;padding:.9rem .2rem}
+.cartao button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.hora{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-variant-numeric:tabular-nums;font-size:1.05rem;color:var(--tinta-2)}
+.sit{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 80;font-weight:700;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.1;text-transform:uppercase}
+.carimbo{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-weight:700;font-size:.72rem;letter-spacing:.06em;border:2px solid var(--tinta);padding:.25rem .45rem;border-radius:2px;transform:rotate(-8deg) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.cartao li.ativo .carimbo{opacity:1;transform:rotate(-8deg) scale(1)}
+.cartao li.ativo .hora{color:var(--tinta)}
+.cartao li:not(.ativo) .sit{color:#4A4B4D}
+.cartao button:hover .sit{color:var(--tinta)}
+.ponto-foto{position:sticky;top:12vh}
+.pf-molduras{position:relative;aspect-ratio:1/1;border-radius:3px;overflow:hidden;background:#cfcac0}
+.pf-molduras img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.pf-molduras img.ativa{opacity:1;transform:none}
+.pf-texto{margin-top:1.1rem;min-height:5.2em;font-size:1.125rem;max-width:38ch}
+.pf-texto p{display:none}
+.pf-texto p.ativa{display:block}
+.dica{margin-top:1rem;font-size:.95rem;color:var(--tinta-2)}
+
+/* COMPARADOR */
+.compara{background:var(--papel);padding-block:clamp(5rem,9vw,8rem);border-top:1px solid var(--linha)}
+.compara-grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.chave{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinta);border-radius:4px;padding:4px;position:relative;margin-bottom:1.6rem;max-width:100%}
+.chave button{all:unset;cursor:pointer;position:relative;z-index:1;padding:.75rem 1.1rem;min-height:48px;box-sizing:border-box;text-align:center;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 90;font-weight:700;font-size:1rem;transition:color .4s}
+.chave button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.chave .cursor{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--tinta);border-radius:2px;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.compara[data-modo="indireta"] .cursor{transform:translateX(100%)}
+.compara[data-modo="demissao"] .chave button[data-m="demissao"],.compara[data-modo="indireta"] .chave button[data-m="indireta"]{color:#E9E6DF}
+.direitos{list-style:none;margin:0;padding:0}
+.direitos li{display:grid;grid-template-columns:2.2rem 1fr;align-items:center;gap:.8rem;padding:1.05rem 0;border-bottom:1px solid var(--linha)}
+.direitos .d{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(1.3rem,2.4vw,2rem);text-transform:uppercase;line-height:1;position:relative;width:max-content;max-width:100%}
+.direitos .d::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:3px;background:var(--tinta);transform-origin:left;transform:scaleX(1);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.direitos .marca-d{width:1.8rem;height:1.8rem;border:2px solid var(--tinta);border-radius:50%;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800}
+.direitos .marca-d::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--tinta);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.compara[data-modo="demissao"] .d{color:var(--tinta-2)}
+.compara[data-modo="indireta"] .d::after{transform:scaleX(0)}
+.compara[data-modo="indireta"] .marca-d::before{transform:scale(1)}
+.nota{margin-top:1.2rem;font-size:.95rem;color:var(--tinta-2);max-width:52ch}
+.compara-foto{aspect-ratio:3/4;border-radius:3px;margin-top:2rem;max-width:360px}
+
+/* EXPANDIR */
+[data-expandir]{background:var(--grafite)}
+.expandir-foto img{object-position:50% 60%}
+.expandir-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgb(0 0 0 / .55))}
+.expandir-titulo{font-size:clamp(2.6rem,7.5vw,7.8rem);max-width:12ch}
+.expandir-legenda{position:absolute;right:max(20px,4vw);bottom:8vh;z-index:2;color:#E9E6DF;font-size:.875rem;max-width:22ch;text-align:right;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100}
+
+/* OUTRAS ÁREAS */
+.areas{padding-block:clamp(7rem,13vw,12rem) clamp(4rem,8vw,7rem)}
+.areas-grade{display:grid;grid-template-columns:1fr minmax(280px,38%);gap:clamp(2rem,6vw,6rem);margin-top:3rem}
+.areas-lista{list-style:none;margin:0;padding:0}
+.areas-lista li{padding:clamp(1.4rem,3vw,2.4rem) 0;border-top:1px solid var(--linha);cursor:pointer}
+.areas-lista li:last-child{border-bottom:1px solid var(--linha)}
+.areas-lista h3{font-size:clamp(2rem,5.4vw,5rem);font-variation-settings:"wdth" 55;transition:font-variation-settings .9s cubic-bezier(.16,1,.3,1),color .6s;color:#9C9891}
+.areas-lista li.ativa h3{font-variation-settings:"wdth" 118;color:var(--tinta)}
+.areas-lista p{margin-top:.6rem;color:var(--tinta-2);max-width:44ch}
+.areas-foto{position:sticky;top:14vh;aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#cfcac0}
+.areas-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+.areas-foto img.ativa{clip-path:inset(0 0 0 0)}
+
+/* ADVOGADO */
+.adv{padding-block:clamp(4rem,8vw,7rem) clamp(7rem,12vw,11rem)}
+.adv-grade{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(1.2rem,3vw,3rem);align-items:end}
+.adv-grade .grande{aspect-ratio:4/5;border-radius:3px}
+.adv-grade .pequena{aspect-ratio:4/5;border-radius:3px;margin-bottom:22%}
+.adv h2{font-size:clamp(2.4rem,5vw,4.8rem)}
+.adv-frase{font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.3;margin-top:1.5rem;max-width:22ch}
+.adv-dados{margin-top:1.6rem;color:var(--tinta-2);font-size:1rem}
+
+/* ATENDIMENTO */
+.atend{background:var(--grafite);color:#E9E6DF;padding-block:clamp(6rem,11vw,10rem)}
+.atend-grade{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:start;margin-top:3rem}
+.relogio{position:sticky;top:12vh;border:1px solid #3A3C3F;border-radius:4px;padding:1.4rem;background:#181a1c}
+.relogio-visor{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 70;font-weight:200;font-size:clamp(3.4rem,7vw,6rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fita{margin-top:1.2rem;background:#E9E6DF;color:var(--tinta);border-radius:2px;padding:.8rem 1rem;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-variant-numeric:tabular-nums;font-size:.95rem}
+.fita div{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed #BDB8AE;transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1)}
+.fita div:last-child{border:0}
+.fita div.pendente{opacity:.18;transform:translateX(-10px)}
+.passos{list-style:none;margin:0;padding:0}
+.passos li{display:grid;grid-template-columns:3.4rem 1fr;gap:1rem;padding:clamp(1.8rem,4vw,3.2rem) 0;border-top:1px solid #2E3033}
+.passos .n{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-weight:300;font-size:1.4rem;color:#8F8C86}
+.passos h3{font-size:clamp(1.7rem,3vw,2.6rem);font-variation-settings:"wdth" 70}
+.passos p{margin-top:.6rem;color:#B9B6AF;max-width:40ch}
+.atend-foto{aspect-ratio:16/10;border-radius:3px;margin-top:1.4rem}
+.levar{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:minmax(180px,.5fr) 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:center;border-top:1px solid #2E3033;padding-top:2.4rem}
+.levar .moldura{aspect-ratio:1;border-radius:3px}
+.levar h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-variation-settings:"wdth" 70}
+.levar ul{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.levar li{border:1px solid #4A4C4F;border-radius:2px;padding:.45rem .8rem;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-size:.95rem}
+
+/* GALERIA folha de contato */
+.galeria{padding-block:clamp(6rem,11vw,10rem) clamp(4rem,7vw,6rem);overflow:hidden}
+.folha{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.6vw,22px);margin-top:3rem;align-items:start}
+.folha figure{margin:0;background:var(--papel);padding:8px 8px 0;border:1px solid var(--linha);border-radius:2px;box-shadow:0 1px 0 rgb(0 0 0 / .04)}
+.folha .moldura{border-radius:1px}
+.folha figcaption{font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-size:.8rem;color:var(--tinta-2);padding:.45rem 0 .55rem}
+.f1{grid-column:1/6}.f1 .moldura{aspect-ratio:16/10}
+.f2{grid-column:6/9;margin-top:12%}.f2 .moldura{aspect-ratio:3/4}
+.f3{grid-column:9/13;margin-top:4%}.f3 .moldura{aspect-ratio:4/3}
+.f4{grid-column:2/5;margin-top:-6%}.f4 .moldura{aspect-ratio:4/5}
+.f5{grid-column:5/11}.f5 .moldura{aspect-ratio:21/9}
+
+/* DÚVIDAS */
+.duvidas{padding-block:clamp(4rem,8vw,7rem) clamp(6rem,11vw,10rem)}
+.duvidas-grade{display:grid;grid-template-columns:minmax(220px,.6fr) 1.4fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.duvidas .moldura{aspect-ratio:3/4;border-radius:3px;margin-top:2rem}
+details.pergunta{border-top:1px solid var(--linha)}
+details.pergunta:last-child{border-bottom:1px solid var(--linha)}
+details.pergunta summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.4rem 0;min-height:48px;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 85;font-weight:700;font-size:clamp(1.15rem,1.9vw,1.55rem);text-transform:uppercase;line-height:1.1}
+details.pergunta summary::after{content:"+";font-weight:300;font-size:1.8rem;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+details.pergunta[open] summary::after{transform:rotate(45deg)}
+details.pergunta .resposta p{padding-bottom:1.4rem;color:var(--tinta-2);max-width:56ch}
+
+/* CONTATO */
+.contato{background:var(--grafite);color:#E9E6DF;padding-block:clamp(6rem,11vw,10rem) 4rem}
+.contato-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+.contato h2{font-size:clamp(2.8rem,7vw,7rem)}
+.contato .moldura{aspect-ratio:4/5;border-radius:3px}
+.contato-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2rem;margin-top:2.6rem;font-size:1rem;color:#C9C6BF}
+.contato-dados b{display:block;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100;font-weight:600;color:#E9E6DF;font-size:.9rem;margin-bottom:.25rem}
+.contato-dados a{text-underline-offset:.25em}
+
+/* RODAPÉ fita */
+footer{background:var(--grafite);color:#A9A6A0;font-size:.875rem;padding-bottom:6rem}
+.rodape-fita{border-top:1px dashed #3A3C3F;padding-top:1.8rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;font-family:var(--fonte-titulo);font-variation-settings:"wdth" 100}
+.rodape-legal{margin-top:1.4rem;max-width:90ch;line-height:1.55}
+.rodape-legal p+p{margin-top:.5rem}
+
+.zap-fixo{display:none}
+
+/* CELULAR */
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav-in > .btn{display:none}
+  .hero-grade{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(3rem,19vw,7rem)}
+  .retrato{max-width:420px}
+  .ponto-grade,.compara-grade,.areas-grade,.atend-grade,.duvidas-grade,.contato-grade{grid-template-columns:1fr}
+  .ponto-foto{position:relative;top:0}
+  .pf-molduras{aspect-ratio:16/10}
+  [data-nav]{top:3.3rem}
+  .faixa-previa{font-size:.75rem}
+  .areas-foto{position:sticky;top:64px;aspect-ratio:16/9;z-index:2;order:-1}
+  .areas-grade{display:flex;flex-direction:column}
+  .relogio{position:relative;top:0}
+  .areas-lista h3{font-size:9.6vw}
+  .areas-lista li.ativa h3{font-variation-settings:"wdth" 100}
+  .adv-grade{grid-template-columns:1fr 1fr}
+  .adv-grade .texto{grid-column:1/-1;order:-1}
+  .adv-grade .pequena{margin-bottom:0}
+  .levar{grid-template-columns:1fr}
+  .levar .moldura{aspect-ratio:16/9}
+  .folha{grid-template-columns:repeat(6,1fr)}
+  .f1{grid-column:1/7}.f2{grid-column:1/4;margin-top:0}.f3{grid-column:4/7;margin-top:18%}.f4{grid-column:1/4;margin-top:0}.f5{grid-column:1/7}
+  .contato-dados{grid-template-columns:1fr}
+  .duvidas .moldura{aspect-ratio:16/9;margin-bottom:1rem}
+  .zap-fixo{display:inline-flex;box-shadow:0 6px 20px rgb(0 0 0 / .25)}
+  .cartao button{grid-template-columns:4.2rem 1fr auto;gap:.7rem}
+  .expandir-legenda{display:none}
+}
+@media (max-width:380px){ .chave button{padding:.7rem .6rem;font-size:.92rem} }
+</style>
+</head>
+<body>
+<div class="faixa-previa">Prévia de site feita pela AlgUp Digital para Bueno Góis Advogados.</div>
+
+<header data-nav>
+  <div class="wrap nav-in">
+    <a class="marca" href="#topo">Bueno Góis <small>Advogados</small></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#situacoes">Situações</a><a href="#advogado">O advogado</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-claro" href="https://wa.me/5511960856744?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20o%20escrit%C3%B3rio%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" data-hero>
+    <div class="wrap hero-grade">
+      <div>
+        <h1 data-linhas>Advocacia<br>trabalhista<br><span class="fino">em São Bernardo.</span></h1>
+        <p class="hero-apoio">Também <span class="sc">INSS</span>, criminal e cível. Atendimento direto com o Dr. Alan.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-claro" id="cta" href="https://wa.me/5511960856744?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20o%20escrit%C3%B3rio%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="link" href="tel:+551128975218">Ligar para o escritório</a>
+        </div>
+      </div>
+      <figure class="retrato" style="margin:0">
+        <div class="tira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="moldura" id="retrato"><img src="img/alan-mesa-pe.webp" alt="Dr. Alan Bueno Góis em pé, apoiado na mesa do escritório" fetchpriority="high" width="1080" height="1350"></div>
+        <figcaption>Rua Marechal Deodoro, 1594, sala 2</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ponto" id="situacoes">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Bata o ponto<br>na sua situação.</h2>
+      <p class="intro">Toque na situação que parece a sua.</p>
+      <div class="ponto-grade">
+        <div class="cartao" role="group" aria-label="Situações no trabalho">
+          <div class="cartao-cab"><span class="rotulo">Entrada</span><span class="rotulo">Cartão de ponto</span></div>
+          <ol>
+            <li class="ativo"><button data-i="0" aria-pressed="true"><span class="hora">08:00</span><span class="sit">Empurrado para pedir demissão</span><span class="carimbo">BATIDO</span></button></li>
+            <li><button data-i="1" aria-pressed="false"><span class="hora">--:--</span><span class="sit">Horas trabalhadas e nunca pagas</span><span class="carimbo">BATIDO</span></button></li>
+            <li><button data-i="2" aria-pressed="false"><span class="hora">--:--</span><span class="sit">Assédio com cara de "jeito do chefe"</span><span class="carimbo">BATIDO</span></button></li>
+            <li><button data-i="3" aria-pressed="false"><span class="hora">--:--</span><span class="sit">Trabalho sem registro na carteira</span><span class="carimbo">BATIDO</span></button></li>
+          </ol>
+        </div>
+        <div class="ponto-foto">
+          <div class="pf-molduras">
+            <img class="ativa" src="img/fabrica-corredor.webp" alt="Corredor vazio entre máquinas de uma fábrica" loading="lazy">
+            <img src="img/galpao.webp" alt="Galpão industrial iluminado com corredores largos" loading="lazy">
+            <img src="img/operario.webp" alt="Trabalhador de capacete caminhando de costas no pátio" loading="lazy">
+            <img src="img/maos-ferramenta.webp" alt="Mãos usando uma ferramenta elétrica" loading="lazy">
+          </div>
+          <div class="pf-texto" aria-live="polite">
+            <p class="ativa">Trocam a função, isolam, criam metas impossíveis. Isso tem nome na lei.</p>
+            <p>Jornada além do limite, banco de horas que nunca fecha. O tempo conta.</p>
+            <p>Humilhação na frente dos colegas. Não é "assim mesmo".</p>
+            <p>Horário fixo e ordem de chefe, mas como "PJ". Pode existir vínculo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compara" data-modo="demissao" id="compara">
+    <div class="wrap compara-grade">
+      <div>
+        <h2 class="sec-titulo" data-linhas>Pediu<br>ou foi<br>empurrado?</h2>
+        <p class="intro">Na saída, a diferença aparece nos direitos.</p>
+        <div class="moldura compara-foto"><img src="img/motor.webp" alt="Mãos de mecânico trabalhando num motor" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="chave" role="group" aria-label="Comparar formas de saída">
+          <span class="cursor" aria-hidden="true"></span>
+          <button data-m="demissao" aria-pressed="true">Pedir demissão</button>
+          <button data-m="indireta" aria-pressed="false">Rescisão indireta</button>
+        </div>
+        <ul class="direitos">
+          <li><span class="marca-d" aria-hidden="true"></span><span class="d">Aviso prévio pago</span></li>
+          <li><span class="marca-d" aria-hidden="true"></span><span class="d">Multa de 40% do FGTS</span></li>
+          <li><span class="marca-d" aria-hidden="true"></span><span class="d">Saque do FGTS</span></li>
+          <li><span class="marca-d" aria-hidden="true"></span><span class="d">Seguro-desemprego</span></li>
+        </ul>
+        <p class="nota" id="nota-compara">Quem pede demissão, em regra, não recebe estes quatro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-expandir>
+    <div class="expandir-foto moldura"><img src="img/anchieta-neblina.webp" alt="Rodovia Anchieta coberta de neblina no Riacho Grande, São Bernardo do Campo" loading="lazy"></div>
+    <h2 class="expandir-titulo">Quase todo direito tem prazo.</h2>
+    <p class="expandir-legenda">Rodovia Anchieta, Riacho Grande. São Bernardo do Campo.</p>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Além do<br>trabalho.</h2>
+      <div class="areas-grade">
+        <ul class="areas-lista">
+          <li class="ativa" data-a="0"><h3>Previdenciário</h3><p>Aposentadoria, auxílio negado ou cortado, <span class="sc">BPC</span> e pensão.</p></li>
+          <li data-a="1"><h3>Criminal</h3><p>Intimação, prisão em flagrante, audiência de custódia, júri.</p></li>
+          <li data-a="2"><h3>Cível e consumidor</h3><p>Contrato descumprido, cobrança indevida, aluguel, indenização.</p></li>
+        </ul>
+        <div class="areas-foto">
+          <img class="ativa" src="img/papeis-velhos.webp" alt="Pilha de papéis antigos amarrados" loading="lazy">
+          <img src="img/escada.webp" alt="Escadaria de concreto em luz dura" loading="lazy">
+          <img src="img/assinatura.webp" alt="Caneta assinando uma folha" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="adv" id="advogado">
+    <div class="wrap adv-grade">
+      <div class="moldura grande"><img src="img/alan-corredor.webp" alt="Dr. Alan Bueno Góis caminhando no corredor do escritório" loading="lazy"></div>
+      <div class="moldura pequena"><img src="img/alan-livro.webp" alt="Dr. Alan Bueno Góis segurando um livro, no escritório" loading="lazy"></div>
+      <div class="texto">
+        <p class="rotulo">O advogado</p>
+        <h2 data-linhas>Dr. Alan<br>Bueno Góis</h2>
+        <p class="adv-frase">Traduzir o direito para que cada decisão seja tomada com clareza.</p>
+        <p class="adv-dados">Mais de 10 anos de atuação em São Bernardo e no <span class="sc">ABC</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="atend" id="atendimento">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>Etapa<br>por etapa.</h2>
+      <div class="atend-grade">
+        <div class="relogio" aria-hidden="true">
+          <div class="relogio-visor" id="visor">08:00</div>
+          <div class="fita" id="fita">
+            <div><span>01</span><span>ESCUTA</span></div>
+            <div><span>02</span><span>ANÁLISE</span></div>
+            <div><span>03</span><span>PROVAS</span></div>
+            <div><span>04</span><span>CAMINHO</span></div>
+          </div>
+        </div>
+        <div>
+          <ol class="passos">
+            <li><span class="n">01</span><div><h3>Escuta</h3><p>O Dr. Alan ouve tudo, inclusive o que parece não importar.</p></div></li>
+            <li><span class="n">02</span><div><h3>Análise</h3><p>Seus documentos encontram a lei do seu caso.</p></div></li>
+            <li><span class="n">03</span><div><h3>Provas</h3><p>Você sabe o que guardar, e como.</p></div></li>
+            <li><span class="n">04</span><div><h3>Caminho</h3><p>Acordo ou via judicial, decidido com você.</p></div></li>
+          </ol>
+          <div class="levar">
+            <div class="moldura"><img src="img/pastas.webp" alt="Pastas de documentos empilhadas" loading="lazy"></div>
+            <div>
+              <h3>Para a primeira conversa</h3>
+              <ul><li>Carteira de trabalho</li><li>Holerites</li><li>Contrato e rescisão</li><li>Mensagens e e-mails</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="galeria" aria-label="São Bernardo e o trabalho">
+    <div class="wrap">
+      <h2 class="sec-titulo" data-linhas>São Bernardo,<br>do galpão à represa.</h2>
+      <div class="folha">
+        <figure class="f1" data-rot="-2.2"><div class="moldura"><img src="img/billings.webp" alt="Represa Billings em São Bernardo do Campo" loading="lazy"></div><figcaption>Represa Billings</figcaption></figure>
+        <figure class="f2" data-rot="1.8"><div class="moldura"><img src="img/estoque.webp" alt="Corredor de estoque com prateleiras altas" loading="lazy"></div><figcaption>Estoque</figcaption></figure>
+        <figure class="f3" data-rot="-1.4"><div class="moldura"><img src="img/riacho-grande.webp" alt="Rodovia Anchieta passando pelo Riacho Grande" loading="lazy"></div><figcaption>Riacho Grande</figcaption></figure>
+        <figure class="f4" data-rot="2.4"><div class="moldura"><img src="img/corredor-escuro.webp" alt="Dr. Alan no fim de um corredor escuro do escritório" loading="lazy"></div><figcaption>O escritório</figcaption></figure>
+        <figure class="f5" data-rot="-1"><div class="moldura"><img src="img/ponte-billings.webp" alt="Ponte sobre a Billings com fios de alta tensão" loading="lazy"></div><figcaption>Ponte da Billings</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas">
+    <div class="wrap duvidas-grade">
+      <div>
+        <h2 class="sec-titulo" data-linhas>Dúvidas<br>comuns.</h2>
+        <div class="moldura"><img src="img/luz-parede.webp" alt="Faixa de luz do sol numa parede de concreto" loading="lazy"></div>
+      </div>
+      <div>
+        <details class="pergunta"><summary>Preciso saber qual é a minha área?</summary><div class="resposta"><div><p>Não. Conte com suas palavras; o escritório identifica a área.</p></div></div></details>
+        <details class="pergunta"><summary>A primeira conversa me obriga a seguir?</summary><div class="resposta"><div><p>Não. Ela serve para entender a situação, sem obrigação de seguir.</p></div></div></details>
+        <details class="pergunta"><summary>Ainda estou empregado. Posso conversar?</summary><div class="resposta"><div><p>Pode. Entender cedo ajuda a guardar as provas certas.</p></div></div></details>
+        <details class="pergunta"><summary>Atendem fora de São Bernardo?</summary><div class="resposta"><div><p>Sim: <span class="sc">ABC</span> e Grande São Paulo, com horário agendado.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="wrap contato-grade">
+      <div>
+        <h2 data-linhas>Conte o que<br>está acontecendo.</h2>
+        <div class="hero-acoes">
+          <a class="btn btn-claro" href="https://wa.me/5511960856744?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20o%20escrit%C3%B3rio%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Marechal+Deodoro+1594+Sala+2+S%C3%A3o+Bernardo+do+Campo" target="_blank" rel="noopener">Ver como chegar</a>
+        </div>
+        <div class="contato-dados">
+          <p><b>Endereço</b>Rua Marechal Deodoro, 1594, sala 2<br>São Bernardo do Campo, SP</p>
+          <p><b>Horário</b>Segunda a sexta, com agendamento</p>
+          <p><b>Telefone</b><a href="tel:+551128975218">(11) 2897-5218</a></p>
+          <p><b>E-mail e Instagram</b><a href="mailto:dr.alan@buenogoisadvogado.com.br">dr.alan@buenogoisadvogado.com.br</a><br><a href="https://instagram.com/buenogoisadv" target="_blank" rel="noopener">@buenogoisadv</a></p>
+        </div>
+      </div>
+      <div class="moldura"><img src="img/alan-escrevendo.webp" alt="Dr. Alan Bueno Góis à mesa, lendo documentos" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-fita"><span>Bueno Góis Advogados</span><span>Dr. Alan Bueno Góis</span><span>São Bernardo do Campo, SP</span><a href="#">Política de privacidade</a></div>
+    <div class="rodape-legal">
+      <p>Este site tem caráter meramente informativo (Provimento 205/2021 do CFOAB).</p>
+      <p>O escritório não solicita pagamentos por WhatsApp de números desconhecidos.</p>
+      <p>Fotos: Dr. Alan e escritório (acervo do escritório); Pexels; Rodovia Anchieta, Billings e Riacho Grande por Erick Soares3, Wikimedia Commons (CC BY-SA).</p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-escuro zap-fixo" href="https://wa.me/5511960856744?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conversar%20com%20o%20escrit%C3%B3rio%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="efeitos.js"></script>
+<script>
+/* Efeitos próprios deste site (cartão de ponto, comparador, áreas que alargam, relógio que imprime, folha de contato). */
+(() => {
+  const qs = (s, r = document) => [...r.querySelectorAll(s)];
+  const estatico = document.documentElement.classList.contains('is-estatico');
+  const animar = !estatico && window.gsap && window.ScrollTrigger;
+  const agora = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+
+  // 1. Cartão de ponto: tocar numa situação carimba a hora atual, troca a foto e a frase.
+  const linhas = qs('.cartao li'), fotos = qs('.pf-molduras img'), textos = qs('.pf-texto p');
+  qs('.cartao button').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i;
+    linhas.forEach((li, k) => { li.classList.toggle('ativo', k === i); li.querySelector('button').setAttribute('aria-pressed', k === i); if (k !== i) li.querySelector('.hora').textContent = '--:--'; });
+    b.querySelector('.hora').textContent = agora();
+    fotos.forEach((f, k) => f.classList.toggle('ativa', k === i));
+    textos.forEach((t, k) => t.classList.toggle('ativa', k === i));
+  }));
+
+  // 2. Comparador pedir demissão × rescisão indireta.
+  const comp = document.getElementById('compara');
+  const nota = document.getElementById('nota-compara');
+  const notas = { demissao: nota.innerHTML, indireta: 'Reconhecida pela Justiça (art. 483 da <span class="sc">CLT</span>), conta como dispensa sem justa causa. Seguro-desemprego segue os requisitos da lei.' };
+  qs('.chave button').forEach(b => b.addEventListener('click', () => {
+    comp.dataset.modo = b.dataset.m;
+    qs('.chave button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    nota.innerHTML = notas[b.dataset.m];
+  }));
+
+  // 3. Áreas: a área no centro da tela ganha largura e a foto troca por cortina. Toque também ativa.
+  const itens = qs('.areas-lista li'), afotos = qs('.areas-foto img');
+  const ativarArea = i => { itens.forEach((li, k) => li.classList.toggle('ativa', k === i)); afotos.forEach((f, k) => f.classList.toggle('ativa', k === i)); };
+  itens.forEach((li, i) => li.addEventListener('click', () => ativarArea(i)));
+
+  if (!animar) return;
+  gsap.registerPlugin(ScrollTrigger);
+  itens.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 55%', end: 'bottom 55%', onToggle: s => s.isActive && ativarArea(i) }));
+
+  // 4. Hero: retrato abre de baixo para cima e a tira de ponto perfura um furo de cada vez.
+  gsap.fromTo('#retrato', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut', delay: .15 });
+  gsap.fromTo('#retrato img', { scale: 1.2 }, { scale: 1, duration: 1.9, ease: 'expo.out', delay: .15 });
+  gsap.fromTo('.tira i', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(3)', stagger: .07, delay: .6 });
+
+  // 5. Relógio de ponto: cada passo que chega ao meio da tela imprime uma batida na fita e o visor avança.
+  const fita = qs('#fita div'), visor = document.getElementById('visor');
+  const horas = ['08:00', '09:30', '11:00', '14:00'];
+  fita.forEach(d => d.classList.add('pendente'));
+  qs('.passos li').forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 60%',
+    onEnter: () => { fita[i].classList.remove('pendente'); visor.textContent = horas[i]; },
+    onLeaveBack: () => { fita[i].classList.add('pendente'); visor.textContent = horas[Math.max(0, i - 1)]; } }));
+
+  // 6. Folha de contato: cada foto assenta girando de leve conforme a página desce.
+  qs('.folha figure').forEach(f => {
+    const r = parseFloat(f.dataset.rot || 0);
+    gsap.fromTo(f, { rotation: r * 2.2, y: 60 }, { rotation: r, y: 0, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 45%', scrub: true } });
+  });
+
+  // 7. CTA principal com leve atração (só no mouse).
+  const cta = document.getElementById('cta');
+  if (matchMedia('(hover: hover)').matches) {
+    cta.addEventListener('mousemove', e => { const r = cta.getBoundingClientRect(); gsap.to(cta, { x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .3, duration: .5, ease: 'power3.out' }); });
+    cta.addEventListener('mouseleave', () => gsap.to(cta, { x: 0, y: 0, duration: .8, ease: 'expo.out' }));
+  }
+})();
+</script>
+
+<!-- algup-previa -->
+<style id="algup-previa">
+  #algup-marca{position:fixed;inset:0;pointer-events:none;z-index:2147483646;opacity:.13;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='260'><text x='20' y='150' transform='rotate(-24 210 130)' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23000'>PRÉVIA · AlgUp Digital</text></svg>");
+    background-repeat:repeat}
+  #algup-faixa{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;
+    font:600 14px/1.35 Arial,Helvetica,sans-serif;text-align:center;padding:10px 14px}
+  #algup-faixa small{display:block;font-weight:400;opacity:.8}
+  #algup-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;
+    font:14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:8px;display:none}
+  body{padding-bottom:64px!important}
+</style>
+<div id="algup-marca" aria-hidden="true"></div>
+<div id="algup-faixa">Prévia feita pela AlgUp Digital, não é o site oficial.
+  <small>Alguns botões e links estão travados nesta versão de amostra.</small></div>
+<div id="algup-aviso">Esta é só uma prévia: este botão funciona no site oficial.</div>
+<script>
+(function(){
+  var aviso=document.getElementById('algup-aviso'),t;
+  function avisar(e){e.preventDefault();e.stopPropagation();aviso.style.display='block';clearTimeout(t);
+    t=setTimeout(function(){aviso.style.display='none'},2200);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return; var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'||h==='')return; avisar(e);},true);
+  document.addEventListener('submit',avisar,true);
+  document.addEventListener('contextmenu',function(e){e.preventDefault()},true);
+})();
+</script>
+
+<!-- algup-cliques --><script>(function(){try{var h=location.hostname;if(h!=='guipaolii.github.io')return;var S=localStorage;if(/[?&]gui/.test(location.search))S.setItem('algup-gui','1');if(S.getItem('algup-gui'))return;var v=S.getItem('algup-v');if(!v){v=Math.random().toString(36).slice(2,12);S.setItem('algup-v',v);}var U='https://yssnfwkxbzdfiuvpakua.supabase.co/rest/v1/rpc/',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlzc25md2t4YnpkZml1dnBha3VhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyOTA4MjcsImV4cCI6MjEwODg2NjgyN30.l4ermnoD-Od3BOk-Rp1ZynoxAf66Qbmj9jJlMw_SIPc',P='bueno-gois-advogados-dr-alan-bueno-gois-9e8124',t0=Date.now(),id=null;function f(fn,b){return fetch(U+fn,{method:'POST',keepalive:true,headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)});}f('registrar_visita',{p_slug:P,p_visitante:v,p_tela:innerWidth||0}).then(function(r){return r.json();}).then(function(x){id=x;}).catch(function(){});function fim(){if(id)f('tempo_visita',{p_id:id,p_segundos:Math.round((Date.now()-t0)/1000)}).catch(function(){});}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')fim();});addEventListener('pagehide',fim);}catch(e){}})();</script><!-- /algup-cliques -->
+</body>
+</html>
