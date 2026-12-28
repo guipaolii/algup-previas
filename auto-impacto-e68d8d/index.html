@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Auto Elétrica Impacto · Pirassununga</title>
+<meta name="description" content="Auto elétrica em Pirassununga desde 2012. Toque na luz que acendeu no painel e veja o que fazer.">
+<meta name="theme-color" content="#0D0E10"><link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;1,700;1,900&family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0D0E10;--creme:#E8DEBD;--faixa:#C8102E;--cinza:#4E5255;--raio:#FFE800;--tinta:#191A1C;--luz:#ECEAE2;--g:clamp(18px,4vw,64px);--t:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--s:"Sofia Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.45 var(--s);color:var(--tinta);background:var(--noite);overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--raio);outline-offset:4px}
+h1,h2,.sint,.gr{font-family:var(--t);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(58px,8.4vw,148px)}video{display:block;width:100%;height:100%;object-fit:cover;background:#222}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:8px 22px;background:var(--raio);color:#141414;font-weight:800;text-decoration:none;border-radius:3px;transition:transform .2s,background .2s}.bt:hover{background:#fff}.bt:active{transform:scale(.97)}
+
+/* painel */
+#painel{position:relative;min-height:100svh;color:var(--luz);display:flex;flex-direction:column;padding:0 var(--g) 22px;overflow:hidden;background:radial-gradient(90% 60% at 50% 78%,#24272b 0,#131518 55%,var(--noite) 100%)}
+header{display:flex;align-items:center;gap:30px;padding:16px 0 6px;position:relative;z-index:3}header img{height:74px;width:auto;margin-right:auto}
+header a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}header a:not(.bt):hover{color:var(--raio)}
+h1{margin-top:clamp(6px,1.3vw,28px);font-size:min(12.6vw,24svh);text-align:center;white-space:nowrap;transition:color .5s;color:#54585d}.on h1{color:var(--luz)}
+.cl{flex:1;display:grid;grid-template-columns:minmax(200px,1fr) minmax(430px,1.65fr) minmax(200px,1fr);align-items:center;gap:clamp(8px,2vw,34px);max-width:1640px;width:100%;margin:0 auto;min-height:0}
+.rel{width:100%;max-height:46svh;overflow:visible}.rel text{font:700 17px var(--t);fill:#777d84;text-anchor:middle;transition:fill .6s}.on .rel text{fill:#e6e4dc}
+.rel .tr{stroke:#5b6167;transition:stroke .6s}.on .rel .tr{stroke:#dcdad2}.rel .ag{transform:rotate(-120deg);transform-origin:120px 120px}
+.vis{background:#08090A;border:1px solid #2d3135;border-radius:10px;padding:18px;min-height:clamp(238px,33svh,360px);display:grid;box-shadow:inset 0 0 40px #000}
+.vis>*{grid-area:1/1}.conv{align-self:center;text-align:center;font-size:20px;color:#a9adb0;transition:opacity .3s}.conv b{display:block;font:italic 900 46px/1 var(--t);color:var(--luz);text-transform:uppercase;margin-bottom:6px}
+.res{display:grid;grid-template-columns:clamp(120px,19svh,210px) 1fr;gap:24px;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s}.res video{height:calc(clamp(238px,33svh,360px) - 38px);border-radius:4px}
+.tem .res{opacity:1;visibility:visible}.tem .conv{opacity:0;visibility:hidden}
+.res h3{font:italic 900 clamp(32px,3.4vw,62px)/.9 var(--t);text-transform:uppercase;color:var(--c,#fff)}.res p{font-size:clamp(17px,1.35vw,22px);line-height:1.35;margin:8px 0 12px}.res .bt{min-height:46px;padding:6px 16px;font-size:16px}
+.fx{display:none;gap:6px;margin:8px 0 0}.fx button{min-height:44px;padding:4px 14px;border:1px solid #4b5055;border-radius:3px;font-weight:600;font-size:16px}.fx button[aria-pressed=true]{background:#F5A300;color:#111;border-color:#F5A300}.inj .fx{display:flex}
+.luzes{display:flex;justify-content:center;gap:clamp(4px,1.2vw,18px);margin-top:14px}
+.luz{width:clamp(48px,6vw,76px);display:grid;justify-items:center;gap:4px;font-size:14px;color:#6d7277;padding:8px 0;transition:color .3s}.luz svg{width:clamp(38px,3.6vw,50px);height:auto;fill:none;stroke:#363a3e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s,filter .25s}
+.on .luz svg{stroke:color-mix(in srgb,var(--c) 62%,#111)}.on .luz{color:#b9bcbd}.teste .luz svg,.on .luz:hover svg,.on .luz.at svg{stroke:var(--c);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--c) 70%,transparent))}.luz.at{color:#fff}
+.pisca .luz.at svg{animation:pis .8s steps(2,jump-none) infinite}@keyframes pis{50%{stroke:#363a3e;filter:none}}
+.ig{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px;font-weight:600}.ig svg{width:82px;height:82px;overflow:visible}.ch{transform-origin:50px 50px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.on .ch{transform:rotate(62deg)}
+body:not(.on) .ch{animation:con 1.7s 1s infinite}@keyframes con{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(14deg)}80%{transform:rotate(-3deg)}}
+
+/* parede */
+.par{position:relative;background:linear-gradient(var(--creme) 0 46%,var(--faixa) 46% calc(46% + 74px),var(--cinza) calc(46% + 74px))}
+#teste{padding:clamp(80px,10vw,150px) var(--g);background:var(--creme)}
+#teste h2 span{color:var(--faixa);display:block;margin-top:.1em}
+.tg{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(60px,10vw,170px);margin-top:clamp(36px,5vw,70px);align-items:start}
+.mm{position:sticky;top:max(24px,calc(50vh - 330px));z-index:3;background:linear-gradient(150deg,#FFE800,#F2D200);border-radius:26px 26px 40px 40px;padding:24px 24px 30px;box-shadow:0 26px 40px -18px #0007,inset 0 -8px 0 #0002}
+.lcd{background:#C3CBAE;color:#15180f;border-radius:6px;padding:14px 16px;min-height:196px;border:7px solid #26282a;display:flex;flex-direction:column}
+.lcd small{font-size:15px;font-weight:600}.lcd b{font:700 32px/1 var(--t);margin:4px 0 8px}.lcd p{font-size:18px;line-height:1.3;font-weight:600}
+.disco{display:block;width:62%;margin:20px auto 12px;overflow:visible}.pon{transform-origin:60px 60px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.jk{display:flex;justify-content:space-around;margin-bottom:18px}.jk i{width:26px;height:26px;border-radius:50%;background:#111;box-shadow:0 0 0 5px #26282a}.jk i:last-child{box-shadow:0 0 0 5px var(--faixa)}
+.mm .bt{background:#17181a;color:#fff;width:100%;justify-content:center}
+.sint{display:block;width:100%;font-size:clamp(42px,5.6vw,92px);line-height:.9;padding:16px 0 16px 34px;border-bottom:2px solid #191a1c22;position:relative;color:#191a1c70;transition:color .25s,padding .35s}.sint::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#191a1c40}
+.sint:hover{color:var(--tinta)}.sint.at{color:var(--tinta);padding-left:62px}.sint.at::before{background:var(--faixa)}
+#cabo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}#teste{position:relative}
+
+/* ar */
+#ar{background:var(--cinza);color:#fff;border-top:74px solid var(--faixa);padding:clamp(70px,8vw,120px) var(--g) clamp(80px,9vw,140px)}
+.pa{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);margin-top:clamp(36px,5vw,70px);position:relative}
+.pa figure:nth-child(2){margin-top:70px}.pa figure:nth-child(3){margin-top:140px}.pa .q{aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.pa b{display:block;font:italic 900 clamp(34px,3.6vw,58px)/.95 var(--t);text-transform:uppercase;margin:16px 0 4px}.pa figcaption{max-width:30ch}
+
+/* oficina */
+#oficina{background:var(--creme);display:grid;grid-template-columns:1.02fr 1fr;align-items:stretch}
+.fa{position:relative;min-height:min(100vh,960px)}.fa video{position:absolute;inset:0;object-position:50% 30%}
+.hi{padding:clamp(60px,8vw,130px) var(--g);align-self:center}.pin{list-style:none;padding:0;margin:34px 0;font:700 clamp(34px,3.6vw,56px)/1.02 var(--t);color:#26282b}.nota{max-width:36ch}.nota strong{font-weight:800}
+.tira{display:flex;gap:10px;overflow-x:auto;background:var(--creme);padding:0 var(--g) clamp(70px,8vw,120px);scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}.tira::-webkit-scrollbar{display:none}.tira div{flex:0 0 clamp(230px,25vw,400px);aspect-ratio:9/14;scroll-snap-align:start;overflow:hidden;border-radius:4px}.tira div:nth-child(even){flex-basis:clamp(190px,19vw,300px);align-self:flex-end}.tira video{pointer-events:none}
+
+/* gente */
+#gente{background:var(--noite);color:var(--luz);display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:clamp(14px,2.4vw,40px);padding:clamp(80px,9vw,140px) var(--g);align-items:end}
+#gente .v{aspect-ratio:9/15;overflow:hidden;border-radius:4px}#gente .v+.v{margin-bottom:90px}#gente p{margin:22px 0 26px;max-width:32ch}
+
+/* contato */
+#contato{background:linear-gradient(#EDE9DF 0 calc(100% - 210px),var(--faixa) 0 calc(100% - 150px),#8f9496 0);padding:clamp(80px,9vw,140px) var(--g) 0;text-align:center}
+.gr{display:block;font-size:min(29vw,440px);line-height:.8;color:#25272a;text-decoration:none;font-style:normal;letter-spacing:-.02em}.gr:hover{color:var(--faixa)}
+.dd{display:flex;flex-wrap:wrap;justify-content:center;gap:16px clamp(30px,6vw,100px);margin:44px 0 34px;text-align:left}.dd a{text-underline-offset:4px}
+.ass{height:210px;margin-top:70px;display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:22px;color:#17181a;font-size:16px;text-align:left;gap:20px}.ass span{padding:6px 0}
+
+@media(max-width:860px){
+ header{gap:14px;padding-top:12px}header img{height:58px}header a:not(.bt){display:none}header .bt{min-height:46px;padding:6px 16px}
+ #painel{padding-bottom:16px}h1{white-space:normal;font-size:min(27vw,17svh);margin-top:4px}
+ .cl{display:block;flex:none;margin-top:14px}.rel{display:none}.vis{min-height:252px;padding:14px}.res{grid-template-columns:104px 1fr;gap:14px}.res video{height:224px}.res p{font-size:16px;margin:6px 0 10px}.conv b{font-size:40px}.fx button{padding:4px 11px}
+ .luzes{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px}.luz{width:auto;font-size:13px}.luz svg{width:36px}.ig svg{width:70px;height:70px}
+ .tg{display:flex;flex-direction:column-reverse;gap:26px}.mm{position:sticky;top:auto;bottom:10px;width:100%;padding:12px;border-radius:16px;display:grid;grid-template-columns:1fr;gap:10px}.disco{display:none}.lcd{min-height:128px;padding:9px 12px;border-width:5px}.lcd small{display:none}.lcd b{font-size:26px;margin:0 0 4px}.lcd p{font-size:16px}.jk{position:absolute;top:-8px;right:34px;margin:0}.jk i:first-child{display:none}.jk i{width:18px;height:18px}
+ .sint{font-size:11.8vw;padding:13px 0 13px 24px}.sint.at{padding-left:50px}#cabo{z-index:2}#teste h2{position:relative;z-index:3}
+ #ar{border-top-width:44px}.pa{grid-template-columns:1fr}.pa figure:nth-child(n){margin-top:0}.pa figure:nth-child(2){margin-left:18%}.pa .q{aspect-ratio:1}
+ #oficina{grid-template-columns:1fr}.fa{min-height:125vw}
+ #gente{grid-template-columns:1fr 1fr}#gente .tx{grid-column:1/-1;grid-row:1}#gente .v+.v{margin-bottom:0;margin-top:50px}
+ .dd{flex-direction:column;align-items:flex-start}#contato{text-align:left}.ass{flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:0}
+}
+@media(min-width:861px) and (max-height:760px){.ig svg{width:60px;height:60px}.vis{min-height:222px;padding:12px}.res video{height:196px}h1{font-size:min(13vw,21svh)}header img{height:60px}.luzes{margin-top:6px}.luz{padding:4px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<section id="painel">
+<header><img src="img/logo.webp" alt="Impacto Auto Elétrica em Geral" width="760" height="420"><a href="#teste">Sintomas</a><a href="#ar">Ar-condicionado</a><a href="#oficina">A oficina</a><a class="bt" data-z="Oi! Vim pelo site.">WhatsApp</a></header>
+<h1>Que luz acendeu aí?</h1>
+<div class="cl">
+ <svg class="rel" id="r1" viewBox="0 0 240 240" aria-hidden="true"></svg>
+ <div>
+  <div class="vis" id="vis" aria-live="polite"><div class="conv"><b id="cv">Gire a chave</b><span id="cs">e veja o painel acender</span></div>
+   <div class="res"><video id="rv" muted loop playsinline preload="none"></video><div><h3 id="rt"></h3><div class="fx"><button aria-pressed="true" data-f="0">Fixa</button><button aria-pressed="false" data-f="1">Piscando</button></div><p id="rp"></p><a class="bt" id="rz">Mandar pra Impacto</a></div></div></div>
+  <div class="luzes" id="luzes"></div>
+ </div>
+ <svg class="rel" id="r2" viewBox="0 0 240 240" aria-hidden="true"></svg>
+</div>
+<button class="ig" id="chave" aria-label="Girar a chave"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#1b1d20" stroke="#4a4f54" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="#0b0c0d" stroke="#2f3337" stroke-width="3"/><g class="ch"><rect x="45" y="22" width="10" height="56" rx="4" fill="#B9BDC0"/><path d="M36 30q14-12 28 0v40q-14 12-28 0z" fill="#26292c" stroke="#5b6066" stroke-width="1.5"/><path d="M53 36 43 53h7l-3 13 11-18h-7z" fill="#FFE800"/></g></svg><span id="ct">Gire a chave</span></button>
+</section>
+
+<section id="teste">
+<h2>Aqui é no teste.<span>Não no chute.</span></h2>
+<div class="tg"><div class="mm" id="mm"><div class="lcd" aria-live="polite"><small>Leitura</small><b id="lt"></b><p id="lp"></p></div>
+<svg class="disco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#26282a"/><g id="mt" stroke="#FFE800" stroke-width="2.5"></g><circle cx="60" cy="60" r="35" fill="#111"/><g class="pon" id="pon"><rect x="55" y="22" width="10" height="76" rx="5" fill="#3b3f43"/><rect x="58" y="26" width="4" height="16" rx="2" fill="#FFE800"/></g></svg>
+<div class="jk"><i></i><i id="jk"></i></div><a class="bt" id="lz">Levar pra testar</a></div>
+<div id="lista"></div></div>
+<svg id="cabo" aria-hidden="true"><path id="c1" fill="none" stroke="#7d0a1d" stroke-width="9" stroke-linecap="round"/><path id="c2" fill="none" stroke="#E3223F" stroke-width="5" stroke-linecap="round"/><g id="pt"><rect x="-58" y="-7" width="44" height="14" rx="6" fill="#C8102E"/><rect x="-18" y="-10" width="6" height="20" rx="2" fill="#8d0b20"/><path d="M-12-3 6 0-12 3z" fill="#9a9fa3"/></g></svg>
+</section>
+
+<section id="ar">
+<h2>O gás sai, é limpo<br>e volta pro carro.</h2>
+<div class="pa">
+<figure><div class="q"><video data-v="ar1" muted loop playsinline preload="none"></video></div><figcaption><b>Recolhe</b>A máquina puxa o gás do sistema e recicla. Nada vai pro ar.</figcaption></figure>
+<figure><div class="q"><video data-v="ar2" muted loop playsinline preload="none"></video></div><figcaption><b>Faz vácuo</b>Tira o ar e a umidade das mangueiras.</figcaption></figure>
+<figure><div class="q"><video data-v="ar3" muted loop playsinline preload="none"></video></div><figcaption><b>Devolve na medida</b>A etiqueta do carro diz 500 g? Entram 500 g, na balança.</figcaption></figure>
+</div></section>
+
+<section id="oficina"><div class="fa"><video data-v="fachada" muted loop playsinline preload="none"></video></div>
+<div class="hi"><h2>Em Pira desde 2012.</h2><ul class="pin"><li>Ar-condicionado</li><li>Injeção eletrônica</li><li>Baterias</li><li>Acessórios</li><li>ABS e airbag</li><li>Troca de óleo e filtros</li></ul>
+<!-- confirmar: nota e numero de avaliacoes (video de agosto/2026) -->
+<p class="nota"><strong>Nota 4,7 no Google</strong>, com mais de 200 avaliações de clientes.</p></div></section>
+<div class="tira" id="tira" aria-label="Imagens da oficina"><div><video data-v="fusca" muted loop playsinline preload="none"></video></div><div><video data-v="bancada" muted loop playsinline preload="none"></video></div><div><video data-v="baterias" muted loop playsinline preload="none"></video></div><div><video data-v="balcao" muted loop playsinline preload="none"></video></div><div><video data-v="elevador" muted loop playsinline preload="none"></video></div><div><video data-v="capo" muted loop playsinline preload="none"></video></div></div>
+
+<section id="gente"><div class="v"><video data-v="joao-carro" muted loop playsinline preload="none"></video></div><div class="v"><video data-v="detector" muted loop playsinline preload="none"></video></div>
+<div class="tx"><h2>O João explica. O detector confere.</h2><p>Dica, caso real e bagunça da oficina, toda semana no Instagram.</p><a class="bt" href="https://www.instagram.com/impactoautoeletricaemgeral/" target="_blank" rel="noopener">Ver os vídeos</a></div></section>
+
+<section id="contato"><a class="gr" href="tel:+551935622425" aria-label="Ligar para 3562-2425">3562-2425</a>
+<!-- confirmar: horario (Instagram) e WhatsApp (bandeira da loja) -->
+<div class="dd"><p><strong>Avenida Juca Costa, 4075</strong><br>Vila Industrial, Pirassununga<br><a href="https://www.google.com/maps/search/?api=1&query=Auto+El%C3%A9trica+Impacto+Avenida+Juca+Costa+4075+Pirassununga" target="_blank" rel="noopener">Ver como chegar</a></p><p><strong>Segunda a sexta</strong>, 7h30 às 18h<br><strong>Sábado</strong>, 8h às 12h</p><p><strong>WhatsApp</strong><br>(19) 99721-4646</p></div>
+<a class="bt" data-z="Oi! Vim pelo site e quero marcar um horário.">Marcar pelo WhatsApp</a>
+<div class="ass"><span>Auto Elétrica Impacto, Pirassununga</span><span>Prévia de site por AlgUp</span></div></section>
+
+<script>
+const $=s=>document.querySelector(s),B=document.body,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,est=location.search.includes('estatico');
+const zap=t=>'https://wa.me/5519997214646?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-z]').forEach(a=>{a.href=zap(a.dataset.z);a.target='_blank';a.rel='noopener'});
+/* relogios */
+const pol=(a,r)=>{a=(a-90)*Math.PI/180;return[120+r*Math.cos(a),120+r*Math.sin(a)]};
+function rel(id,ns,un,verm){let h='<circle cx="120" cy="120" r="116" fill="#0b0c0e" stroke="#33383d" stroke-width="3"/>',n=ns.length-1;
+ for(let i=0;i<=n*5;i++){const a=-120+240*i/(n*5),g=i%5==0,[x,y]=pol(a,106),[u,v]=pol(a,g?90:98),r=i/(n*5);h+=`<path ${verm(r)?'stroke="#E3223F"':'class="tr"'} stroke-width="${g?4:2}" d="M${x} ${y}L${u} ${v}"/>`}
+ ns.forEach((t,i)=>{const[x,y]=pol(-120+240*i/n,72);h+=`<text x="${x}" y="${y+6}" style="font-size:23px">${t}</text>`});
+ h+=`<text x="120" y="182">${un}</text><g class="ag"><path d="M116 134 118.500 34h3L124 134z" fill="#FFE800"/></g><circle cx="120" cy="120" r="13" fill="#24272a" stroke="#4a4f54" stroke-width="2"/>`;
+ $(id).innerHTML=h;const g=$(id+' .ag');let v=0,al=0,vel=0,run=0;const f=()=>{vel+=(al-v)*.045;vel*=.8;v+=vel;g.style.transform=`rotate(${-120+240*Math.max(-.01,Math.min(1.01,v))}deg)`;if(Math.abs(vel)>.0002||Math.abs(al-v)>.0005)requestAnimationFrame(f);else run=0};return x=>{al=x;if(!run){run=1;requestAnimationFrame(f)}}}
+const rpm=rel('#r1',[0,1,2,3,4,5,6,7],'x1000 rpm',r=>r>.85),volt=rel('#r2',[8,10,12,14,16],'volts',r=>r<.38||r>.88);
+/* luzes */
+const V='#FF3B30',A='#F5A300',L=[
+['bateria','Bateria',V,'<path d="M6 14h36v22H6zM12 14V9h6v5M30 14V9h6v5M12 23h7M29 23h7M32.500 19.500v7"/>','Bateria','Acesa com o motor ligado, pode ser o alternador ou a correia. O carro pode parar no caminho: venha testar logo.','bateria',.12,.32],
+['injecao','Injeção',A,'<path d="M12 17h7l3-4h9M26 13v-3M21 10h10M12 17v16h7l4 4h11V24h-3l-3-7h-7M12 21H7v8h5M34 27h4v-4h4v14h-4v-4h-4"/>','Injeção','Agende uma verificação, mesmo com o carro andando normal. O código do scanner é pista, não diz qual peça trocar.','scanner',.12,.76],
+['temp','Temp.',V,'<path d="M21 28V9a3 3 0 0 1 6 0v19a6 6 0 1 1-6 0zM27 13h6M27 19h6M5 38q4-4 8 0t5 1M30 39q4-4 7-1t6 0"/>','Temperatura','Pare em local seguro e desligue. Não abra a tampa quente. Pode ser ventoinha, relé ou fio.','capo',.13,.74],
+['oleo','Óleo',V,'<path d="M10 22h20l12-7-9 19H12zM10 22l-6-4v7l6 3M16 22v-5M12 17h9M43 22c2 3 2 5 0 5s-2-2 0-5"/>','Pressão do óleo','Pare e desligue o motor. Rodar assim pode acabar com ele. Chame a gente antes de ligar de novo.','fusca',0,.55],
+['abs','ABS',A,'<circle cx="24" cy="24" r="13"/><path d="M8 12a20 20 0 0 0 0 24M40 12a20 20 0 0 1 0 24"/><text x="24" y="28.500" text-anchor="middle" stroke="none" fill="currentColor" style="font:900 12px var(--s)">ABS</text>','ABS','O freio costuma funcionar, só que sem o antitravamento. Vá devagar e venha ver. Acendeu a do freio junto? Pare.','elevador',.12,.76],
+['airbag','Airbag',V,'<circle cx="17" cy="10" r="4"/><path d="M15 17l-3 14h13l4 10M16 24h9"/><circle cx="33" cy="20" r="7"/>','Airbag','O carro anda normal, mas o airbag pode não abrir numa batida. Não deixe pra depois.','painel',.12,.76]];
+$('#luzes').innerHTML=L.map((l,i)=>`<button class="luz" style="--c:${l[2]}" data-i="${i}" aria-label="Luz: ${l[4]}"><svg viewBox="0 0 48 48" aria-hidden="true">${l[3]}</svg>${l[1]}</button>`).join('');
+let lig=0,sel=-1;const esp=t=>new Promise(r=>setTimeout(r,calmo||est?0:t));
+async function liga(){if(lig)return;lig=1;B.classList.add('on','teste');$('#ct').textContent='Desligar';$('#chave').setAttribute('aria-label','Desligar o painel');rpm(1);volt(1);$('#cv').textContent='Testando';$('#cs').textContent='todas as luzes acendem por um instante';await esp(1100);if(!lig)return;rpm(.12);volt(.76);await esp(700);if(!lig)return;B.classList.remove('teste');$('#cv').textContent='Toque na luz';$('#cs').textContent='que ficou acesa no seu carro'}
+function desliga(){lig=0;sel=-1;B.classList.remove('on','teste','pisca');$('#vis').className='vis';document.querySelectorAll('.luz').forEach(b=>b.classList.remove('at'));$('#rv').pause();rpm(0);volt(0);$('#ct').textContent='Gire a chave';$('#chave').setAttribute('aria-label','Girar a chave');$('#cv').textContent='Gire a chave';$('#cs').textContent='e veja o painel acender'}
+$('#chave').onclick=()=>{mexeu=1;lig?desliga():liga()};
+const zi=()=>{const l=L[sel],p=B.classList.contains('pisca');$('#rz').href=zap(`Oi! Acendeu a luz ${l[0]=='abs'||l[0]=='airbag'?'do':'da'} ${l[4].toLowerCase().replace('abs','ABS')}${l[0]=='injecao'?(p?', piscando,':', fixa,'):''} no meu carro. Podem ver pra mim?`)};
+function luz(i){if(!lig)liga();sel=i;const l=L[i];document.querySelectorAll('.luz').forEach((b,k)=>{b.classList.toggle('at',k==i);b.setAttribute('aria-pressed',k==i)});B.classList.remove('pisca');const v=$('#vis');v.className='vis tem'+(l[0]=='injecao'?' inj':'');v.style.setProperty('--c',l[2]);$('#rt').textContent=l[4];$('#rp').textContent=l[5];fx(0);const r=$('#rv');r.poster=`v/${l[6]}.jpg`;r.src=`v/${l[6]}.mp4`;if(!calmo)r.play().catch(()=>{});setTimeout(()=>{if(sel==i&&lig){rpm(l[7]);volt(l[8])}},calmo?0:60);zi()}
+function fx(p){B.classList.toggle('pisca',!!p);document.querySelectorAll('.fx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==p));if(L[sel]&&L[sel][0]=='injecao')$('#rp').textContent=p?'Com o carro falhando, evite rodar. Em muitos carros é sinal de falha séria. Chame a gente.':L[sel][5]}
+document.querySelectorAll('.luz').forEach(b=>b.onclick=()=>{mexeu=1;luz(+b.dataset.i)});document.querySelectorAll('.fx button').forEach(b=>b.onclick=()=>{fx(+b.dataset.f);zi()});
+$('#rz').target='_blank';$('#rz').rel='noopener';let mexeu=0;setTimeout(()=>{if(!mexeu)liga()},est?0:3600);
+/* multimetro */
+const S=[['Demora pra pegar','Nem sempre é bateria','Motor de partida, alternador ou conexão também fazem isso.'],['Bateria arria parada','Consumo escondido','Alguma coisa segue puxando energia com o carro desligado.'],['Fusível queima de novo','Tem causa atrás','Não ponha um mais forte: ele existe pra proteger a fiação.'],['Vidro sobe devagar','Mecanismo ou mau contato','O motor do vidro está fazendo mais força do que devia.'],['Porta não trava','Atuador ou fiação','Também pode ser conexão ou a própria fechadura.'],['Buzina parou','Nem sempre é ela','Fusível, conexão ou o comando no volante.'],['Farol oscila','Sistema de carga','Alternador, bateria e conexões trabalham juntos.']];
+$('#lista').innerHTML=S.map((s,i)=>`<button class="sint" data-i="${i}">${s[0]}</button>`).join('');
+$('#mt').innerHTML=S.map((s,i)=>{const a=(-105+35*i-90)*Math.PI/180;return`<path d="M${60+42*Math.cos(a)} ${60+42*Math.sin(a)}L${60+50*Math.cos(a)} ${60+50*Math.sin(a)}"/>`}).join('');
+const si=[...document.querySelectorAll('.sint')];let alvo=0;
+function mede(i){alvo=i;si.forEach((b,k)=>{b.classList.toggle('at',k==i);b.setAttribute('aria-pressed',k==i)});$('#lt').textContent=S[i][1];$('#lp').textContent=S[i][2];$('#pon').style.transform=`rotate(${-105+35*i}deg)`;$('#lz').href=zap(`Oi! Meu carro está assim: ${S[i][0].toLowerCase()}. Quando posso levar pra testar?`);corda()}
+$('#lz').target='_blank';$('#lz').rel='noopener';si.forEach((b,i)=>{b.onclick=()=>mede(i);b.onpointerenter=e=>{if(e.pointerType=='mouse')mede(i)}});
+const NP=18,P=[];let viv=0,vis=0,px=0,py=0;
+function passo(){const T=$('#teste').getBoundingClientRect(),j=$('#jk').getBoundingClientRect(),s=si[alvo].getBoundingClientRect(),cel=innerWidth<=860;
+ const x0=j.left+j.width/2-T.left,y0=j.top+j.height/2-T.top,pl=cel?40:50,tx=s.left-T.left+pl,ty=s.top+s.height/2-T.top;
+ if(!P.length){px=tx;py=ty;for(let i=0;i<NP;i++){const k=i/(NP-1);P.push([x0+(tx-x0)*k,y0+(ty-y0)*k,0,0]);P[i][2]=P[i][0];P[i][3]=P[i][1]}}
+ const e=calmo||est?1:.16;px+=(tx-px)*e;py+=(ty-py)*e;const es=cel?.72:1,ex=px-58*es,ey=py,seg=Math.hypot(ex-x0,ey-y0)*(cel?1.02:1.16)/(NP-1)+(cel?1:3);let mov=Math.abs(tx-px)+Math.abs(ty-py);
+ for(const p of P){const vx=(p[0]-p[2])*.9,vy=(p[1]-p[3])*.9;p[2]=p[0];p[3]=p[1];p[0]+=vx;p[1]+=vy+.9;mov+=Math.abs(vx)+Math.abs(vy)}
+ for(let n=0;n<26;n++){P[0][0]=x0;P[0][1]=y0;P[NP-1][0]=ex;P[NP-1][1]=ey;for(let i=0;i<NP-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,f=(d-seg)/d/2;a[0]+=dx*f;a[1]+=dy*f;b[0]-=dx*f;b[1]-=dy*f}}
+ P[0][0]=x0;P[0][1]=y0;P[NP-1][0]=ex;P[NP-1][1]=ey;let d=`M${x0} ${y0}`;for(let i=1;i<NP-1;i++)d+=`Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${((P[i][0]+P[i+1][0])/2).toFixed(1)} ${((P[i][1]+P[i+1][1])/2).toFixed(1)}`;d+=`L${ex} ${ey}`;$('#c1').setAttribute('d',d);$('#c2').setAttribute('d',d);$('#pt').setAttribute('transform',`translate(${px} ${py}) scale(${es})`);return mov}
+let par=0;function laco(){const m=passo();par=m<.6?par+1:0;if(vis&&par<30)requestAnimationFrame(laco);else viv=0}
+function corda(){par=0;if(!viv&&vis){viv=1;requestAnimationFrame(laco)}}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;corda()}).observe($('#teste'));addEventListener('scroll',corda,{passive:true});addEventListener('resize',corda);mede(0);if(est){passo();for(let i=0;i<200;i++)passo()}document.fonts&&document.fonts.ready.then(corda);
+/* videos so quando aparecem */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=`v/${v.dataset.v}.mp4`;if(!calmo)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px'});
+document.querySelectorAll('video[data-v]').forEach(v=>{v.poster=`v/${v.dataset.v}.jpg`;io.observe(v)});
+const ti=$('#tira');let ax=null,al0;ti.onpointerdown=e=>{if(e.pointerType=='mouse'){ax=e.clientX;al0=ti.scrollLeft;ti.setPointerCapture(e.pointerId);ti.style.scrollSnapType='none'}};ti.onpointermove=e=>{if(ax!=null)ti.scrollLeft=al0-(e.clientX-ax)};ti.onpointerup=ti.onpointercancel=()=>{ax=null;ti.style.scrollSnapType=''};
+</script></body></html>
