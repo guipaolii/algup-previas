@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Vídeos das casas, Marangoni Imóveis</title>
+<meta name="description" content="Abra a porta e entre: vídeos de casas gravados pela Marangoni em Pirassununga.">
+<meta name="theme-color" content="#0a1026">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+
+body{background:#d8d5ce}
+.hal{position:relative;min-height:100svh;overflow:hidden;color:var(--marinho);background:linear-gradient(#e9e6df 0,#dcd8cf calc(100% - var(--pi)),#a9a195 calc(100% - var(--pi)),#857d71 100%);--pi:max(15svh,112px);display:flex;flex-direction:column;justify-content:flex-end}
+.hal:before{content:"";position:absolute;left:0;right:0;bottom:var(--pi);height:18px;background:#f7f5f0;box-shadow:0 1px 0 #b9b2a6,0 -1px 0 #cfcac0}
+.hal nav .lg i{filter:none}
+.hal .tt{position:relative;z-index:2;padding:96px var(--m) 0;display:flex;align-items:end;justify-content:space-between;gap:30px}.tt h1{font-size:clamp(42px,min(4.8vw,9.5svh),82px)}
+.st{display:flex;gap:10px;flex:none}.st button{width:52px;height:48px;border:1px solid var(--marinho);background:none;border-radius:3px;font-size:28px;line-height:1;cursor:pointer;transition:background .25s,color .25s}.st button:hover{background:var(--marinho);color:#fff}
+.tri{--h:min(54svh,520px);--w:calc(var(--h)*.5);position:relative;z-index:1;list-style:none;display:flex;gap:calc(var(--w)*.36);padding:44px var(--m) 0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 var(--m);margin:0;align-items:flex-end;padding-bottom:var(--pi)}
+.tri::-webkit-scrollbar{display:none}
+.po{flex:none;width:var(--w);scroll-snap-align:start;perspective:1100px;position:relative}
+.po button{position:relative;display:block;width:100%;height:var(--h);border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;box-shadow:0 0 0 10px #f7f5f0,0 0 0 11px #bdb6aa,0 24px 40px 4px rgba(60,50,40,.22)}
+.vao{position:absolute;inset:0;overflow:hidden;background:#15110d}.vao video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.16);filter:brightness(.72);transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter .8s}
+.vao:after{content:"";position:absolute;inset:0;box-shadow:inset 14px 0 26px rgba(0,0,0,.42),inset 0 12px 20px rgba(0,0,0,.3);transition:opacity .6s}
+.fol{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.13),transparent 40%,rgba(0,0,0,.16)),var(--c);transform-origin:left;transform:rotateY(calc(var(--a,-14)*1deg));transition:transform 1.15s cubic-bezier(.22,.8,.2,1);display:grid;grid-template:1fr 1.25fr .8fr/1fr;gap:5.5%;padding:12% 14%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset -3px 0 0 rgba(255,255,255,.14)}
+.fol i{box-shadow:inset 2px 2px 3px rgba(0,0,0,.34),inset -2px -2px 2px rgba(255,255,255,.2),0 0 0 1px rgba(0,0,0,.05);background:linear-gradient(135deg,rgba(0,0,0,.09),rgba(255,255,255,.05))}
+.po:nth-child(3n+2) .fol{grid-template:1fr/1fr 1fr 1fr;gap:9%}.po:nth-child(3n+3) .fol{grid-template:repeat(3,1fr)/1fr;gap:9%;padding:14% 22% 14% 16%}
+.fol em{position:absolute;right:7%;top:47%;width:7%;height:15%;border-radius:9px;background:linear-gradient(90deg,#8b8474,#f3ecd9 45%,#8f8672);box-shadow:3px 5px 8px rgba(0,0,0,.4)}.po:nth-child(3n) .fol em{height:42%;top:29%;width:4%}
+.po:after{content:"";position:absolute;z-index:-1;left:0;top:var(--h);width:100%;height:120px;transform-origin:top;transform:skewX(-22deg);background:linear-gradient(rgba(255,240,205,.75),rgba(255,240,205,0));opacity:calc((var(--a,-14)*-1 - 10)/80);transition:opacity 1s}
+.po>b{position:absolute;left:0;right:-30%;top:calc(var(--h) + 22px);font-size:17px;line-height:1.15;font-weight:700;color:#1c1a17;z-index:3;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.po.ab>b,.po:hover>b{transform:translateX(17%)}
+.po.ab{--a:-78}.po.ab video,.po button:hover video,.po button:focus-visible video{transform:none;filter:none}.po button:hover,.po button:focus-visible{--a:-78}.po:hover{--a:-78}
+.po.entra{z-index:9}.po.entra button{animation:entra .75s cubic-bezier(.6,0,.8,.4) forwards}@keyframes entra{to{transform:scale(2.6);opacity:0}}
+#tv{width:fit-content;max-width:calc(100vw - 20px);background:#000;color:#fff;overflow:hidden}#tv video{display:block;height:min(82svh,calc((100vw - 20px)*1.779));aspect-ratio:480/854;background:#000}#tv .bt{width:100%;border-radius:0}
+.cha{background:var(--noite);color:#fff;padding:clamp(80px,10vw,150px) var(--m);display:grid;grid-template-columns:1.4fr 1fr;gap:30px 60px;align-items:end}.cha p{font-size:18px;margin-bottom:24px;max-width:24em}
+.pe{background:#070b1c}
+@media(max-width:820px){.tri{--h:min(52svh,440px);--w:calc(var(--h)*.54);gap:calc(var(--w)*.3);padding-left:calc(50vw - var(--w)/2);padding-right:calc(50vw - var(--w)/2);scroll-snap-type:x mandatory;padding-top:30px}.po{scroll-snap-align:center}.st{display:none}.hal .tt{padding-top:112px}.tt h1{font-size:clamp(40px,11.6vw,58px)}.cha{grid-template-columns:1fr}.cha .bt{width:100%}.hal{justify-content:space-between}}
+
+</style>
+</head>
+<body>
+<header class="hal" id="topo">
+  <nav aria-label="Principal">
+    <a class="lg" href="index.html" aria-label="Marangoni Imóveis, início"><i></i>MARANGONI</a>
+    <a href="index.html#imoveis">Imóveis</a><a href="bairros.html">Bairros</a><a href="videos.html" aria-current=page>Vídeos</a><a href="index.html#vender">Vender</a>
+  </nav>
+  <div class="tt"><h1>Entre sem bater.</h1><div class="st"><button aria-label="Portas anteriores">‹</button><button aria-label="Próximas portas">›</button></div></div>
+  <ul class="tri" id="tri"><li class="po" style="--c:#7a4a2b" data-n="village" data-t="no Village"><button aria-label="Entrar na casa no Village"><span class="vao"><video src="v/p-village.mp4" poster="v/p-village.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>No Village</b></li><li class="po" style="--c:#2f5a49" data-n="campo" data-t="de campo no Centro"><button aria-label="Entrar na casa de campo no Centro"><span class="vao"><video src="v/p-campo.mp4" poster="v/p-campo.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Casa de campo no Centro</b></li><li class="po" style="--c:#1f2937" data-n="condominio" data-t="em condomínio"><button aria-label="Entrar na casa em condomínio"><span class="vao"><video src="v/p-condominio.mp4" poster="v/p-condominio.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Em condomínio</b></li><li class="po cl" style="--c:#e9e6df" data-n="jardim" data-t="com jardim, no Centro"><button aria-label="Entrar na casa com jardim, no Centro"><span class="vao"><video src="v/p-jardim.mp4" poster="v/p-jardim.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Com jardim, no Centro</b></li><li class="po" style="--c:#a5522f" data-n="varanda" data-t="com varanda"><button aria-label="Entrar na casa com varanda"><span class="vao"><video src="v/p-varanda.mp4" poster="v/p-varanda.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Com varanda</b></li><li class="po" style="--c:#8c2f2f" data-n="eldorado" data-t="do Jardim Eldorado"><button aria-label="Entrar na casa do Jardim Eldorado"><span class="vao"><video src="v/p-eldorado.mp4" poster="v/p-eldorado.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Jardim Eldorado</b></li><li class="po" style="--c:#b9763f" data-n="nova" data-t="nova"><button aria-label="Entrar na casa nova"><span class="vao"><video src="v/p-nova.mp4" poster="v/p-nova.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Casa nova</b></li><li class="po cl" style="--c:#d9b44a" data-n="kanebo" data-t="do Jardim Kanebo"><button aria-label="Entrar na casa do Jardim Kanebo"><span class="vao"><video src="v/p-kanebo.mp4" poster="v/p-kanebo.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Jardim Kanebo</b></li><li class="po" style="--c:#1b4a97" data-n="ferrarezzi" data-t="do Jardim Ferrarezzi"><button aria-label="Entrar na casa do Jardim Ferrarezzi"><span class="vao"><video src="v/p-ferrarezzi.mp4" poster="v/p-ferrarezzi.webp" muted loop playsinline preload="none"></video></span><span class="fol"><i></i><i></i><i></i><em></em></span></button><b>Jardim Ferrarezzi</b></li></ul>
+</header>
+<main><section class="cha"><h2>A próxima porta pode ser a sua.</h2><div><p>A gente grava a casa inteira, da calçada ao quintal.</p><a class="bt" id="vende" target="_blank" rel="noopener" href="https://wa.me/551935622810">Quero vender meu imóvel</a></div></section></main>
+<footer class="pe" id="contato">
+  <h2>Nossa missão é a sua conquista.</h2>
+  <div class="ct">
+    <address>Avenida Newton Prado, 2480, Centro<br>Pirassununga, SP<br><a href="tel:+551935622810">(19) 3562-2810</a></address>
+    <a class="bt" id="falar" target="_blank" rel="noopener" href="https://wa.me/551935622810">Falar no WhatsApp</a>
+  </div>
+  <div class="fim"><span class="lg"><i></i></span><span>Marangoni Imóveis, CRECI 35.885-J</span><span>Valores sujeitos a confirmação.</span></div>
+</footer>
+
+<dialog id="ficha" hidden></dialog><dialog id="tv" aria-label="Vídeo da casa"></dialog>
+
+<script src="comum.js"></script>
+<script>
+$('#vende').href=zap('Olá! Quero vender meu imóvel com a Marangoni e gravar um vídeo dele.');
+const tri=$('#tri'),po=$$('.po'),tv=$('#tv'),toca=(p,v)=>{const m=p.querySelector('video');v&&!calmo?m.play().catch(()=>{}):m.pause()};
+po.forEach(p=>{const b=p.querySelector('button');p.addEventListener('pointerenter',e=>e.pointerType!=='touch'&&toca(p,1));p.addEventListener('pointerleave',()=>p.classList.contains('ab')||toca(p,0));b.onfocus=()=>toca(p,1);b.onblur=()=>p.classList.contains('ab')||toca(p,0);
+  b.onclick=()=>{p.classList.add('ab');toca(p,1);setTimeout(()=>p.classList.add('entra'),calmo?0:420);setTimeout(()=>{const d=p.dataset;tv.innerHTML=`<video src="v/t-${d.n}.mp4" poster="v/p-${d.n}.webp" controls autoplay playsinline></video><a class="bt" target="_blank" rel="noopener" href="${zap(`Olá! Vi no site o vídeo da casa ${d.t}. Ela ainda está à venda?`)}">Perguntar sobre esta casa</a><button class="fx" aria-label="Fechar">×</button>`;tv.querySelector('.fx').onclick=()=>tv.close();tv.showModal()},calmo?0:1050)}});
+tv.addEventListener('close',()=>{tv.innerHTML='';po.forEach(p=>p.classList.remove('entra'));centro()});tv.addEventListener('click',e=>{if(e.target===tv)tv.close()});
+/* celular: a porta do meio abre sozinha */
+let aberta;function centro(){const cel=matchMedia('(max-width:820px)').matches,m=innerWidth/2;let q=null,d=1e9;if(cel)for(const p of po){const r=p.getBoundingClientRect(),k=Math.abs((r.left+r.right)/2-m);if(k<d){d=k;q=p}}if(q!==aberta){aberta=q}po.forEach(p=>{const v=p===q;if(p.classList.contains('ab')!==v){p.classList.toggle('ab',v);toca(p,v)}})}
+tri.addEventListener('scroll',()=>{clearTimeout(tri.t);tri.t=setTimeout(centro,60)},{passive:true});addEventListener('resize',centro);
+$$('.st button').forEach((b,i)=>b.onclick=()=>tri.scrollBy({left:(i?1:-1)*innerWidth*.6,behavior:calmo?'auto':'smooth'}));
+/* chegada: as portas abrem em onda e encostam */
+if(!calmo){po.forEach((p,i)=>{setTimeout(()=>p.style.setProperty('--a',-78),500+i*130);setTimeout(()=>{p.style.removeProperty('--a');if(i===po.length-1)centro()},1700+i*130)})}else centro();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* mapa dos bairros: usado na página inicial e em bairros.html */
+.map{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#060a1a;color:#fff;isolation:isolate}
+#mapa{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#mapa:active{cursor:grabbing}
+.map:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,26,.96) 12%,rgba(6,10,26,.72) 28%,rgba(6,10,26,0) 48%),linear-gradient(rgba(6,10,26,.7),transparent 18%)}
+.map .tt{position:absolute;z-index:3;left:var(--m);top:50%;transform:translateY(-50%);width:min(430px,34vw);pointer-events:none;transition:opacity .4s}.map .tt h1,.map .tt h2{font-size:clamp(42px,4.8vw,80px)}.map .tt p{margin-top:16px;font-size:18px;max-width:20em}
+.map.sel .tt{opacity:0}
+#rot{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.rt{position:absolute;left:0;top:0;border:0;background:none;color:#fff;padding:12px 10px;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;pointer-events:auto;text-shadow:0 0 12px #060a1a,0 0 4px #060a1a;opacity:0;transition:opacity .35s,color .25s;will-change:transform}
+.rt.v{opacity:1}.rt:not(.v){pointer-events:none}.rt b{color:var(--luz);font-weight:700;margin-left:5px}.rt:hover,.rt.on{color:var(--luz)}.rt.on{font-size:20px}
+.pai{position:absolute;z-index:4;left:var(--m);bottom:clamp(20px,5svh,54px);top:100px;width:min(370px,34vw);display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;opacity:0;transform:translateX(-30px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sel .pai{opacity:1;transform:none;visibility:visible}.sel .pai>*{pointer-events:auto}
+.pai h2{font-size:clamp(34px,3.2vw,50px)}.pai>p{margin:10px 0 18px;font-size:20px}
+.fot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}.fot button{border:0;padding:0;background:#121b3c;cursor:pointer;aspect-ratio:1;overflow:hidden;border-radius:2px}.fot button:first-child{grid-column:1/-1;aspect-ratio:16/9}.fot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}.fot button:hover img{transform:scale(1.07)}
+.pai .ac{display:flex;gap:10px}.pai .ac .bt{flex:1}.vol{min-height:54px;padding:0 20px;background:rgba(6,10,26,.6);border:1px solid rgba(255,255,255,.4);border-radius:3px;cursor:pointer;font-weight:600}.vol:hover{background:#16224a}
+.map.sem:before{display:none}.map.sem{height:auto;min-height:0;padding:150px var(--m) 70px}.sem .tt{position:static;transform:none}.sem .osm,.sem canvas{display:none}
+.osm{position:absolute;z-index:3;right:var(--m);bottom:14px;font-size:14px;color:#c4cfe8}
+@media(max-width:820px){.map:before{background:linear-gradient(rgba(6,10,26,.92),rgba(6,10,26,.55) 26%,transparent 42%,transparent 60%,rgba(6,10,26,.9))}
+ .map .tt{top:112px;transform:none;width:auto;right:var(--m)}.map .tt h1,.map .tt h2{font-size:clamp(38px,11vw,56px)}.map .tt p{margin-top:10px;font-size:18px}
+ .pai{top:auto;width:auto;right:var(--m);bottom:40px}.pai h2{font-size:34px}.pai>p{margin:6px 0 12px;font-size:18px}.fot{margin-bottom:12px}.fot button:first-child{aspect-ratio:2/1}.fot button{aspect-ratio:3/2}
+ .rt{font-size:16px;padding:12px 8px}.osm{bottom:10px}}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Marangoni Imóveis, Pirassununga</title>
+<meta name="description" content="Casas, terrenos e imóveis comerciais em Pirassununga. Acenda as janelas que combinam com você.">
+<meta name="theme-color" content="#0a1026">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css"><link rel="stylesheet" href="cidade.css">
+<style>
+/* abertura: a parede de janelas */
+.abre{position:relative;height:270vh;height:270svh}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:linear-gradient(#0b1230,#0a1026)}
+.hero.claro{color:var(--marinho);background:linear-gradient(#b9d0e8,#dfe5ea)}
+#parede{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .7s}#parede.ok{opacity:1}#parede:active{cursor:grabbing}#parede[hidden]{display:none}
+.reserva{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:84px 8px 8px;align-content:start;-webkit-mask-image:linear-gradient(#000 45%,transparent 85%);mask-image:linear-gradient(#000 45%,transparent 85%)}.reserva[hidden]{display:none}.reserva img{width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 0 0 2px var(--luz)}
+.hero .tx{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:clamp(22px,4svh,44px);display:grid;grid-template-columns:auto minmax(0,38em);justify-content:space-between;gap:clamp(24px,5vw,90px);align-items:end;transition:color .5s;pointer-events:none}
+.hero .tx>*>*{pointer-events:auto}.hero h1{pointer-events:none!important}
+.hero h1{font-size:clamp(42px,min(4.7vw,9.5svh),82px)}
+.hero .tx:before{content:"";position:absolute;z-index:-1;inset:-90px calc(var(--m)*-1) -60px;background:linear-gradient(transparent,rgba(7,11,28,.72) 60%);opacity:1;transition:opacity .8s}.hero.claro .tx:before{opacity:0}
+.frase{font-size:clamp(19px,1.5vw,25px);font-weight:400;line-height:1.5;letter-spacing:-.012em}
+.frase select{appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;color:var(--luz);font-weight:600;letter-spacing:inherit;line-height:1.1;padding:0 .1em .02em;cursor:pointer;min-height:40px;max-width:100%;field-sizing:content;text-overflow:ellipsis;transition:color .5s}
+.claro .frase select{color:var(--azul)}.frase option{font-size:18px;color:#111;background:#fff;letter-spacing:0}
+.ir{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:14px}.acesas{font-size:17px;font-weight:500}.acesas b{font-weight:700}
+#et{position:absolute;z-index:4;left:0;top:0;padding:9px 14px 11px;background:#fff;color:var(--marinho);font-size:17px;line-height:1.25;border-radius:3px;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap;box-shadow:0 12px 34px rgba(3,6,20,.4)}#et.v{opacity:1}#et b{display:block;font-size:19px}
+/* cinema: tarjas, texto que entra depois da câmera, filme no fim do mergulho */
+.tar{position:absolute;z-index:6;left:0;right:0;top:0;height:11.5%;background:#000;transform-origin:top;transform:scaleY(var(--fb,0));pointer-events:none}.tar.b{top:auto;bottom:0;transform-origin:bottom}
+.hero .tx,.hero nav{animation:surge 1.5s cubic-bezier(.2,.7,.2,1) 2.3s both}@keyframes surge{from{opacity:0;filter:blur(9px)}}
+.hero nav{animation-delay:1.9s}.hero .tx>*{opacity:var(--sai,1)}.hero .tx:before{opacity:var(--sai,1)}.la .tx{visibility:hidden}.la nav{opacity:0;pointer-events:none;transition:opacity .4s}
+.filme{position:absolute;z-index:3;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden}.filme video{width:100%;height:100%;object-fit:cover;transform:scale(var(--fz,1.16))}
+.filme:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55))}
+.filme p{color:#fff;position:absolute;z-index:2;left:0;right:0;bottom:calc(11.5% + 26px);text-align:center;font-size:clamp(26px,2.7vw,42px);font-weight:300;letter-spacing:.01em;opacity:var(--fb,0);text-shadow:0 1px 22px rgba(0,0,0,.7)}
+/* vitrine: um imóvel por vez na tela, a cor da foto ilumina a sala */
+.vit{position:relative;min-height:100vh;min-height:100svh;background:#000;color:#fff;overflow:hidden;isolation:isolate;padding:clamp(34px,6svh,64px) 0 clamp(26px,4svh,44px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.4svh,34px)}
+#amb{position:absolute;z-index:-2;inset:-12%;width:124%;height:124%;filter:blur(46px) saturate(1.5) brightness(.62)}
+.vit:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#000,rgba(4,7,18,.38) 34%,rgba(6,10,26,.55) 66%,var(--noite))}
+.vit .cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 30px;padding:0 var(--m)}.vit .cab h2{font-size:clamp(30px,2.9vw,46px);margin-right:auto}
+.tip{display:flex;flex-wrap:wrap;gap:0 22px}.tip button{min-height:44px;border:0;background:none;padding:0;font-weight:600;font-size:17px;cursor:pointer;opacity:.72;box-shadow:inset 0 0 0 transparent;transition:opacity .25s}.tip button:hover{opacity:1}.tip button[aria-pressed=true]{opacity:1;color:var(--luz);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.palco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(26px,4vw,64px);padding:0 var(--m);align-items:end}.palco[hidden],.fita[hidden],.nada[hidden]{display:none}
+.tela{position:relative;height:clamp(290px,calc(100svh - 296px),600px);aspect-ratio:16/9;max-width:62vw;overflow:hidden;border:0;padding:0;background:#05070f;cursor:pointer;border-radius:3px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);filter:blur(12px);transition:opacity .8s ease,filter .8s ease,transform 6.5s cubic-bezier(.1,.6,.2,1)}.tela img.on{opacity:1;filter:none;transform:scale(1.02);z-index:1}
+.dad .pr{font-size:clamp(38px,4.3vw,70px);font-weight:300;letter-spacing:-.035em;line-height:.95;white-space:nowrap}.dad h3{font-size:clamp(20px,1.7vw,27px);font-weight:600;line-height:1.15;margin-top:14px}.dad p{margin-top:6px;font-size:17px;opacity:.9;min-height:2.9em}
+.dad .ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.dad .set{width:52px;min-height:48px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.2);border-radius:3px;font-size:24px;line-height:1;cursor:pointer;transition:background .25s}.dad .set:hover{background:rgba(255,255,255,.18)}
+.fita{display:flex;gap:10px;overflow-x:auto;padding:6px var(--m);scrollbar-width:none;overscroll-behavior-x:contain}.fita::-webkit-scrollbar{display:none}
+.fita button{flex:none;width:clamp(124px,11vw,170px);border:0;padding:0;background:none;text-align:left;cursor:pointer;font-size:15px;font-weight:600}.fita img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;margin-bottom:6px;filter:brightness(.55) saturate(.8);transition:filter .35s,box-shadow .35s;background:#10182f}
+.fita button:hover img,.fita button[aria-current=true] img{filter:none}.fita button[aria-current=true] img{box-shadow:0 0 0 2px var(--luz),0 0 26px rgba(255,205,120,.45)}.fita button[aria-current=true]{color:var(--luz)}
+.nada{padding:0 var(--m)}.nada p{font-size:20px;margin-bottom:18px}
+/* a casa que anoitece */
+.jat{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:var(--noite)}
+.jat.claro{color:var(--marinho)}
+.jat canvas,.jat .base{position:absolute;left:0;top:0;width:100%;display:block}
+.jat .base[hidden]{display:none}.jat .base{object-fit:cover;height:100%;object-position:50% 78%}
+.jat canvas{height:100%;touch-action:pan-y;cursor:ew-resize}
+.jat .tit{position:absolute;z-index:2;left:50.5%;right:calc(var(--m)/2);top:clamp(64px,10svh,96px);transition:color .5s;pointer-events:none}
+.jat .tit h2{font-size:clamp(42px,min(4.6vw,9svh),82px)}
+.jat .tit p{margin-top:14px;font-size:clamp(18px,1.45vw,24px);font-weight:500;line-height:1.3}
+.rel{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:70px var(--m) 26px;color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:12px 46px;align-items:center;background:linear-gradient(transparent,rgba(6,10,26,.78) 55%)}
+.hora{font-size:clamp(44px,4.2vw,66px);font-weight:300;letter-spacing:-.04em;line-height:.8;min-width:2.35em}
+.tr{position:relative;height:64px;touch-action:none;cursor:pointer}
+.tr:before{content:"";position:absolute;left:0;right:0;top:31px;height:2px;background:linear-gradient(90deg,#fff,#ffd995 55%,#ff9f5e 66%,#4d6fc4 78%,#3a4f94)}
+.tr span{position:absolute;top:44px;font-size:15px;opacity:.85;transform:translateX(-50%)}.tr span:first-of-type{transform:none}.tr span:last-of-type{transform:translateX(-100%)}
+.astro{position:absolute;top:32px;width:46px;height:46px;margin:-23px;border-radius:50%;border:0;padding:0;cursor:grab;background:radial-gradient(circle,#fff,#ffe3a1 60%,#ffc65c);box-shadow:0 0 0 7px rgba(255,217,149,.22),0 0 44px 12px rgba(255,196,92,.5);transition:background .5s,box-shadow .5s}
+.astro:active{cursor:grabbing}
+.astro.lua{background:radial-gradient(circle at 70% 34%,#18234c 0 41%,#f1f4ff 43%);box-shadow:0 0 0 7px rgba(200,215,255,.14),0 0 44px 8px rgba(170,195,255,.35)}
+/* visitar agora: os vídeos de nove casas em roda */
+.rol{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:radial-gradient(ellipse 60% 55% at 50% 56%,#1b2a5c,#0a1026 62%,#060a1a);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(34px,6svh,64px) var(--m) clamp(24px,4svh,40px)}
+.rol h2{font-size:clamp(36px,3.9vw,62px);text-align:center;position:relative;z-index:20}
+.rod{--h:min(64svh,620px);position:relative;width:calc(var(--h)*.5625);height:var(--h);perspective:1300px;touch-action:pan-y;cursor:grab;transform-style:preserve-3d;user-select:none;-webkit-user-select:none}.rod:active{cursor:grabbing}
+.rod button{position:absolute;inset:0;border:0;padding:0;background:#0a1026;overflow:hidden;border-radius:4px;cursor:pointer;will-change:transform,filter;box-shadow:0 30px 70px rgba(0,0,0,.5)}.rod video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.leg{display:flex;align-items:center;gap:22px;position:relative;z-index:20}.leg p{min-width:10.5em;text-align:center;font-size:clamp(20px,1.7vw,26px);font-weight:600;line-height:1.15}.leg button{width:52px;height:48px;border:1px solid rgba(255,255,255,.45);background:none;border-radius:3px;font-size:24px;line-height:1;cursor:pointer}.leg button:hover{background:rgba(255,255,255,.16)}
+#tv{width:fit-content;max-width:calc(100vw - 20px);background:#000;color:#fff;overflow:hidden}#tv video{display:block;height:min(82svh,calc((100vw - 20px)*1.779));aspect-ratio:480/854;background:#000}#tv .bt{width:100%;border-radius:0}
+.map .tt a{pointer-events:auto;display:inline-flex;align-items:center;min-height:48px;margin-top:8px;font-weight:700;text-underline-offset:5px}
+/* vender */
+.ven{background:var(--parede);color:var(--marinho);display:grid;grid-template-columns:1fr minmax(0,46vw);align-items:center}
+.ven .tx{padding:90px var(--m)}
+.ven p{max-width:26em;margin:26px 0 30px;font-size:21px}
+.ven .bt{background:var(--marinho);color:#fff}.ven .bt:hover{background:var(--azul)}
+.par{position:relative;height:min(100vh,60vw);overflow:hidden;cursor:ew-resize;touch-action:pan-y}
+.par video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.par .noi{clip-path:inset(0 0 0 var(--x,50%))}
+.par:after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff}
+@media(max-width:820px){
+ .reserva{grid-template-columns:repeat(4,1fr);padding-top:108px}.hero{min-height:560px}.hero .tx{grid-template-columns:1fr;gap:10px;bottom:18px}.hero h1{font-size:clamp(40px,11.6vw,58px)}.frase{font-size:19px;line-height:1.42}.frase select{min-height:40px}.ir{margin-top:8px;gap:8px 18px}.ir .bt{width:100%;min-height:52px}.acesas{display:none}
+ .jat{min-height:600px}.jat .tit{left:var(--m);top:34px}.jat .tit h2{font-size:clamp(40px,11.6vw,58px)}.jat .tit p{margin-top:10px;font-size:18px;max-width:19em}
+ .rel{grid-template-columns:1fr auto;padding:60px var(--m) 20px;gap:8px 14px}.tr{grid-column:1/-1;grid-row:2;margin:0 6px}.hora{font-size:50px}.rel .bt{padding:4px 18px 6px;font-size:18px}
+ .vit{justify-content:flex-start;gap:20px;padding-top:44px}.vit .cab h2{width:100%;font-size:34px}.tip{gap:0 18px}.palco{grid-template-columns:1fr;gap:20px}.tela{height:auto;width:100%;max-width:none;aspect-ratio:4/3}.dad .pr{font-size:44px}.dad h3{margin-top:10px;font-size:21px}.dad .ac .bt{flex:1}.fita button{width:132px}
+ .rod{--h:min(56svh,480px)}.rol h2{font-size:38px}.leg{gap:10px}.leg p{min-width:9.5em}
+ .ven{grid-template-columns:1fr}.ven .tx{padding:76px var(--m) 50px}.par{height:112vw}
+}
+@media(prefers-reduced-motion:reduce){.abre{height:auto}.hero{position:relative}.filme{display:none}}
+</style>
+</head>
+<body>
+
+<div class="abre" id="topo"><header class="hero claro">
+  <canvas id="parede" aria-hidden="true"></canvas><div class="reserva" hidden></div><div id="et" aria-hidden="true"></div>
+  <nav aria-label="Principal">
+    <a class="lg" href="index.html" aria-label="Marangoni Imóveis, início"><i></i>MARANGONI</a>
+    <a href="#imoveis">Imóveis</a><a href="bairros.html">Bairros</a><a href="videos.html">Vídeos</a><a href="#vender">Vender</a>
+  </nav>
+  <div class="tx">
+    <h1>Um destes<br>é o seu.</h1>
+    <div><form class="frase" onsubmit="return false">
+      Procuro <select id="g" aria-label="Tipo de imóvel"><option value="">qualquer imóvel</option><option value="casa">uma casa</option><option value="terreno">um terreno</option><option value="comercial">um ponto comercial</option><option value="lazer">uma área de lazer</option></select>
+      <span id="cq">com <select id="q" aria-label="Quartos"><option value="0">qualquer nº de quartos</option><option value="2">2 quartos ou mais</option><option value="3">3 quartos ou mais</option><option value="4">4 quartos ou mais</option></select></span>
+      até <select id="p" aria-label="Preço máximo"><option value="99999999">qualquer valor</option><option value="300000">R$ 300 mil</option><option value="400000">R$ 400 mil</option><option value="500000">R$ 500 mil</option><option value="700000">R$ 700 mil</option><option value="1000000">R$ 1 milhão</option><option value="2000000">R$ 2 milhões</option></select>
+      em <select id="b" aria-label="Bairro"><option value="">qualquer bairro</option></select>.
+    </form>
+    <div class="ir"><a class="bt" id="ver" href="#imoveis">Ver os 56 imóveis</a><span class="acesas" id="acesas" aria-live="polite"></span></div></div>
+  </div>
+  <div class="filme"><video muted loop playsinline preload="none" aria-label="Cenas gravadas dentro das casas"></video><p>Da porta para dentro.</p></div>
+  <i class="tar"></i><i class="tar b"></i>
+</header></div>
+
+<main>
+<section class="vit" id="imoveis">
+  <canvas id="amb" width="32" height="18" aria-hidden="true"></canvas>
+  <div class="cab"><h2 id="qt">56 imóveis à venda</h2><div class="tip" role="group" aria-label="Tipo de imóvel"><button data-g="">Todos</button><button data-g="casa">Casas</button><button data-g="terreno">Terrenos</button><button data-g="comercial">Comerciais</button><button data-g="lazer">Lazer</button></div></div>
+  <div class="palco"><button class="tela" id="tela" aria-label="Abrir o imóvel"><img alt=""><img alt=""></button>
+    <div class="dad"><div class="pr" id="vp"></div><h3 id="vn"></h3><p id="vd"></p><div class="ac"><a class="bt" id="vz" target="_blank" rel="noopener">Quero visitar</a><button class="set" aria-label="Imóvel anterior">‹</button><button class="set" aria-label="Próximo imóvel">›</button></div></div></div>
+  <div class="fita" id="fita"></div>
+  <div class="nada" hidden><p>A gente procura para você.</p><a class="bt" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+</section>
+
+<section class="jat" id="casa">
+  <img class="base" src="img/casa-n-m.webp" srcset="img/casa-n-m.webp 1300w,img/casa-n.webp 2400w" sizes="100vw" alt="Casa no condomínio Alto do Jatobá com as luzes acesas ao anoitecer" loading="lazy">
+  <img class="base bdia" alt="" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="tit"><h2>Escolha a hora da&nbsp;visita.</h2><p>Arraste o sol e marque. Vale para qualquer imóvel.</p></div>
+  <div class="rel">
+    <output class="hora" id="hora">18h50</output>
+    <div class="tr" id="trilho"><button class="astro" id="astro" role="slider" aria-label="Hora do dia" aria-valuemin="840" aria-valuemax="1200" aria-valuenow="1130"></button><span style="left:0">14h</span><span style="left:33.3%">16h</span><span style="left:66.6%">18h</span><span style="left:100%">20h</span></div>
+    <a class="bt" id="visitar" href="https://wa.me/551935622810" target="_blank" rel="noopener">Visitar às 18h50</a>
+  </div>
+</section>
+
+<section class="rol" id="videos">
+  <h2>Ou visite agora mesmo.</h2>
+  <div class="rod" id="rod"><button data-n="village" data-r="No Village" data-t="no Village" aria-label="Assistir: No Village"><video poster="v/p-village.webp" muted loop playsinline preload="none"></video></button><button data-n="campo" data-r="Casa de campo no Centro" data-t="de campo no Centro" aria-label="Assistir: Casa de campo no Centro"><video poster="v/p-campo.webp" muted loop playsinline preload="none"></video></button><button data-n="condominio" data-r="Em condomínio" data-t="em condomínio" aria-label="Assistir: Em condomínio"><video poster="v/p-condominio.webp" muted loop playsinline preload="none"></video></button><button data-n="jardim" data-r="Com jardim, no Centro" data-t="com jardim, no Centro" aria-label="Assistir: Com jardim, no Centro"><video poster="v/p-jardim.webp" muted loop playsinline preload="none"></video></button><button data-n="varanda" data-r="Com varanda" data-t="com varanda" aria-label="Assistir: Com varanda"><video poster="v/p-varanda.webp" muted loop playsinline preload="none"></video></button><button data-n="eldorado" data-r="Jardim Eldorado" data-t="do Jardim Eldorado" aria-label="Assistir: Jardim Eldorado"><video poster="v/p-eldorado.webp" muted loop playsinline preload="none"></video></button><button data-n="nova" data-r="Casa nova" data-t="nova" aria-label="Assistir: Casa nova"><video poster="v/p-nova.webp" muted loop playsinline preload="none"></video></button><button data-n="kanebo" data-r="Jardim Kanebo" data-t="do Jardim Kanebo" aria-label="Assistir: Jardim Kanebo"><video poster="v/p-kanebo.webp" muted loop playsinline preload="none"></video></button><button data-n="ferrarezzi" data-r="Jardim Ferrarezzi" data-t="do Jardim Ferrarezzi" aria-label="Assistir: Jardim Ferrarezzi"><video poster="v/p-ferrarezzi.webp" muted loop playsinline preload="none"></video></button></div>
+  <div class="leg"><button aria-label="Vídeo anterior">‹</button><p id="rn">No Village</p><button aria-label="Próximo vídeo">›</button></div>
+</section>
+
+<section class="map" id="bairros">
+  <canvas id="mapa" aria-hidden="true"></canvas><div id="rot"></div>
+  <div class="tt"><h2>Em que bairro?</h2><p>Estas são as ruas de Pirassununga. Cada facho de luz marca um bairro com imóvel à venda.</p><a href="bairros.html">Ver a lista de bairros</a></div>
+  <aside class="pai" id="pai" aria-live="polite"></aside>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap, posições aproximadas</a>
+</section>
+
+<section class="ven" id="vender">
+  <div class="tx">
+    <h2>A sua casa também tem uma hora boa.</h2>
+    <p>Esta foi gravada de dia e de noite, na mesma rua e no mesmo ponto. Quem quer comprar chega à visita já conhecendo.</p>
+    <a class="bt" id="vende" target="_blank" rel="noopener" href="https://wa.me/551935622810">Quero vender meu imóvel</a>
+  </div>
+  <div class="par" id="par"><video src="v/dia.mp4" poster="v/dia.jpg" muted loop playsinline preload="none" aria-label="Fachada da casa de dia"></video><video class="noi" src="v/noite.mp4" poster="v/noite.jpg" muted loop playsinline preload="none" aria-label="A mesma fachada de noite"></video></div>
+</section>
+</main>
+
+<footer class="pe" id="contato">
+  <h2>Nossa missão é a sua conquista.</h2>
+  <div class="ct">
+    <address>Avenida Newton Prado, 2480, Centro<br>Pirassununga, SP<br><a href="tel:+551935622810">(19) 3562-2810</a></address>
+    <a class="bt" id="falar" target="_blank" rel="noopener" href="https://wa.me/551935622810">Falar no WhatsApp</a>
+  </div>
+  <div class="fim"><span class="lg"><i></i></span><span>Marangoni Imóveis, CRECI 35.885-J</span><span>Valores sujeitos a confirmação.</span></div>
+</footer>
+
+<dialog id="ficha" aria-label="Imóvel"></dialog><dialog id="tv" aria-label="Vídeo da casa"></dialog>
+
+<script src="imoveis.js"></script>
+<script src="comum.js"></script>
+<script src="parede.js"></script>
+<script src="mapa.js"></script>
+<script src="cidade.js"></script>
+<script>
+$('#vende').href=zap('Olá! Quero vender meu imóvel com a Marangoni.');
+/* ---------- busca: a frase acende a parede e monta a lista ---------- */
+{const k=[...new Set(L.map(x=>x.b))].sort((a,b)=>a.localeCompare(b,'pt'));$('#b').append(...k.map(b=>new Option(b,b)))}
+const nomes={casa:['casa','casas'],terreno:['terreno','terrenos'],comercial:['ponto comercial','pontos comerciais'],lazer:['área de lazer','áreas de lazer'],'':['imóvel','imóveis']};
+/* vitrine */
+let vi=0,vt=0,parou=calmo,vv=false;const tela=$('#tela'),ti=tela.querySelectorAll('img'),fita=$('#fita'),amb=$('#amb').getContext('2d');let la=0,af=0;
+function luzSala(im){cancelAnimationFrame(af);let k=0;(function f(){amb.globalAlpha=calmo?1:.07;amb.drawImage(im,0,0,32,18);if(!calmo&&k++<70)af=requestAnimationFrame(f)})()}
+function mostra(i,rola=true){if(!sel.length)return;vi=(i+sel.length)%sel.length;const x=sel[vi],a=ti[la],b=ti[la=1-la];b.onload=()=>{if(sel[vi]!==x)return;b.classList.add('on');a.classList.remove('on');luzSala(b)};b.src=`im/${x.i}.webp`;b.alt=`${x.t}, ${x.b}`;
+  $('#vp').textContent=rs(x.p);$('#vn').textContent=`${x.t}, ${x.b}`;$('#vd').textContent=[x.q&&`${x.q} quarto${x.q>1?'s':''}`,x.s&&`${x.s} suíte${x.s>1?'s':''}`,x.v&&`${x.v} vaga${x.v>1?'s':''}`,x.a&&`${x.a.toLocaleString('pt-BR')} m² construídos`,x.e&&`${x.e.toLocaleString('pt-BR')} m² de terreno`].filter(Boolean).join(', ');
+  $('#vz').href=zap(`Olá! Quero visitar: ${x.t} em ${x.b}, ${rs(x.p)}${x.c?`, código ${x.c}`:''}.`);
+  [...fita.children].forEach((e,k)=>k===vi?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));const e=fita.children[vi];if(e&&rola)fita.scrollTo({left:e.offsetLeft-(fita.clientWidth-e.offsetWidth)/2,behavior:calmo||!vv?'auto':'smooth'});arma()}
+function arma(){clearTimeout(vt);if(!parou&&vv)vt=setTimeout(()=>dl.open||document.hidden?arma():mostra(vi+1),5200)}
+const toma=()=>{parou=true;clearTimeout(vt)};
+function lista(){const n=sel.length;$('.palco').hidden=fita.hidden=!n;$('.nada').hidden=!!n;$('.nada a').href=zap('Olá! Procuro um imóvel que não achei no site. Podem me ajudar?');
+  fita.replaceChildren(...sel.map((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${x.t}, ${x.b}, ${rs(x.p)}`);b.innerHTML=`<img src="im/${x.i}.webp" alt="" loading="lazy" decoding="async">${mil(x.p)}`;b.onclick=()=>{toma();mostra(i)};return b}));mostra(0)}
+tela.onclick=()=>{toma();abre(sel[vi])};$$('.dad .set').forEach((b,i)=>b.onclick=()=>{toma();mostra(vi+(i?1:-1))});$$('.tip button').forEach(b=>b.onclick=()=>{$('#g').value=b.dataset.g;busca()});
+fita.addEventListener('pointerdown',toma);fita.addEventListener('wheel',e=>Math.abs(e.deltaX)>4&&toma(),{passive:true});
+{let x0=null;tela.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});tela.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){e.preventDefault();toma();mostra(vi+(d<0?1:-1))}})}
+new IntersectionObserver(([e])=>{vv=e.isIntersecting;arma()},{threshold:.35}).observe($('.vit'));
+function busca(){const g=$('#g').value,sq=g==='casa'||g==='';$('#cq').hidden=!sq;const q=sq?+$('#q').value:0,p=+$('#p').value,b=$('#b').value;
+  sel=L.filter(x=>(!g||x.g===g)&&x.q>=q&&x.p<=p&&(!b||x.b===b));Parede.acende(sel);const n=sel.length,nm=nomes[g][n===1?0:1];$$('.tip button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.g===g));
+  $('#acesas').innerHTML=n===L.length?'Gire a parede e toque numa janela.':n?`${n>1?'Janelas acesas':'Janela acesa'}: <b>${n}</b> de ${L.length}`:'Nenhuma janela acesa ainda.';
+  $('#ver').textContent=n?(n===1?`Ver ${g==='casa'||g==='lazer'?'a':'o'} ${nm}`:`Ver ${g==='casa'||g==='lazer'?'as':'os'} ${n} ${nm}`):'Pedir no WhatsApp';$('#ver').href=n?'#imoveis':zap('Olá! Procuro um imóvel que não achei no site. Podem me ajudar?');
+  $('#qt').textContent=n?`${n} ${nm} à venda${b?' em '+b:''}`:'Nada com essa busca, por enquanto.';lista()}
+$$('.frase select').forEach(s=>s.onchange=busca);busca();
+{const b=new URLSearchParams(location.search).get('bairro');if(b&&L.some(x=>x.b===b)){$('#b').value=b;busca()}}
+
+/* ---------- a casa que anoitece ---------- */
+const hero=$('.jat'),cv=$('.jat canvas'),ast=$('#astro'),tri=$('#trilho');let min=calmo?1130:880,mexeu=false;
+const hh=m=>{m=Math.round(m/5)*5;return `${m/60|0}h${String(m%60).padStart(2,'0')}`};
+/* lâmpadas da fachada: centro e raio em % da cena inteira, hora em que acendem */
+const LAMP=[[.135,.845,.21,.14,1080],[.46,.885,.23,.06,1090],[.235,.70,.10,.12,1104],['b',0,0,0,1112],['g',0,0,0,1122]],on=LAMP.map(()=>0);
+let gl,U,pronto=false,cel,laco=0;
+function hora(m){min=lim(m,840,1200);const t=hh(min);$('#hora').textContent=t;$('#visitar').textContent='Visitar às '+t;
+  $('#visitar').href=zap(`Olá! Quero marcar uma visita por volta das ${t}.`);
+  ast.style.left=(min-840)/3.6+'%';ast.classList.toggle('lua',min>=1110);ast.setAttribute('aria-valuenow',Math.round(min));ast.setAttribute('aria-valuetext',t);
+  hero.classList.toggle('claro',pronto&&min<1072);acorda()}
+function acorda(){if(!laco)laco=requestAnimationFrame(quadro)}
+let ult=0;
+function quadro(t){laco=0;const dt=Math.min(60,t-ult||16);ult=t;let anda=false;
+  LAMP.forEach((l,i)=>{const a=min>=l[4]?1:0;if(on[i]!==a){on[i]=a?Math.min(1,on[i]+dt/420):Math.max(0,on[i]-dt/260);anda=true}});
+  if(gl)pinta();else $('.bdia').style.opacity=1-sv(1020,1120,min);if(anda)acorda()}
+function pinta(){const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);gl.viewport(0,0,cv.width,cv.height)}
+  /* enquadramento: largura cheia, chão perto da base */
+  const ar=cel?2700/4018:3530/4018;let vw=1,vh=(h/w)*ar,x0=0,y1=cel?1:.885;if(vh>1){vw=1/vh;vh=1;x0=(1-vw)*.72;y1=1}
+  let y0=Math.max(0,y1-vh);if(!cel&&vh<1)y0=Math.max(0,Math.min(y0,.55-vh*($('.jat .tit').offsetTop+$('.jat .tit').offsetHeight+16)/h));
+  gl.uniform4f(U.r,x0,y0,vw,vh);gl.uniform1f(U.m,min);gl.uniform1fv(U.l,on.map((v,i)=>v<1&&v>0?v*(.75+.25*Math.sin(v*38+i)):v));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function liga(){const C=window.CENA;if(!C)return;gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl){semgl();return}
+  const vs='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  const lx=cel?x=>(x*3530-560)/2700:x=>x,lr=cel?3530/2700:1;
+  const fs=`precision highp float;varying vec2 v;uniform sampler2D D,N,C;uniform vec4 r;uniform float m;uniform float l[5];
+  float el(vec2 p,vec2 c,vec2 a){return 1.-smoothstep(.45,1.,length((p-c)/a));}
+  void main(){vec2 u=r.xy+v*r.zw;vec3 d=texture2D(D,u).rgb,n=texture2D(N,u).rgb;float s=texture2D(C,u).r;
+   float tarde=smoothstep(930.,1050.,m)*(1.-smoothstep(1070.,1112.,m));float esc=smoothstep(1015.,1112.,m);float troca=smoothstep(1082.,1126.,m);
+   vec3 ouro=d*mix(vec3(1.),vec3(1.16,.93,.70),tarde*.75);
+   float hz=smoothstep(.22,.62,u.y);ouro+=s*tarde*mix(vec3(.05,.03,.10),vec3(.42,.16,-.10),hz)*.75;
+   /* sol atrás das nuvens */
+   float k=(m-840.)/265.;vec2 sol=vec2(mix(.30,.93,k),mix(.16,.66,k*k));vec2 q=(u-sol)*vec2(1.,1.14);float g=exp(-dot(q,q)*26.)*.55+exp(-dot(q,q)*320.)*.75;
+   ouro+=s*g*mix(vec3(1.,.95,.82),vec3(1.,.55,.22),tarde)*(1.-smoothstep(1060.,1100.,m));
+   vec3 noitinha=d*mix(vec3(1.),vec3(.27,.31,.55),esc);noitinha=mix(ouro,noitinha,esc);noitinha+=s*smoothstep(.30,.60,u.y)*vec3(.34,.12,.10)*smoothstep(1030.,1075.,m)*(1.-smoothstep(1085.,1125.,m));
+   vec3 c=mix(noitinha,n,troca);vec3 apag=mix(noitinha,d*vec3(.13,.16,.30),troca);
+   vec3 M=texture2D(C,u).rgb;float k0=1.;
+   ${LAMP.map((a,i)=>`k0=${typeof a[0]==='string'?'M.'+a[0]:`el(u,vec2(${lx(a[0]).toFixed(4)},${a[1].toFixed(4)}),vec2(${(a[2]*lr).toFixed(4)},${a[3].toFixed(4)}))*(1.-M.g)`}*(1.-s);c=mix(c,mix(apag,n,l[${i}]),k0*max(troca,l[${i}]));`).join('')}
+   gl_FragColor=vec4(c,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  U={r:gl.getUniformLocation(p,'r'),m:gl.getUniformLocation(p,'m'),l:gl.getUniformLocation(p,'l')};
+  Promise.all(['d','n','c'].map((k,i)=>new Promise((ok,no)=>{const im=new Image;im.onload=()=>ok([k,i,im]);im.onerror=no;im.src=C[k]}))).then(L=>{
+    for(const [k,i,im] of L){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.uniform1i(gl.getUniformLocation(p,k.toUpperCase()),i)}
+    pronto=true;window.CENA=null;hora(min);olhaCasa()}).catch(semgl);
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;semgl()})}
+function semgl(){gl=null;cv.style.visibility='hidden';const b=$('.bdia');b.src=cel?'img/casa-d-m.webp':'img/casa-d.webp';b.hidden=false;b.onload=()=>{pronto=true;hora(min);olhaCasa()}}
+function olhaCasa(){if(calmo)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();entardece()}},{threshold:.55});o.observe(hero)}
+function entardece(){let t0;const de=min,ate=1130;requestAnimationFrame(function f(t){if(mexeu)return;t0??=t+500;const k=lim((t-t0)/5200),e=k*k*(3-2*k);hora(de+(ate-de)*e);if(k<1)requestAnimationFrame(f)})}
+cel=innerWidth<=820;new IntersectionObserver((E,o)=>{if(!E[0].isIntersecting)return;o.disconnect();const s=document.createElement('script');s.src=cel?'img/cena-m.js':'img/cena-g.js';s.onload=liga;s.onerror=semgl;document.body.append(s)},{rootMargin:'120% 0px'}).observe(hero);
+hora(min);addEventListener('resize',acorda);
+{const vai=e=>{const b=tri.getBoundingClientRect();hora(840+360*lim((e.clientX-b.left)/b.width))};
+ tri.addEventListener('pointerdown',e=>{mexeu=true;tri.setPointerCapture(e.pointerId);vai(e);ast.focus({preventScroll:true})});tri.addEventListener('pointermove',e=>{if(tri.hasPointerCapture(e.pointerId))vai(e)});
+ let x0,m0;cv.addEventListener('pointerdown',e=>{mexeu=true;x0=e.clientX;m0=min});addEventListener('pointermove',e=>{if(x0!=null)hora(m0+(e.clientX-x0)/cv.clientWidth*360)});for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>x0=null);
+ ast.addEventListener('keydown',e=>{const p={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:30,PageDown:-30,Home:-999,End:999}[e.key];if(p){e.preventDefault();mexeu=true;hora(min+p)}})}
+
+/* ---------- nove casas em roda: arraste, setas ou toque; a do meio toca ---------- */
+{const rod=$('#rod'),C=[...rod.children],N=C.length,tv=$('#tv');let p=0,al=0,arr=null,mv=0,vis=false,meio=-1,laco=0,ult=0;
+ const volta=d=>{d=((d%N)+N)%N;return d>N/2?d-N:d};
+ function poe(){const cel=innerWidth<=820;C.forEach((e,i)=>{const d=volta(i-p),a=Math.abs(d),s=Math.sign(d),k=Math.min(a,1);e.style.transform=`translateX(${s*(k*(cel?74:104)+Math.max(0,a-1)*(cel?52:78))}%) translateZ(${-k*190-Math.max(0,a-1)*120}px) rotateY(${-s*k*34}deg)`;e.style.zIndex=10-Math.round(a*2);e.style.filter=`brightness(${1-.26*k-.13*Math.max(0,a-1)}) blur(${(a*1.1).toFixed(1)}px)`;e.style.opacity=lim(4.2-a);e.style.visibility=a>4.1?'hidden':'visible'});
+  const m=((Math.round(p)%N)+N)%N;if(m!==meio){meio=m;$('#rn').textContent=C[m].dataset.r;C.forEach((e,i)=>e.tabIndex=i===m?0:-1);toca()}}
+ function toca(){C.forEach((e,i)=>{const v=e.firstChild,on=vis&&!calmo&&!tv.open&&Math.abs(volta(i-meio))<=1;if(on){if(!v.src)v.src=`v/p-${e.dataset.n}.mp4`;v.play().catch(()=>{})}else v.pause()})}
+ function anda(t){const dt=Math.min(50,t-ult||16)/1000;ult=t;p=calmo?al:p+(al-p)*(1-Math.exp(-dt*6));if(Math.abs(al-p)<.001)p=al;poe();laco=p!==al||arr?requestAnimationFrame(anda):0}
+ const vai=x=>{al=x;if(!laco){ult=performance.now();laco=requestAnimationFrame(anda)}};
+ function ve(e){const d=e.dataset;tv.innerHTML=`<video src="v/t-${d.n}.mp4" poster="v/p-${d.n}.webp" controls autoplay playsinline></video><a class="bt" target="_blank" rel="noopener" href="${zap(`Olá! Vi no site o vídeo da casa ${d.t}. Ela ainda está à venda?`)}">Perguntar sobre esta casa</a><button class="fx" aria-label="Fechar">×</button>`;tv.querySelector('.fx').onclick=()=>tv.close();tv.showModal();toca()}
+ tv.addEventListener('close',()=>{tv.innerHTML='';toca()});tv.addEventListener('click',e=>{if(e.target===tv)tv.close()});
+ rod.addEventListener('pointerdown',e=>{arr={x:e.clientX,a:al};mv=0});addEventListener('pointermove',e=>{if(!arr)return;const d=e.clientX-arr.x;mv=Math.max(mv,Math.abs(d));vai(arr.a-d/(rod.clientWidth*.8))});for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{if(arr){arr=null;vai(Math.round(al))}});rod.addEventListener('dragstart',e=>e.preventDefault());
+ C.forEach((e,i)=>e.onclick=()=>{if(mv>8)return;const d=Math.round(volta(i-al));d?vai(Math.round(al)+d):ve(e)});$$('.leg button').forEach((b,i)=>b.onclick=()=>vai(Math.round(al)+(i?1:-1)));
+ /* chegada: a roda gira e para */
+ if(!calmo){p=-2.6;let foi=0;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!foi){foi=1;vai(0)}toca()},{threshold:.3}).observe(rod)}poe();addEventListener('resize',poe)}
+
+/* ---------- mapa: "ver todos" volta para a vitrine já filtrada ---------- */
+$('#pai').addEventListener('click',e=>{const a=e.target.closest('a[href^="index.html?bairro="]');if(!a)return;e.preventDefault();const b=new URL(a.href).searchParams.get('bairro');$('#g').value='';$('#q').value='0';$('#p').value='99999999';$('#b').value=b;busca();$('#imoveis').scrollIntoView()});
+
+/* ---------- dia e noite em vídeo ---------- */
+{const p=$('#par'),[a,b]=p.querySelectorAll('video');let tocou=false;const pos=x=>p.style.setProperty('--x',lim(x,4,96)+'%');
+ p.addEventListener('pointermove',e=>{tocou=true;const r=p.getBoundingClientRect();pos((e.clientX-r.left)/r.width*100)});p.addEventListener('pointerdown',e=>{const r=p.getBoundingClientRect();tocou=true;pos((e.clientX-r.left)/r.width*100)});
+ new IntersectionObserver(([e])=>{[a,b].forEach(v=>e.isIntersecting&&!calmo?v.play().catch(()=>{}):v.pause())},{threshold:.1}).observe(p);
+ if(!calmo)addEventListener('scroll',()=>{if(tocou)return;const r=p.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)pos(88-76*lim((innerHeight-r.top)/(innerHeight+r.height)))},{passive:true})}
+</script>
+</body>
+</html>

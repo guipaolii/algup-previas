@@ -1,0 +1,57 @@
+
+:root{--dia:#e4e7ea;--noite:#0a1026;--marinho:#16224a;--azul:#1b4a97;--claro:#8fb4e6;--luz:#ffd995;--parede:#d9d4cb;--m:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 18px/1.45 "Ysabeau Office",Optima,Candara,sans-serif;background:var(--noite);color:#eef2fa;font-variant-numeric:tabular-nums;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"dlig" 0;overflow-x:clip}
+h1,h2{font-weight:300;line-height:.93;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,74px)}
+a{color:inherit}button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+@view-transition{navigation:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:3px 22px 5px;background:var(--luz);color:var(--marinho);font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background .25s,transform .25s}
+.bt:hover{background:#ffe7ba}.bt:active{transform:scale(.98)}
+
+/* menu */
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:30px;padding:16px var(--m);transition:color .5s}
+nav .lg{min-height:46px;display:flex;align-items:center;gap:14px;margin-right:auto;text-decoration:none;line-height:1;font-weight:700;letter-spacing:.12em;font-size:15px}
+nav .lg i{width:50px;height:27px;background:url(img/logo.png) center/contain no-repeat;transition:filter .5s}
+nav .lg i,.pe .lg i{filter:brightness(0) invert(1)}.claro nav .lg i{filter:none}
+nav a:not(.lg){text-decoration:none;font-weight:600;font-size:17px;padding:12px 0;position:relative}
+nav a:not(.lg):after{content:"";position:absolute;left:0;right:0;bottom:9px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+/* ficha */
+dialog{border:0;padding:0;margin:auto;width:min(860px,calc(100vw - 28px));max-height:92svh;background:#f3f1ec;color:var(--marinho);border-radius:4px;overflow:auto}
+dialog::backdrop{background:rgba(4,7,20,.8)}
+dialog[open]{animation:abre .4s cubic-bezier(.2,.8,.2,1)}@keyframes abre{from{opacity:0;transform:translateY(26px)}}
+.fic{display:grid;grid-template-columns:1.15fr 1fr}
+.fic img{width:100%;height:100%;min-height:380px;object-fit:cover;display:block}
+.fic>div{padding:34px 32px 32px;display:flex;flex-direction:column;gap:8px}
+.fic h3{font-size:29px;font-weight:400;line-height:1.05;letter-spacing:-.02em;padding-right:44px}
+.fic .pr{font-size:26px;font-weight:700;margin-top:8px}.fic .bt{margin-top:auto;background:var(--marinho);color:#fff}.fic .bt:hover{background:var(--azul)}
+.fic .ot{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-weight:600}
+.fx{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--marinho);font-size:28px;line-height:1;cursor:pointer}
+.setas{display:flex;gap:10px;margin:14px 0 18px}.setas button{width:52px;height:46px;border:1px solid #b9bfcc;background:none;border-radius:3px;font-size:22px;cursor:pointer}.setas button:hover{background:#fff}
+
+/* cartões: a foto abre como persiana */
+@property --ab{syntax:"<length>";inherits:false;initial-value:0px}
+.cts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(26px,3vw,44px) clamp(14px,1.8vw,26px)}
+.ct1{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:inherit;min-width:0}
+.ct1 .f{display:block;width:100%;flex:none;aspect-ratio:4/3;overflow:hidden;background:#c4c9d2;border-radius:2px}
+.escuro .ct1 .f{background:#121b3c}
+.ct1 img{display:block;width:100%;height:100%;object-fit:cover;--ab:0px;-webkit-mask-image:repeating-linear-gradient(#000 0 var(--ab),transparent var(--ab) 26px);mask-image:repeating-linear-gradient(#000 0 var(--ab),transparent var(--ab) 26px);transition:--ab 1s cubic-bezier(.3,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1)}
+.ct1.v img{--ab:26.5px}.ct1:hover img{transform:scale(1.06)}
+.ct1 b{display:block;font-size:21px;font-weight:700;letter-spacing:-.015em;margin-top:12px;line-height:1.1}
+.ct1 span:not(.f){display:block;font-size:16px;margin-top:3px}
+/* rodapé */
+.pe{padding:clamp(80px,10vw,150px) var(--m) 34px}
+.pe .ct{display:flex;flex-wrap:wrap;gap:30px 70px;align-items:end;justify-content:space-between;margin-top:44px}
+.pe address{font-style:normal;font-size:18px;line-height:1.5}
+.pe .fim{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;justify-content:space-between;margin-top:80px;padding-top:22px;border-top:1px solid rgba(160,185,240,.25);font-size:16px}
+.pe .lg i{display:block;width:74px;height:40px;background:url(img/logo.png) center/contain no-repeat}
+
+@media(max-width:820px){
+ nav{padding:10px var(--m);gap:0 20px;flex-wrap:wrap}nav .lg{font-size:15px;gap:10px;width:100%;margin:0;min-height:44px}nav .lg i{width:46px;height:25px}nav a:not(.lg){font-size:18px;padding:10px 0}
+ .fic{grid-template-columns:1fr}.fic img{min-height:0;height:auto;aspect-ratio:4/3}.fic>div{padding:22px 20px 22px}.fic h3{font-size:30px;padding:0}.fic .pr{font-size:28px}
+ .pe .bt{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
