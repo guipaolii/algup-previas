@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Papo de PISM</title>
+<meta name="claude:search" content="Landing page do Papo de PISM, acompanhamento pedagógico em Matemática, Física e Química para o PISM da UFJF. A rolagem faz um boneco desenhado subir o morro da noite ao amanhecer; há três experimentos interativos, o que o aluno recebe, vídeo e contato.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Acompanhamento em Matemática, Física e Química para o PISM da UFJF, durante todo o ano letivo.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Papo de PISM"><meta property="og:description" content="Matemática, Física e Química para o PISM da UFJF, durante todo o ano letivo."><meta property="og:type" content="website"><meta property="og:url" content="https://guipaolii.github.io/algup-previas/papo-de-pism-7923c4/"><meta property="og:image" content="https://guipaolii.github.io/algup-previas/papo-de-pism-7923c4/compartilhar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
+<style>
+:root{--noite:#1E1145;--fundo:#150B33;--roxo:#5A35B0;--laranja:#F08A4B;--sol:#F9D65C;--claro:#F1ECFB;--tinta:#1B1431;--giz:#F6F1FF;--serif:"Young Serif",Georgia,serif;color-scheme:only light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--noite);color:var(--giz);font:500 18px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(40px,6.2vw,92px)}
+a{color:inherit}canvas{display:block;width:100%;height:100%}
+:focus-visible{outline:3px solid var(--sol);outline-offset:4px;border-radius:6px}
+.caixa{width:min(1240px,100% - 40px);margin-inline:auto}
+/* barra */
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.topo.some{transform:translateY(-110%)}
+.marca{font-family:var(--serif);font-size:22px;text-decoration:none;opacity:0;transition:opacity .5s}.marca.on{opacity:1}
+.topo.dia{color:var(--tinta)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--sol);color:var(--tinta);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .3s}
+.bt:hover{transform:translateY(-3px) rotate(-1deg)}.topo .bt{min-height:46px;padding:0 20px;font-size:16px}
+/* subida */
+#subida{height:460vh;position:relative}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#120A2C}
+.palco>canvas{position:absolute;inset:0}
+.abre,.fecha{position:absolute;left:clamp(20px,5vw,80px);z-index:2;will-change:transform,opacity}
+.abre{top:clamp(92px,13vh,150px);max-width:min(860px,88vw)}
+.abre h1{font-size:clamp(64px,12.4vw,196px);line-height:.88;letter-spacing:-.035em}
+.abre p{margin-top:clamp(20px,3vh,34px);font-size:clamp(18px,1.7vw,24px);line-height:1.4;max-width:23em}
+.fecha{top:clamp(92px,14vh,160px);max-width:min(760px,86vw);color:var(--tinta);opacity:0}
+.fecha p{font-family:var(--serif);font-size:clamp(34px,5vw,74px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.tarja{position:absolute;inset:0 0 auto;height:50%;background:#000;z-index:5;animation:abre 1.2s .1s cubic-bezier(.7,0,.1,1) forwards}.tarja+.tarja{inset:auto 0 0}
+@keyframes abre{to{height:0}}
+/* experimentos */
+#materias{background:var(--noite);padding:clamp(90px,14vh,170px) 0 clamp(120px,20vh,220px);position:relative}
+#materias>.caixa>h2{max-width:10em}
+#materias>.caixa>p{margin-top:22px;max-width:30em;font-size:20px;color:#CFC2F2}
+.exp{position:relative;margin-top:clamp(60px,12vh,130px);min-height:min(760px,88vh)}
+.exp canvas{position:absolute;inset:0;touch-action:pan-y;-webkit-mask:linear-gradient(transparent,#000 14%,#000 91%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 14%,#000 91%,transparent) intersect,linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.exp .txt{position:relative;z-index:2;width:min(400px,100% - 40px);margin-left:clamp(20px,6.5vw,110px);padding-top:4vh;pointer-events:none}
+.exp.dir .txt{margin-left:auto;margin-right:clamp(20px,6.5vw,110px)}
+.exp h3{font-size:clamp(46px,5.6vw,84px)}
+.exp p{margin-top:14px;color:#CFC2F2}
+.conta{display:block;margin-top:26px;font-size:clamp(20px,2vw,27px);font-weight:700;color:var(--sol);min-height:1.6em}
+.exp label{display:block;margin-top:14px;font-size:16px;pointer-events:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:#6C54B8}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#6C54B8}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--laranja);border:4px solid var(--giz)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--laranja);border:4px solid var(--giz)}
+/* mesa */
+#recebe{background:var(--claro);color:var(--tinta);padding:clamp(70px,10vh,120px) 0 clamp(110px,18vh,200px);position:relative}
+.morro{position:absolute;left:0;right:0;bottom:100%;height:clamp(50px,9vw,150px);width:100%;display:block;margin-bottom:-1px}
+#recebe h2{max-width:11em}
+.mesa{margin-top:clamp(50px,8vh,90px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.folha{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:300px;will-change:transform;box-shadow:0 18px 40px #1b143118}
+.folha h3{font-size:clamp(28px,2.7vw,40px)}.folha p{margin-top:10px;line-height:1.45}
+.folha canvas{width:130px;height:130px;margin-left:-10px}
+.f1{grid-column:span 5;background:var(--sol)}.f2{grid-column:span 7;flex-direction:row;align-items:flex-end}.f3{grid-column:span 4}.f4{grid-column:span 4;background:var(--laranja)}.f5{grid-column:span 4;background:#D5C8F2}.f6{grid-column:span 12;background:var(--roxo);color:#fff;flex-direction:row;align-items:center;min-height:210px;justify-content:flex-start}
+.f6 h3{font-size:clamp(32px,4.4vw,64px)}.f6 p{max-width:32em}
+.notas{flex:0 0 46%;display:flex;align-items:flex-end;gap:14px;height:240px;position:relative;padding-top:26px}
+.notas small{position:absolute;top:0;left:0;font-size:14px}
+.notas span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700;font-size:16px}
+.notas i{display:block;border:3px solid var(--tinta);border-radius:10px 10px 0 0;height:calc(var(--h)*var(--k,1)*1%);background:var(--c)}
+/* cinema */
+#filme{background:var(--claro);color:var(--tinta);padding-bottom:clamp(100px,18vh,200px)}
+.sala{background:var(--fundo);color:var(--giz);border-radius:clamp(22px,4vw,48px);width:min(1400px,100% - 24px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;padding:clamp(40px,7vw,100px) clamp(22px,7vw,110px);position:relative;overflow:hidden}
+.sala::before{content:"";position:absolute;right:-8%;top:-10%;width:75%;height:120%;background:radial-gradient(closest-side,#5A35B0aa,transparent)}
+.sala>*{position:relative}.sala h2{font-size:clamp(38px,5vw,74px)}.sala p{margin-top:24px;font-size:20px;max-width:26em;color:#DDD3F7}
+.tela{justify-self:center;width:min(360px,100%);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;position:relative;box-shadow:0 0 120px #8D6BE066}
+.tela video{width:100%;height:100%;object-fit:cover;display:block}
+.toca{position:absolute;inset:0;border:0;background:linear-gradient(transparent 60%,#150b33aa);cursor:pointer;display:grid;place-items:end center;padding-bottom:13%}
+.toca span{background:var(--sol);color:var(--tinta);font:700 18px "Schibsted Grotesk",sans-serif;padding:18px 26px;border-radius:14px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}.toca:hover span{transform:scale(1.07)}
+.tocando .toca{display:none}
+/* degraus */
+#fale{background:linear-gradient(var(--claro),#FFD9A0 46%,#F6A15F);color:var(--tinta);position:relative;overflow:hidden}
+.fala{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:end}
+.fala>div:first-child{padding-bottom:clamp(50px,9vh,110px)}
+.fala h2{font-size:clamp(42px,5.6vw,84px)}
+.serie{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.serie button{min-height:54px;padding:0 20px;border-radius:14px;border:3px solid var(--tinta);background:none;color:inherit;font:700 17px "Schibsted Grotesk",sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.serie button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#diz{margin-top:20px;font-size:19px;min-height:4.7em;max-width:27em}
+.zap{margin-top:8px;background:#fff;border-radius:20px 20px 20px 4px;padding:18px 22px;max-width:400px;font-size:17px;line-height:1.4;box-shadow:0 16px 40px #1b143122}
+.acoes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.acoes .bt{background:var(--tinta);color:#fff}.acoes .bt+.bt{background:var(--roxo)}
+#aviso{margin-top:14px;font-size:15px;min-height:1.6em}
+.degraus{height:min(660px,80vh)}
+footer{background:var(--noite);padding:34px 0 44px}
+footer .caixa{display:flex;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;align-items:baseline;font-size:16px}
+footer b{font:400 30px var(--serif)}
+@media(max-width:820px){
+ body{font-size:17px}.abre{top:88px}.abre h1{font-size:clamp(68px,22vw,120px)}
+ #subida{height:380vh}
+ .exp,.exp.dir{min-height:0;margin-top:70px}.exp canvas{position:relative;height:410px}.exp .txt,.exp.dir .txt{margin:0 20px;width:auto;padding:0}
+ .mesa{gap:16px}.folha,.f2,.f6{grid-column:span 12;min-height:0;flex-direction:column;align-items:flex-start}.f2{align-items:stretch}.notas{flex:none;height:210px}
+ .sala,.fala{grid-template-columns:minmax(0,1fr)}.fala>div:first-child{padding:0}.degraus{height:400px}
+}
+@media(prefers-reduced-motion:reduce){.tarja{display:none}.bt,.topo{transition:none}#subida{height:220vh}}
+</style>
+</head>
+<body>
+<header class="topo" id="topo"><a class="marca" href="#subida">Papo de PISM</a><a class="bt" href="#fale">Falar com a gente</a></header>
+<main>
+<section id="subida" aria-label="Papo de PISM">
+ <div class="palco"><canvas id="cena" role="img" aria-label="Um estudante de mochila sobe o morro à noite, passa pelas placas PISM 1, PISM 2 e PISM 3 e chega ao alto quando amanhece."></canvas>
+  <div class="abre" id="abre"><h1>Papo<br>de PISM</h1><p>Acompanhamento em Matemática, Física e Química para o PISM da UFJF. O ano letivo inteiro, junto com o colégio.</p></div>
+  <div class="fecha" id="fecha"><p>São três provas, uma por ano. Ninguém precisa subir sozinho.</p></div>
+  <div class="tarja"></div><div class="tarja"></div>
+ </div>
+</section>
+
+<section id="materias">
+ <div class="caixa"><h2>Três matérias para entender mexendo</h2><p>Mova os controles: primeiro você vê acontecer, depois a fórmula faz sentido.</p></div>
+ <div class="exp" id="mat"><canvas aria-hidden="true"></canvas><div class="txt"><h3>Matemática</h3><p>Ajuste a altura até a bolinha cair no cesto. A curva é uma função do 2º grau.</p><output class="conta" for="r-mat"></output><label for="r-mat">Altura do arremesso<input id="r-mat" type="range" min="1.9" max="5" step="0.05" value="4.2"></label></div></div>
+ <div class="exp dir" id="fis"><canvas aria-hidden="true"></canvas><div class="txt"><h3>Física</h3><p>Puxe a lâmpada e solte. Fio mais longo, balanço mais lento.</p><output class="conta" for="r-fis"></output><label for="r-fis">Comprimento do fio<input id="r-fis" type="range" min="0.4" max="2" step="0.05" value="1.2"></label></div></div>
+ <div class="exp" id="qui"><canvas aria-hidden="true"></canvas><div class="txt"><h3>Química</h3><p>Mude o pH e veja o indicador trocar de cor.</p><output class="conta" for="r-qui"></output><label for="r-qui">pH da solução<input id="r-qui" type="range" min="1" max="13" step="0.5" value="3"></label></div></div>
+</section>
+
+<section id="recebe">
+ <svg class="morro" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#F1ECFB" d="M0 150V96C180 40 330 30 520 74s330 60 520 8 290-70 400-46v114z"/></svg>
+ <div class="caixa"><h2>O estudo sai da bagunça</h2>
+ <div class="mesa" id="mesa">
+  <article class="folha f1"><canvas data-obj="lista"></canvas><div><h3>Lista toda semana</h3><p>Exercícios das três matérias, do básico às questões no estilo PISM.</p></div></article>
+  <article class="folha f2"><div class="notas" id="notas"><small>exemplo ilustrativo</small><span><i style="--h:88;--c:#F9D65C"></i>Mat</span><span><i style="--h:34;--c:#F08A4B"></i>Fís</span><span><i style="--h:66;--c:#58B98B"></i>Quí</span></div><div><h3>Análise de cada aluno</h3><p>O desempenho mostra onde está a dificuldade e como você evolui.</p></div></article>
+  <article class="folha f3"><canvas data-obj="balao"></canvas><div><h3>Monitoria</h3><p>Um lugar para tirar as dúvidas.</p></div></article>
+  <article class="folha f4"><canvas data-obj="prova"></canvas><div><h3>Simulados</h3><p>Periódicos, para chegar na prova já acostumado com ela.</p></div></article>
+  <article class="folha f5"><canvas data-obj="alvo"></canvas><div><h3>Plano de estudos</h3><p>Orientação do que estudar e em que ordem.</p></div></article>
+  <article class="folha f6"><canvas data-obj="lampada"></canvas><div><h3>Junto com o colégio</h3><p>A gente acompanha o que você está vendo em sala e vai mais fundo.</p></div></article>
+ </div></div>
+</section>
+
+<section id="filme"><div class="sala"><div><h2>O Papo de PISM em meio minuto</h2><p>Queremos que você aprenda de verdade, desenvolva o raciocínio e construa uma base sólida para o PISM e para o que vier depois.</p></div>
+ <div class="tela" id="tela"><video src="video.mp4" poster="capa.jpg" preload="none" playsinline></video><button class="toca" type="button"><span>Assistir com som</span></button></div></div></section>
+
+<section id="fale"><div class="caixa fala"><div><h2>Em que série você está em 2027?</h2>
+ <div class="serie" id="serie"><button type="button" data-n="1" aria-pressed="true">1ª série</button><button type="button" data-n="2" aria-pressed="false">2ª série</button><button type="button" data-n="3" aria-pressed="false">3ª série</button></div>
+ <p id="diz" aria-live="polite"></p><div class="zap" id="zap"></div>
+ <div class="acoes"><a class="bt" id="b-zap" href="#fale">Chamar no WhatsApp</a><a class="bt" id="b-ig" href="#fale">Seguir no Instagram</a></div><p id="aviso" role="status"></p></div>
+ <div class="degraus"><canvas id="degraus" role="img" aria-label="Três degraus: PISM 1 com peso 2, PISM 2 com peso 3 e PISM 3 com peso 5."></canvas></div></div></section>
+</main>
+<footer><div class="caixa"><b>Papo de PISM</b><span>Matemática, Física e Química para o PISM da UFJF</span><span>Séries e pesos: edital 10/2026 da UFJF</span></div></footer>
+<script src="boneco.js"></script><script src="lenis.min.js"></script>
+<script>{
+// ===== CONTATO DO CLIENTE: preencher os dois antes de publicar =====
+const CONTATO = { whatsapp: '', instagram: '' }; // ex.: whatsapp '5532999999999', instagram 'papodepism'
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const CALMO = matchMedia('(prefers-reduced-motion:reduce)').matches, PARADO = /estatico/.test(location.search);
+const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, faixa = (x, a, b) => { const k = lim((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), cor = (a, b, k) => { a = rgb(a); b = rgb(b); return '#' + a.map((v, i) => Math.round(mix(v, b[i], k)).toString(16).padStart(2, '0')).join(''); };
+const passos = (lista, k) => { for (let i = 1; i < lista.length; i++) if (k <= lista[i][0]) return cor(lista[i - 1][1], lista[i][1], lim((k - lista[i - 1][0]) / (lista[i][0] - lista[i - 1][0]))); return lista[lista.length - 1][1]; };
+const num = (x, c = 1) => x.toFixed(c).replace('.', ',').replace('-', '−');
+const giz = () => { TINTA = '#F6F1FF'; FUNDO = '#2C1A63'; }, tinta = () => { TINTA = '#1B1431'; FUNDO = '#FBF7EE'; };
+
+// homenzinho ao vivo: em vez de chaves no tempo, persegue uma pose
+class Vivo extends Boneco {
+  constructor(o) { super(o, [{ t: 0 }], 0); this.s = { ...BASE }; this.v = {}; for (const m in MOLA) this.v[m] = 0; this.alvo = { ...BASE }; this.f = 0; this.vx = 0; this.c = ['feliz', 0]; this.k = []; }
+  pose(p, cara, t) { Object.assign(this.alvo, { inc: 0, cab: 0, rx: 0, acena: 0 }, p); if (cara && cara !== this.c[0]) this.c = [cara, t]; }
+  salta(t, a) { this.k = [{ t, pulo: a }]; }
+  anda(x, dt) { const u = this.h / 520, d = x - this.s.x; this.s.x = x; if (dt > 0) this.vx = mix(this.vx, lim(d / dt / u, -420, 420), Math.min(1, dt * 12)); this.f += lim(Math.abs(d) / u, 0, 26) / 62 * Math.PI; }
+  passo(dt) { const n = Math.max(1, Math.round(Math.min(dt, .05) * 240)); for (let i = 0; i < n; i++) for (const m in MOLA) { if (m === 'x') continue; const [w, z] = MOLA[m]; this.v[m] += (w * w * (this.alvo[m] - this.s[m]) - 2 * z * w * this.v[m]) / 240; this.s[m] += this.v[m] / 240; } }
+  em() { return { ...this.s, vx: this.vx, vi: this.v.inc, fase: this.f }; }
+  ult(t, campo) { return campo === 'cara' ? this.c : [undefined, 0]; }
+}
+// tela nítida que acompanha o tamanho
+function tela(cv) { const c = cv.getContext('2d'), o = { cv, c, W: 0, H: 0, ve: false }; const mede = () => { const d = Math.min(devicePixelRatio || 1, 1.75), r = cv.getBoundingClientRect(); o.W = r.width; o.H = r.height; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); c.setTransform(d, 0, 0, d, 0, 0); };
+  const ro = new ResizeObserver(mede); ro.observe(cv); mede(); const io = new IntersectionObserver(e => { o.ve = e[e.length - 1].isIntersecting; }, { rootMargin: '80px' }); io.observe(cv); return o; }
+const luz = (c, x, y, r, tom, a = 1) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, tom); g.addColorStop(1, tom.slice(0, 7) + '00'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; };
+
+// ---------- 1. A SUBIDA
+const cena = tela($('#cena')), eu = new Vivo({ mochila: '#F08A4B', sem: 1 }), prof = new Vivo({ gravata: '#F9D65C', oculos: 1, sem: 4 }), L = 3300, PLACAS = [900, 1700, 2500], ENC = 420;
+const G = x => { const sobe = X => -.27 * X; const y = x < L ? sobe(x) : sobe(L) + Math.pow((x - L) / 900, 2) * 260 * (x > L + 120 ? 1 : .2); return y + Math.sin(x * .006) * 15 + Math.sin(x * .017 + 1) * 5; };
+const semente = i => { const s = Math.sin(i * 91.7) * 43758.5; return s - Math.floor(s); };
+const ESTR = Array.from({ length: 190 }, (_, i) => [semente(i), semente(i + 500), semente(i + 900)]), CID = Array.from({ length: 230 }, (_, i) => [semente(i + 40), semente(i + 1300), semente(i + 2100)]);
+let q = 0, tPrev = 0, chegou = false; $('#abre').style.opacity = 1;
+function subida(t, dt) {
+  const { c, W, H } = cena, sec = $('#subida'), alvo = lim(-sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight)); q = PARADO || CALMO ? alvo : q + (alvo - q) * Math.min(1, dt * 5.5);
+  $('#abre').style.opacity = 1 - faixa(q, .05, .2); $('#abre').style.transform = `translateY(${-q * 260}px)`; const f = faixa(q, .84, .95); $('#fecha').style.opacity = f; $('#fecha').style.transform = `translateY(${(1 - f) * 50}px)`;
+  if (!cena.ve) return;
+  const s = lim(Math.min(H / 900, W / 620), .55, 1.25), fx = W * mix(W > 820 ? .6 : .46, W > 820 ? .68 : .37, faixa(q, .8, 1)), hx = q * L, base = H * .8, dia = faixa(q, .3, .95), wy = x => base + (G(x) - G(hx)) * s, sx = x => fx + (x - hx) * s;
+  // céu
+  let g = c.createLinearGradient(0, 0, 0, H * .86); g.addColorStop(0, passos([[0, '#0D0726'], [.45, '#1F1257'], [.75, '#5B4AA8'], [1, '#A9C4F2']], q)); g.addColorStop(.55, passos([[0, '#1B1049'], [.45, '#5A2F86'], [.75, '#E08A82'], [1, '#FFE2B0']], q)); g.addColorStop(1, passos([[0, '#33206F'], [.45, '#B4527A'], [.75, '#FFB067'], [1, '#FFC876']], q)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const est = 1 - faixa(q, .3, .7); if (est > 0) { c.fillStyle = '#fff'; for (const [a, b, d] of ESTR) { c.globalAlpha = est * (.3 + .7 * d) * (.65 + .35 * Math.sin(t * (1 + d * 2) + a * 50)); const r = .6 + d * 1.5; c.fillRect(((a - q * .06 + 1) % 1) * W, b * H * .66 + q * 60, r, r); } c.globalAlpha = 1; }
+  if (est > 0) { const lx = W * (W > 820 ? .86 : .8), ly = H * (W > 820 ? .17 : .475) + q * H * .35; luz(c, lx, ly, 190 * s, '#CDBBFF', est * .4); c.globalAlpha = est; c.fillStyle = '#F4EEFF'; c.beginPath(); c.arc(lx, ly, 34 * s, -2.15, 1.35); c.quadraticCurveTo(lx + 22 * s, ly - 4 * s, lx - 18.6 * s, ly - 28.4 * s); c.fill(); c.globalAlpha = 1; }
+  const sol = faixa(q, .55, 1); if (sol > 0) { const x = W * (W > 820 ? .8 : .72), y = H * mix(.86, .4, sol); luz(c, x, y, Math.max(W, H) * .62, '#FFF0B8', sol * .85); c.fillStyle = '#FFF6D6'; c.globalAlpha = Math.min(1, sol * 2); c.beginPath(); c.arc(x, y, 58 * s, 0, 7); c.fill(); c.globalAlpha = 1; }
+  // mar de morros, com neblina entre as camadas
+  [[.05, .6, 60, '#2A1A60', '#8D7CC9', '#D9B7CF'], [.1, .67, 70, '#241552', '#6A4FA6', '#B98DB4'], [.18, .75, 80, '#1D1046', '#4B2F86', '#80599B'], [.32, .86, 90, '#180C3B', '#331C69', '#4C2F7E']].forEach(([par, y0, amp, n, m, d], i) => {
+    const y = X => H * (y0 + q * .1 * (i + 1) * .5) + (Math.sin(X * .0031 + i * 2.1) * amp + Math.sin(X * .0083 + i * 5) * amp * .4 + Math.sin(X * .021 + i) * amp * .1) * s; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 14; x += 14) c.lineTo(x, y(x / s + hx * par)); c.lineTo(W, H); c.closePath(); c.fillStyle = passos([[0, n], [.6, m], [1, d]], q); c.fill();
+    if (i === 2) { const ac = 1 - faixa(q, .45, .85); if (ac > 0) for (const [a, b, k] of CID) { const x = ((a * 1.5 - hx * par / 1500 + 3) % 1.5) * W, yy = y(x / s + hx * par) + 12 + b * 85 * s; c.globalAlpha = ac * (.45 + .55 * Math.sin(t * (.6 + k) + a * 90) ** 2) * (1 - b * .5); c.fillStyle = k > .7 ? '#FFE9B8' : '#FFC46B'; c.fillRect(x, yy, 1.6 + k * 1.4, 1.6 + k * 1.4); } c.globalAlpha = 1; }
+    const nb = c.createLinearGradient(0, H * (y0 - .05), 0, H * (y0 + .22)); const tn = passos([[0, '#4A2F92'], [.6, '#F09A7E'], [1, '#FFE6BE']], q); nb.addColorStop(0, tn + '00'); nb.addColorStop(1, tn + '55'); c.fillStyle = nb; c.fillRect(0, H * (y0 - .05), W, H * .3); });
+  if (q > .7) { c.strokeStyle = '#1B1431'; c.lineWidth = 2.5; c.lineCap = 'round'; c.globalAlpha = faixa(q, .72, .85); for (let i = 0; i < 6; i++) { const x = ((t * 26 + i * 47 + (i % 3) * 20) % (W + 200)) - 100, y = H * .5 + (i % 3) * 26 - i * 9 + Math.sin(t + i) * 8, a = Math.sin(t * 7 + i) * 6; c.beginPath(); c.moveTo(x - 11, y - a); c.quadraticCurveTo(x - 4, y - 5, x, y); c.quadraticCurveTo(x + 4, y - 5, x + 11, y - a); c.stroke(); } c.globalAlpha = 1; }
+  // o morro da frente tem a cor da próxima seção: a subida vira a página
+  const hum = q < .62 ? giz : tinta; hum(); const traçoCor = TINTA;
+  for (const [i, x] of PLACAS.entries()) { const X = sx(x); if (X < -200 || X > W + 200) continue; const Y = wy(x), al = 335 * s; TINTA = '#120A2C'; traco(c, [[X, Y + 10], [X + 2, Y - al]], 11 * s, i); const passou = hx > x - 40; c.save(); c.translate(X, Y - al); c.rotate(-.05 + i * .04); if (passou && dia < .8) luz(c, 0, 0, 190 * s, '#F9D65C', .35 * (1 - dia)); c.beginPath(); c.roundRect(-88 * s, -36 * s, 176 * s, 72 * s, 12 * s); c.fillStyle = passou ? '#F9D65C' : '#8D74D6'; c.fill(); c.lineWidth = 5 * s; c.strokeStyle = '#120A2C'; c.stroke(); c.fillStyle = '#120A2C'; c.font = `900 ${42 * s}px "Schibsted Grotesk"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PISM ' + (i + 1), 0, 3 * s); c.restore(); }
+  { const x = L + 210, X = sx(x), Y = wy(x); if (X < W + 260) { TINTA = '#120A2C'; traco(c, [[X, Y + 8], [X, Y - 330 * s]], 9 * s, 9); c.beginPath(); const o = Math.sin(t * 3) * 7 * s; c.moveTo(X, Y - 288 * s); c.quadraticCurveTo(X + 70 * s, Y - 305 * s + o, X + 150 * s, Y - 280 * s - o); c.lineTo(X + 146 * s, Y - 200 * s - o); c.quadraticCurveTo(X + 70 * s, Y - 222 * s + o, X, Y - 204 * s); c.closePath(); c.fillStyle = '#5A35B0'; c.fill(); c.strokeStyle = '#120A2C'; c.lineWidth = 5 * s; c.stroke(); c.fillStyle = '#fff'; c.font = `900 ${40 * s}px "Schibsted Grotesk"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('UFJF', X + 73 * s, Y - 246 * s); } }
+  // quem sobe
+  const noite = 1 - faixa(q, .4, .62), junto = hx > ENC + 150, px = junto ? hx - 150 : ENC, h = 250 * s; eu.h = prof.h = h;
+  eu.anda(hx * s, dt); prof.anda(px * s, dt); TINTA = traçoCor; const topo = q > .95; if (topo && !chegou) { eu.salta(t, 60 * s); prof.salta(t + .16, 40 * s); } chegou = topo;
+  const perto = hx > ENC - 260 && !junto;
+  eu.pose(topo ? { bd: 136, cd: 10, be: 136, ce: 10, rx: .8 } : perto ? { bd: 118, cd: 14, acena: .7, inc: 3, rx: .9 } : { bd: 24, cd: 34, be: 18, ce: 30, inc: 5, rx: .9 }, topo ? 'festa' : perto ? 'rindo' : q < .06 ? 'serio' : 'feliz', t);
+  prof.pose(topo ? { bd: 60, cd: 80, be: 120, ce: 10, rx: .8 } : { bd: 62, cd: 52, be: 16, ce: 10, inc: junto ? 5 : 0, rx: junto ? .9 : -.9 }, topo ? 'rindo' : 'feliz', t);
+  const des = (b, X, Y) => { b.chao = Y; const real = b.s.x; b.s.x = X; b.desenha(c, t); b.s.x = real; };
+  eu.passo(dt); prof.passo(dt);
+  const cx = fx + 10 * s, cy = wy(hx) - h * .9; if (noite > 0) { c.save(); c.globalAlpha = noite * .5; g = c.createLinearGradient(cx, cy, cx + 430 * s, cy); g.addColorStop(0, '#FFF1B8'); g.addColorStop(1, '#FFF1B800'); c.fillStyle = g; const m = Math.sin(t * 1.4) * 12 * s; c.beginPath(); c.moveTo(cx + 12 * s, cy); c.lineTo(cx + 430 * s, cy - 150 * s + m); c.lineTo(cx + 430 * s, cy + 90 * s + m); c.closePath(); c.fill(); c.restore(); }
+  const pX = sx(px), pY = wy(px); if (noite > 0) luz(c, pX + 60 * s, pY - 120 * s, 250 * s, '#FFB45C', noite * .5); des(prof, pX, pY + 3);
+  { const [mx, my] = prof.mao.d; TINTA = '#120A2C'; c.save(); c.translate(mx, my); c.rotate(Math.sin(t * 2.3) * .12); c.beginPath(); c.roundRect(-13 * s, 8 * s, 26 * s, 34 * s, 6 * s); c.fillStyle = mix(0, 1, noite) > .3 ? '#FFE08A' : '#F6F1FF'; c.fill(); c.lineWidth = 4 * s; c.strokeStyle = noite > .5 ? '#F6F1FF' : '#1B1431'; c.stroke(); c.beginPath(); c.arc(0, 8 * s, 9 * s, Math.PI, 0); c.stroke(); c.restore(); if (noite > 0) luz(c, mx, my + 24 * s, 70 * s, '#FFE9A8', noite * .9); TINTA = traçoCor; }
+  des(eu, fx, wy(hx) + 3);
+  c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 10; x += 10) { const y = wy(hx + (x - fx) / s), m = H + 220 - 290 * faixa(q, .78, 1), d = 34 * s; c.lineTo(x, y < m - 200 ? y : Math.min(y, m) - d * Math.log(1 + Math.exp(-Math.abs(y - m) / d))); } c.lineTo(W, H); c.closePath(); c.fillStyle = '#1E1145'; c.fill();
+  c.strokeStyle = '#3B2580'; c.lineWidth = 3 * s; c.lineCap = 'round'; const x0 = Math.floor((hx - fx / s) / 46) - 1; for (let i = x0; i < x0 + W / s / 46 + 3; i++) { const r = semente(i + 7000), x = i * 46 + r * 30, X = sx(x), Y = wy(x); if (Y > H + 130 - 290 * faixa(q, .78, 1)) continue; c.beginPath(); for (const d of [-5, 0, 5]) { c.moveTo(X + d * s, Y + 1); c.lineTo(X + (d * 2 + Math.sin(t * 1.6 + i) * 2) * s, Y - (8 + r * 12) * s); } c.stroke(); }
+}
+
+// ---------- 2. EXPERIMENTOS
+const chaoGiz = (c, x0, x1, y) => traco(c, [[x0, y], [mix(x0, x1, .35), y - 2], [mix(x0, x1, .7), y + 2], [x1, y]], 5, 77);
+const palcoDe = (tl, dir) => { const m = tl.W < 700, a = m ? 16 : dir ? tl.W * .06 : tl.W * .42, b = m ? tl.W - 16 : dir ? tl.W * .58 : tl.W * .95; return { m, a, b, y: tl.H - (m ? 40 : 70), s: Math.min((b - a) / 760, tl.H / 640) }; };
+// Matemática: parábola pela mão, com vértice em x = 2,5 m
+const T1 = tela($('#mat canvas')), r1 = $('#r-mat'), b1 = new Vivo({ mochila: '#F08A4B', sem: 1 }); let voo = -1, fim = 0, hAlt = 4.2;
+const lanca = () => { hAlt = +r1.value; voo = 0; fim = 0; const a = -(hAlt - 1.5) / 6.25; $('#mat .conta').textContent = `y = ${num(a, 2)}(x − 2,5)² + ${num(hAlt, 2)}`; }; r1.addEventListener('input', lanca); lanca();
+function matematica(t, dt) {
+  const { c, W, H } = T1, p = palcoDe(T1), M = Math.min((p.b - p.a) / 8.1, (p.y - 20) / 5.6), ox = p.a + 1 * M, X = x => ox + x * M, Y = y => p.y - y * M, h = 1.72 * M; giz(); c.clearRect(0, 0, W, H); luz(c, X(3.4), Y(1.6), 5 * M, '#5A35B0', .75); chaoGiz(c, p.a, p.b, p.y);
+  const a = -(hAlt - 1.5) / 6.25, y = x => a * (x - 2.5) ** 2 + hAlt, cai = 2.5 + Math.sqrt((hAlt - .75) / -a), CES = 6.1, ok = Math.abs(cai - CES) < .33, solo = 2.5 + Math.sqrt((hAlt - .12) / -a), fimX = ok ? cai : solo;
+  c.fillStyle = '#F9D65C'; for (let x = .15; x < fimX; x += .17) { c.globalAlpha = .75; c.beginPath(); c.arc(X(x), Y(y(x)), Math.max(1.6, M * .028), 0, 7); c.fill(); } c.globalAlpha = 1;
+  traco(c, [[X(CES - .36), Y(.78)], [X(CES - .27), p.y]], 5, 3); traco(c, [[X(CES + .36), Y(.78)], [X(CES + .27), p.y]], 5, 4); c.strokeStyle = TINTA; c.lineWidth = 5; c.beginPath(); c.ellipse(X(CES), Y(.78), .36 * M, .09 * M, 0, 0, 7); c.stroke();
+  if (voo >= 0) { voo += dt * 3.6; if (voo > fimX && !fim) { fim = t; if (ok) b1.salta(t, 34); } if (fim && t - fim > 2) { voo = 0; fim = 0; } }
+  const bx = Math.min(voo, fimX), by = fim ? (ok ? mix(.75, .2, lim((t - fim) * 5)) : .12) : y(bx); if (!(fim && ok && t - fim > .2)) { c.save(); c.translate(X(bx), Y(by)); c.rotate(bx * 2.4); c.beginPath(); for (let i = 0; i < 9; i++) { const g = i / 9 * 6.28, r = .13 * M * (.82 + .3 * semente(i + 3)); c.lineTo(Math.cos(g) * r, Math.sin(g) * r); } c.closePath(); c.fillStyle = '#F6F1FF'; c.fill(); c.restore(); }
+  b1.h = h; b1.chao = p.y; b1.s.x = X(-.25); if (fim) b1.pose(ok ? { bd: 136, cd: 10, be: 136, ce: 10 } : { bd: 26, cd: 16, be: 18, ce: 8, cab: 9, inc: 4, rx: .6 }, ok ? 'festa' : 'triste', t); else b1.pose(voo < .5 ? { bd: 140, cd: -10, inc: 7, rx: .9 } : { bd: 70, cd: 14, rx: .9, cab: -7 }, 'uau', t); b1.passo(dt); b1.desenha(c, t);
+  if (fim && ok) { c.fillStyle = '#F9D65C'; c.font = `900 ${Math.max(20, .42 * M)}px "Schibsted Grotesk"`; c.textAlign = 'center'; c.fillText('Cesta!', X(CES), Y(1.35) - lim((t - fim) * 4) * 14); }
+}
+// Física: pêndulo simples integrado passo a passo; a lâmpada ilumina a cena
+const T2 = tela($('#fis canvas')), r2 = $('#r-fis'), b2 = new Vivo({ mochila: '#F08A4B', sem: 2 }); let ang = .55, va = 0, puxa = false, Lf = 1.2, bob = [0, 0], piv = [0, 0], ME = 1;
+const fio = () => { $('#fis .conta').textContent = `T = 2π√(L/g) = ${num(2 * Math.PI * Math.sqrt(r2.value / 9.8), 2)} s`; if (Math.abs(ang) < .2 && Math.abs(va) < .4) va = 1.3; }; r2.addEventListener('input', fio); fio();
+const pega = e => { const r = T2.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+T2.cv.addEventListener('pointerdown', e => { const [x, y] = pega(e); if (Math.hypot(x - bob[0], y - bob[1]) < 80) { puxa = true; T2.cv.setPointerCapture(e.pointerId); T2.cv.style.cursor = 'grabbing'; } });
+T2.cv.addEventListener('pointermove', e => { const [x, y] = pega(e); if (puxa) { ang = lim(Math.atan2(x - piv[0], Math.max(8, y - piv[1])), -1.15, 1.15); va = 0; } else T2.cv.style.cursor = Math.hypot(x - bob[0], y - bob[1]) < 80 ? 'grab' : ''; });
+for (const ev of ['pointerup', 'pointercancel']) T2.cv.addEventListener(ev, () => { puxa = false; T2.cv.style.cursor = ''; });
+T2.cv.addEventListener('touchmove', e => { if (puxa) e.preventDefault(); }, { passive: false });
+function fisica(t, dt) {
+  const { c, W, H } = T2, p = palcoDe(T2, true); Lf += (r2.value - Lf) * Math.min(1, dt * 6); giz(); c.clearRect(0, 0, W, H); ME = (p.y - H * .13) / 2.75; piv = [mix(p.a, p.b, .56), H * .13];
+  if (!puxa) for (let i = 0; i < 8; i++) { va += (-9.8 / Lf * Math.sin(ang) - va * .035) * dt / 8; ang += va * dt / 8; } if (!puxa && !CALMO && Math.abs(ang) < .12 && Math.abs(va) < .25) va *= 1.02;
+  bob = [piv[0] + Math.sin(ang) * Lf * ME, piv[1] + Math.cos(ang) * Lf * ME]; const [x, y] = bob;
+  luz(c, x, y + 30, 2.3 * ME, '#FFC46B', .5); c.save(); c.translate(x, y); c.rotate(-ang); const g = c.createLinearGradient(0, 0, 0, 2.6 * ME); g.addColorStop(0, '#FFE9A899'); g.addColorStop(1, '#FFE9A800'); c.fillStyle = g; c.beginPath(); c.moveTo(-22, 16); c.lineTo(22, 16); c.lineTo(1 * ME, 2.6 * ME); c.lineTo(-1 * ME, 2.6 * ME); c.fill(); c.restore();
+  chaoGiz(c, p.a, p.b, p.y); traco(c, [[piv[0] - 70, piv[1]], [piv[0] + 70, piv[1]]], 6, 5); c.strokeStyle = TINTA; c.lineWidth = 3.5; c.beginPath(); c.moveTo(...piv); c.lineTo(x, y - 18); c.stroke();
+  c.setLineDash([3, 10]); c.globalAlpha = .45; c.beginPath(); c.arc(piv[0], piv[1], Lf * ME, Math.PI / 2 - 1, Math.PI / 2 + 1); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+  c.save(); c.translate(x, y); c.rotate(-ang); c.beginPath(); c.moveTo(-14, -20); c.lineTo(14, -20); c.lineTo(38, 14); c.lineTo(-38, 14); c.closePath(); c.fillStyle = '#F08A4B'; c.fill(); c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = TINTA; c.stroke(); c.beginPath(); c.arc(0, 17, 13, 0, Math.PI); c.fillStyle = '#FFF3C4'; c.fill(); c.restore();
+  b2.h = Math.min(1.5 * ME, 330); b2.chao = p.y; b2.s.x = mix(p.a, p.b, p.m ? .14 : .1); const o = lim((x - b2.s.x) / 300 - .6, -1, 1); b2.pose(puxa ? { bd: 118, cd: 10, be: 20, inc: 5, rx: .9 } : { bd: 64, cd: 66, be: 20, ce: 10, cab: o * 9, rx: .5 + o * .5 }, puxa ? 'uau' : 'feliz', t); b2.passo(dt); b2.desenha(c, t);
+}
+// Química: indicador natural (cores aproximadas do repolho roxo)
+const T3 = tela($('#qui canvas')), r3 = $('#r-qui'), b3 = new Vivo({ mochila: '#F08A4B', oculos: 1, sem: 3 }); let ph = 3, gota = 9; const PH = [[1, '#E3344B'], [3, '#EE5A8C'], [5, '#B95BC4'], [7, '#7A55D6'], [9, '#3E7FD8'], [11, '#2FA98A'], [13, '#D9D23C']];
+const nomePh = () => { const v = +r3.value; $('#qui .conta').textContent = `pH ${num(v, v % 1 ? 1 : 0)}: ${v < 7 ? 'ácido' : v > 7 ? 'básico' : 'neutro'}`; gota = 0; }; r3.addEventListener('input', nomePh); nomePh();
+function quimica(t, dt) {
+  const { c, W, H } = T3, p = palcoDe(T3), k = p.m ? Math.min(p.s * 1.42, 1) : p.s * 1.12, x = mix(p.a, p.b, p.m ? .65 : .6), y = p.y; ph += (r3.value - ph) * Math.min(1, dt * 3); gota += dt; const tom = passos(PH, ph); giz(); c.clearRect(0, 0, W, H); luz(c, x, y - 150 * k, 480 * k, tom, .55); chaoGiz(c, p.a, p.b, y);
+  const forma = () => { c.beginPath(); c.moveTo(x - 38 * k, y - 400 * k); c.lineTo(x - 38 * k, y - 270 * k); c.lineTo(x - 172 * k, y - 42 * k); c.quadraticCurveTo(x - 190 * k, y - 4, x - 148 * k, y - 4); c.lineTo(x + 148 * k, y - 4); c.quadraticCurveTo(x + 190 * k, y - 4, x + 172 * k, y - 42 * k); c.lineTo(x + 38 * k, y - 270 * k); c.lineTo(x + 38 * k, y - 400 * k); };
+  c.save(); forma(); c.clip(); c.fillStyle = '#ffffff12'; c.fillRect(x - 200 * k, y - 420 * k, 400 * k, 420 * k); c.beginPath(); c.moveTo(x - 200 * k, y); for (let i = -200; i <= 200; i += 8) c.lineTo(x + i * k, y - (185 + Math.sin(i * .03 + t * 2.4) * (4 + 9 * Math.max(0, 1 - gota))) * k); c.lineTo(x + 200 * k, y); c.closePath(); c.fillStyle = tom; c.fill(); const g = c.createLinearGradient(0, y - 190 * k, 0, y); g.addColorStop(0, '#ffffff55'); g.addColorStop(.5, '#ffffff00'); c.fillStyle = g; c.fill();
+  for (let i = 0; i < 16; i++) { const u = (t * (.16 + semente(i) * .2) + semente(i + 60)) % 1; c.globalAlpha = .6 * (1 - u); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.arc(x + (semente(i + 20) - .5) * 230 * (1 - u * .5) * k + Math.sin(t * 2 + i) * 5, y - u * 180 * k, (3 + semente(i + 9) * 8) * k, 0, 7); c.stroke(); } c.globalAlpha = 1; c.restore();
+  forma(); c.strokeStyle = TINTA; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round'; c.stroke(); traco(c, [[x - 54 * k, y - 400 * k], [x + 54 * k, y - 400 * k]], 7, 8);
+  if (gota < .42) { const yy = mix(y - 470 * k, y - 190 * k, (gota / .42) ** 2); c.fillStyle = tom; c.beginPath(); c.arc(x, yy, 9 * k, 0, Math.PI); c.lineTo(x, yy - 20 * k); c.fill(); }
+  b3.h = Math.min(330 * k, 340); b3.chao = y; b3.s.x = x - (p.m ? 215 : 310) * k; b3.pose(gota < .8 ? { bd: 128, cd: 6, inc: 4, rx: .8 } : { bd: 78, cd: 30, be: 40, ce: 70, rx: .8, cab: 4 }, gota < .8 ? 'uau' : 'feliz', t); b3.passo(dt); b3.desenha(c, t);
+}
+
+// ---------- 3. A MESA: as folhas chegam tortas e se arrumam com a rolagem
+const folhas = $$('.folha').map((e, i) => ({ e, i, k: 0, d: [[-90, 120, -13], [130, 60, 9], [-150, 160, 15], [40, 220, -18], [170, 130, 12], [-60, 170, -6]][i] })), icones = $$('[data-obj]').map(cv => tela(cv));
+let boil = -1;
+function mesa(t, dt) {
+  if (!CALMO && !PARADO) for (const f of folhas) { const r = f.e.getBoundingClientRect(), topo = r.top - (f.y || 0), alvo = faixa(innerHeight - topo, innerHeight * .02, innerHeight * .62); if (topo > innerHeight * 1.6 || topo < -innerHeight * 1.5) continue; f.k += (alvo - f.k) * Math.min(1, dt * 6); const u = 1 - f.k, m = innerWidth < 820 ? .35 : 1; f.y = f.d[1] * u; f.e.style.transform = `translate(${f.d[0] * u * m}px,${f.y}px) rotate(${f.d[2] * u}deg)`; if (f.i === 1) $('#notas').style.setProperty('--k', faixa(f.k, .5, 1)); }
+  const b = Math.floor(t * 5); if (b !== boil) { boil = b; tinta(); for (const o of icones) if (o.ve || PARADO) { o.c.clearRect(0, 0, o.W, o.H); obj(o.c, o.cv.dataset.obj, o.W / 2, o.H / 2, o.W / 145, Math.sin(b * .9) * 3); } }
+}
+
+// ---------- 4. DEGRAUS: a altura é o peso de cada módulo
+const T4 = tela($('#degraus')), b4 = new Vivo({ mochila: '#F08A4B', sem: 1 }), PESO = [2, 3, 5]; let n = 1, dx = null, dy = null;
+const DIZ = ['O PISM 1 é a porta de entrada: sem ele não dá para fazer o 2 e o 3. Tem peso 2 na nota final.', 'O PISM 2 é para quem já fez o PISM 1. Tem peso 3 na nota final.', 'O PISM 3 fecha a conta: vale metade do peso total e é quando você escolhe o curso.'];
+let relogio = 0;
+function escolhe(v, pula) { n = v; $$('#serie button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n == v)); $('#diz').textContent = DIZ[v - 1]; const msg = `Oi! Vi o site do Papo de PISM. Vou fazer o PISM ${v} e quero saber como funciona.`; $('#zap').textContent = msg; if (pula) b4.salta(relogio, 90);
+  if (CONTATO.whatsapp) $('#b-zap').href = `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(msg)}`; if (CONTATO.instagram) $('#b-ig').href = `https://instagram.com/${CONTATO.instagram}`; }
+$('#serie').addEventListener('click', e => { const b = e.target.closest('button'); if (b) escolhe(+b.dataset.n, true); }); escolhe(1);
+for (const [id, campo, nome] of [['#b-zap', 'whatsapp', 'o número do WhatsApp'], ['#b-ig', 'instagram', 'o @ do Instagram']]) $(id).addEventListener('click', e => { if (!CONTATO[campo]) { e.preventDefault(); $('#aviso').textContent = `Prévia do site: falta preencher ${nome}.`; } });
+function degraus(t, dt) {
+  const { c, W, H } = T4, l = W / 3, un = H * .125, h = Math.min(H * .29, 220); tinta(); c.clearRect(0, 0, W, H);
+  PESO.forEach((p, i) => { const y = H - p * un, on = n === i + 1; c.fillStyle = ['#F9D65C', '#F08A4B', '#5A35B0'][i]; c.globalAlpha = on ? 1 : .82; c.fillRect(i * l, y, l + 1, H); c.globalAlpha = 1; traco(c, [[i * l + (i ? 0 : 4), y], [(i + 1) * l - 3, y]], 6, i); if (i) traco(c, [[i * l, y], [i * l, H - PESO[i - 1] * un]], 6, i + 5); c.fillStyle = i > 1 ? '#fff' : '#1B1431'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `900 ${Math.min(l * .23, 46)}px "Schibsted Grotesk"`; c.fillText('PISM ' + (i + 1), (i + .5) * l, y + Math.min(l * .3, 68)); c.font = `500 ${Math.min(l * .15, 22)}px "Schibsted Grotesk"`; c.fillText('peso ' + p, (i + .5) * l, y + Math.min(l * .5, 102)); });
+  const ax = (n - .5) * l, ay = H - PESO[n - 1] * un; if (dx === null) { dx = ax; dy = ay; } const k = Math.min(1, dt * 7); dx += (ax - dx) * k; dy += (ay - dy) * k; const mov = Math.abs(ax - dx) > 12; b4.h = h; b4.chao = dy; b4.anda(dx, dt); b4.pose(mov || n === 3 ? { bd: 136, cd: 10, be: 136, ce: 10 } : { bd: 128, cd: 12, acena: .8, rx: -.6 }, mov || n === 3 ? 'festa' : 'feliz', t); b4.passo(dt); b4.desenha(c, t);
+}
+
+// ---------- vídeo, barra e motor
+const vid = $('#tela video'); $('.toca').addEventListener('click', () => { vid.controls = true; $('#tela').classList.add('tocando'); vid.play().catch(() => {}); });
+let yAnt = 0; function barra() { const y = scrollY, tp = $('#topo'); if (Math.abs(y - yAnt) > 6) { tp.classList.toggle('some', y > yAnt && y > innerHeight * .5); yAnt = y; } $('.marca').classList.toggle('on', y > innerHeight * .6); const r = $('#recebe').getBoundingClientRect().top; tp.classList.toggle('dia', r < 40 || (q > .7 && $('#subida').getBoundingClientRect().bottom > 80)); }
+const lenis = !CALMO && !PARADO && window.Lenis ? new Lenis({ lerp: .085, wheelMultiplier: .9, anchors: true }) : null;
+function quadro(ms) { const t = ms / 1000, dt = Math.min(.05, tPrev ? t - tPrev : .016); tPrev = t; relogio = t; lenis?.raf(ms); if (!CALMO) ferver(t);
+  subida(t, dt); if (T1.ve) matematica(t, dt); if (T2.ve) fisica(t, dt); if (T3.ve) quimica(t, dt); mesa(t, dt); if (T4.ve) degraus(t, dt); barra(); requestAnimationFrame(quadro); }
+document.fonts.ready.then(() => { boil = -1; }); requestAnimationFrame(quadro);
+}</script>
+</body>
+</html>
