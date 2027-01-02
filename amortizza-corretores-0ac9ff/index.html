@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Amortizza para corretores · piloto</title>
+<meta name="description" content="Simule o financiamento do seu cliente e mande pelo WhatsApp.">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format('woff2');font-weight:300 800;font-display:swap}
+:root{--petroleo:#01717a;--fundo:#015d64;--noite:#0b2429;--tinta:#162a33;--cinza:#5e6a67;--agua:#eaf4f2;--branco:#fff;--laranja:#ff5a14;--m:clamp(18px,4.5vw,72px)}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tinta);background:var(--branco);font-size:18px;line-height:1.5;overflow-x:clip;position:relative}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}h2{font-size:clamp(36px,5.2vw,76px)}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:6px;background:var(--laranja);color:#fff;font-weight:600;font-size:18px;text-decoration:none;transition:background .35s,transform .35s}
+.bt{background:#d93f00}.bt:hover{background:#b93500}.bt:active{transform:scale(.98)}
+
+/* topo */
+.nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px var(--m);color:#fff}
+.nav img{height:34px;display:block}.nav div{display:flex;gap:30px;align-items:center}.nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}.nav a.c{border-bottom:2px solid #ffffff66;min-height:32px}.nav a.c:hover{border-color:#fff}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;max-height:1100px;color:#fff;background:radial-gradient(90% 70% at 62% 62%,#0a9a97 0,#02777d 45%,#015a61 100%);overflow:clip}
+.hero .tx{position:absolute;left:var(--m);top:clamp(104px,15vh,168px);width:min(56vw,900px);z-index:2;pointer-events:none}
+.hero h1{font-size:clamp(48px,7.1vw,116px);line-height:.94}
+.hero .tx p{margin-top:22px;font-size:clamp(18px,1.55vw,23px);max-width:26em;color:#e3f5f3}
+#escada{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;touch-action:pan-y;cursor:grab}#escada.g{cursor:grabbing}
+.res{position:absolute;z-index:3;right:var(--m);top:clamp(104px,15vh,168px);width:min(31vw,430px)}
+.res dl{display:grid;gap:0}.res dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #ffffff3d;padding:11px 0}
+.res dt{color:#d5efec;font-size:17px}.res dd{margin:0;font-weight:600;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .g dd{font-size:clamp(34px,3.7vw,58px);line-height:1}.res .g{border:0;padding-top:0;flex-wrap:wrap}.res .g p{width:100%;text-align:right;color:#d5efec;font-size:17px;margin-top:-6px}
+.ctl{display:grid;gap:10px;margin-top:14px}.ctl label{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;font-size:16px;color:#d5efec}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:#ffffff70}input[type=range]::-moz-range-track{height:3px;background:#ffffff70}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9.5px;box-shadow:0 3px 10px #00303566}input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+.dica{position:absolute;z-index:3;left:0;top:0;pointer-events:none;background:#fff;color:var(--tinta);font-weight:600;font-size:16px;padding:8px 14px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .35s;font-variant-numeric:tabular-nums}.dica::before,.dica::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--laranja);border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin:0 9px 1px 1px}.dica::after{transform:rotate(225deg);margin:0 1px 1px 9px}
+.nota{position:absolute;left:var(--m);right:var(--m);bottom:16px;font-size:14px;color:#d5efec;z-index:2;pointer-events:none}
+
+/* bolinha que viaja */
+#viaja{position:absolute;left:0;top:0;z-index:6;border-radius:50%;pointer-events:none;visibility:hidden;background:radial-gradient(circle at 33% 30%,#ffc08a,#ff7a24 36%,#e03400);box-shadow:0 10px 22px #00252955;will-change:transform}
+
+/* recebe */
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center;padding:clamp(96px,13vw,200px) var(--m) clamp(90px,11vw,170px);background:var(--agua)}
+.rec p{margin-top:24px;max-width:27em;font-size:20px;color:#3d4d4f}
+.fone{position:relative;width:min(100%,390px);aspect-ratio:390/780;justify-self:center;border-radius:52px;background:#0d1b1f;padding:11px;box-shadow:0 50px 90px -30px #01474d8c,0 0 0 1px #35535a inset;transform:perspective(1500px) rotateY(var(--ry,-9deg)) rotateX(3deg)}
+.tela{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#e9e3d8;display:flex;flex-direction:column}
+.cab{background:#0d4f55;color:#fff;padding:42px 20px 14px;font-weight:600;font-size:19px;display:flex;justify-content:space-between;align-items:baseline}.cab span{font-weight:400;font-size:14px;color:#cfe9e7}
+.chat{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end;min-height:0}
+.b{max-width:86%;padding:10px 13px;border-radius:14px;background:#fff;font-size:16px;line-height:1.36}.b.eu{align-self:flex-end;width:86%;background:#d5f3cb}
+.b.sai{transform-origin:100% 100%;transition:transform .6s cubic-bezier(.2,1.25,.35,1),opacity .3s;transform:scale(.6) translateY(50px);opacity:0}.b.sai.ok{transform:none;opacity:1}
+.b canvas{display:block;width:100%;height:118px;border-radius:9px;background:#02777d;margin-bottom:9px}
+.env{display:flex;align-items:center;gap:10px;padding:10px 14px 24px}.env i{flex:1;height:46px;border-radius:23px;background:#fff;font-style:normal;color:#75807e;padding:0 18px;display:flex;align-items:center;font-size:16px}
+.alvo{width:46px;height:46px;border-radius:50%;background:#0d4f55;display:grid;place-items:center;transition:background .3s}.alvo svg{width:20px;fill:#fff;transform:translateX(1px)}
+.cop{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}.bt.l{background:transparent;color:var(--fundo);box-shadow:0 0 0 2px var(--fundo) inset}.bt.l:hover{background:var(--fundo);color:#fff}
+
+/* perguntas */
+.per{background:var(--noite);color:#fff;padding:clamp(84px,10vw,160px) var(--m) clamp(70px,7vw,110px)}
+.per h2{max-width:13em}.pal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;margin-top:clamp(40px,5vw,76px);align-items:end}
+.q{display:grid}.q button{all:unset;box-sizing:border-box;cursor:pointer;padding:22px 0 22px 0;border-top:1px solid #ffffff26;font-size:clamp(22px,2.1vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15;color:#8fb0b0;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
+.q button:hover{color:#fff}.q button[aria-selected=true]{color:#fff;padding-left:30px;background:radial-gradient(circle at 9px 50%,var(--laranja) 8px,transparent 9px)}.q button:focus-visible{outline:3px solid var(--laranja)}
+.graf canvas{display:block;width:100%;height:clamp(280px,36vw,500px)}
+.resp{font-size:clamp(20px,1.8vw,27px);line-height:1.35;min-height:5.5em;padding-top:22px;color:#d8ebea}.resp b{color:#ff9a52;font-weight:600}
+
+/* vídeos */
+.vid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.2fr) minmax(0,3.2fr);gap:clamp(18px,2.4vw,40px);align-items:end;padding:clamp(90px,11vw,180px) var(--m)}
+.vid p{margin-top:22px;color:var(--cinza);max-width:20em;font-size:20px}.vid>div{padding-bottom:8%}
+.v{position:relative;border-radius:10px;overflow:hidden;background:#0b2429;aspect-ratio:9/16;border:0;padding:0;display:block;width:100%}.v:nth-of-type(2){margin-bottom:12%}
+.v video{width:100%;height:100%;object-fit:cover;display:block}.v span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--tinta);font-weight:600;font-size:16px;padding:9px 15px;border-radius:6px;transition:opacity .3s}.v.toca span{opacity:0}.v.toca:hover span{opacity:1}
+
+/* cadastro */
+.cad{position:relative;color:#fff;background:#015a61 url(img/bg.webp) center/cover;padding:clamp(80px,9vw,150px) var(--m)}
+.cad .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:6vw;align-items:start}
+.cad ol{list-style:none;padding:0;margin-top:44px;display:grid;gap:0;max-width:30em}.cad li{display:grid;grid-template-columns:6.2em 1fr;gap:16px;padding:16px 0;border-top:1px solid #ffffff4d;font-size:20px;line-height:1.35}.cad li b{font-weight:600}
+form,.feito{background:#fff;color:var(--tinta);border-radius:10px;padding:clamp(24px,3vw,42px);display:grid;gap:18px;box-shadow:0 40px 80px -30px #00252999}
+form h3,.feito h3{font-size:32px}.cp{display:grid;gap:6px}.cp label{font-weight:500;font-size:16px}.cp input{height:54px;border:1.5px solid #b9c8c5;border-radius:6px;padding:0 16px;font-size:18px;background:#fff;width:100%}.cp input:focus{outline:0;border-color:var(--petroleo);box-shadow:0 0 0 3px #039f9b33}
+.cp.e input{border-color:#c22e00}.cp small{color:#b52b00;font-size:15px;display:none}.cp.e small{display:block}
+.ace{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:15px;line-height:1.4;color:#45534f;align-items:start}.ace input{width:22px;height:22px;accent-color:var(--petroleo)}.ace.e{color:#b52b00}
+form .bt{width:100%;min-height:60px;font-size:20px}.pv{font-size:15px;color:var(--cinza);text-align:center}.feito{display:none}.feito .b{background:#d5f3cb;max-width:100%;font-size:18px;padding:16px 18px}.feito p{color:var(--cinza);font-size:16px}
+
+/* dúvidas e rodapé */
+.duv{padding:clamp(80px,9vw,150px) var(--m);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw}
+details{border-top:1px solid #cdd8d5}details:last-child{border-bottom:1px solid #cdd8d5}summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-size:23px;font-weight:500;letter-spacing:-.01em;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:3px solid var(--petroleo);transition:.3s}details[open] summary::after{background:var(--laranja);border-color:var(--laranja)}details p{padding:0 44px 26px 0;color:#45534f;max-width:36em}
+footer{background:#071a1e;color:#a9c0bf;padding:clamp(60px,7vw,110px) var(--m) 96px;font-size:16px}footer img{width:min(560px,80%);display:block;margin-bottom:48px}footer p{max-width:46em}footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin:24px 0}footer a{min-height:44px;display:inline-flex;align-items:center}
+[data-s]{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1.2s cubic-bezier(.16,1,.3,1)}[data-s].v1{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hero{height:auto;min-height:100svh;max-height:none;padding:92px var(--m) 0;display:flex;flex-direction:column}
+ .nav{padding:18px var(--m)}.nav img{height:28px}.nav div a:first-child{display:none}
+ .hero .tx,.res{position:relative;left:auto;right:auto;top:auto;width:100%}.hero h1{font-size:clamp(46px,13.2vw,76px)}.hero .tx p{margin-top:14px}
+ .res{display:contents}.res dl{margin-top:20px}.hero .ctl{order:2;margin:0 0 18px}.hero .nota{order:3}.res .g dd{font-size:40px}.res dl div{padding:8px 0}.ctl{margin-top:4px;gap:0}
+ #escada{position:relative;width:calc(100% + var(--m)*2);margin:0 calc(var(--m)*-1);height:340px;flex:none;order:1}.nota{position:relative;left:0;right:0;bottom:auto;margin:0 0 20px;padding:0}
+ .rec,.pal,.duv,.cad .gr{grid-template-columns:minmax(0,1fr);gap:48px}.fone{width:min(88vw,360px)}
+ .vid{grid-template-columns:1fr 1fr;gap:14px}.vid>div{grid-column:1/-1;padding:0 0 20px}.v:nth-of-type(2){margin:0}
+ .pal{align-items:start;gap:26px}.graf{order:-1}.graf canvas{height:270px}.resp{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){[data-s]{opacity:1;transform:none;transition:none}.b.sai{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><a href="#topo" aria-label="Amortizza, início"><img src="img/logo-claro.svg" alt="Amortizza"></a><div><a href="#perguntas">O que ela responde</a><a class="c" href="#piloto">Entrar no piloto</a></div></header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="tx"><h1>Seu cliente quer quitar quando?</h1><p>Arraste a bolinha até o ano. A conta se refaz e sai pronta para o WhatsApp dele.</p></div>
+  <div class="res"><dl>
+    <div class="g"><dt>Quita em</dt><dd id="r-tempo"></dd><p id="r-data"></p></div>
+    <div><dt>Pagando a mais por mês</dt><dd id="r-extra"></dd></div>
+    <div><dt>Juros que ele não paga</dt><dd id="r-juros"></dd></div></dl>
+    <div class="ctl"><label><span>Financia <b id="l-valor"></b></span><input id="valor" type="range" min="150" max="1500" step="10" value="400" aria-label="Valor financiado, em mil reais"></label>
+    <label><span>Prazo do banco <b id="l-prazo"></b></span><input id="prazo" type="range" min="15" max="35" step="1" value="30" aria-label="Prazo do contrato, em anos"></label></div>
+  </div>
+  <canvas id="escada" role="img" aria-label="Escada de parcelas: uma coluna por ano do financiamento"></canvas>
+  <div class="dica" id="dica" aria-hidden="true"></div>
+  <label class="so" for="alvo">Ano em que o cliente quer quitar</label><input class="so" id="alvo" type="range" min="1" max="30" value="19">
+  <p class="nota">Exemplo em SAC, 10,75% ao ano. Conta simplificada, sem TR e seguros.</p>
+</section>
+
+<section class="rec" id="recebe">
+  <div data-s><h2>Ele recebe a conta, não uma planilha.</h2><p>Você manda uma mensagem curta com o desenho das parcelas. O cliente entende antes de assinar.</p>
+  <div class="cop"><button class="bt l" id="copiar">Copiar mensagem</button><span id="copiou" role="status"></span></div></div>
+  <div class="fone" id="fone"><div class="tela"><div class="cab">Marina<span>Exemplo</span></div>
+    <div class="chat"><div class="b" id="m1"></div><div class="b eu sai" id="msg"><canvas id="mini"></canvas><span id="txt"></span></div><div class="b sai" id="volta">Agora entendi. Posso ver com outro prazo?</div></div>
+    <div class="env"><i>Mensagem</i><span class="alvo" id="envia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg></span></div></div></div>
+</section>
+
+<section class="per" id="perguntas">
+  <h2 data-s>Três perguntas que travam a assinatura</h2>
+  <div class="pal"><div><div class="q" role="tablist" aria-label="Perguntas"><button role="tab" aria-selected="true" data-q="0">Por que a parcela começa tão alta?</button><button role="tab" aria-selected="false" data-q="1" tabindex="-1">É melhor SAC ou Price?</button><button role="tab" aria-selected="false" data-q="2" tabindex="-1">E se eu pagar R$ 300 a mais?</button></div><p class="resp" id="resp" aria-live="polite"></p></div>
+  <div class="graf"><canvas id="graf" role="img" aria-label="Gráfico da resposta"></canvas></div></div>
+</section>
+
+<section class="vid">
+  <div data-s><h2>Explicado por quem fez.</h2><p>Dois vídeos da Amortizza feitos para o corretor.</p></div>
+  <button class="v" aria-label="Tocar o vídeo 1"><video src="v/corretor-1.mp4" poster="img/p1.webp" preload="none" playsinline></video><span>Assistir</span></button>
+  <button class="v" aria-label="Tocar o vídeo 2"><video src="v/corretor-2.mp4" poster="img/p2.webp" preload="none" playsinline></video><span>Assistir</span></button>
+</section>
+
+<section class="cad" id="piloto"><div class="gr">
+  <div><h2 data-s>30 dias usando com os seus clientes.</h2>
+  <ol data-s><li><b>Hoje</b><span>Você recebe o acesso e a primeira simulação guiada.</span></li><li><b>2º dia</b><span>Três mensagens prontas para mandar ao cliente.</span></li><li><b>7º dia</b><span>O time da Amortizza pergunta o que travou.</span></li></ol></div>
+  <div><form id="f" novalidate><h3>Entrar no piloto</h3>
+    <div class="cp"><label for="nome">Nome</label><input id="nome" autocomplete="name"><small>Escreva seu nome.</small></div>
+    <div class="cp"><label for="zap">WhatsApp</label><input id="zap" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><small>Confira o número, com DDD.</small></div>
+    <div class="cp"><label for="creci">CRECI</label><input id="creci" placeholder="000000-F"><small>Escreva o número do seu CRECI.</small></div>
+    <div class="cp"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2"><small>Escreva sua cidade.</small></div>
+    <label class="ace" id="lg"><input type="checkbox" id="lgpd"><span>Aceito receber mensagens do piloto no WhatsApp e li a <a href="https://www.amortizza.com/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+    <button class="bt">Quero participar</button><p class="pv">Prévia: nada é enviado nem guardado.</p></form>
+    <div class="feito" id="feito" tabindex="-1"><h3 id="f-t"></h3><div class="b" id="f-m"></div><p>Esta é a primeira mensagem que o corretor receberia. Na prévia, nada foi enviado nem guardado.</p><button class="bt l" id="de-novo" type="button">Preencher de novo</button></div></div>
+</div></section>
+
+<section class="duv"><h2 data-s>Antes de entrar</h2><div>
+  <details name="d"><summary>Serve para qualquer banco?</summary><p>Sim. Os cenários usam os mesmos parâmetros para qualquer banco. A tela mostra a conta, não a oferta de uma instituição.</p></details>
+  <details name="d"><summary>E para quem já tem financiamento?</summary><p>Também. Dá para ver o efeito de cada valor pago a mais no prazo e nos juros do contrato em andamento.</p></details>
+  <details name="d"><summary>A simulação é uma proposta de crédito?</summary><p>Não. É uma projeção para ajudar na decisão. Taxa e aprovação dependem do banco.</p></details>
+</div></section>
+</main>
+
+<footer><img src="img/logo-claro.svg" alt="Amortizza"><p>Mostramos a conta inteira do financiamento para você decidir com clareza.</p><nav aria-label="Rodapé"><a href="https://www.amortizza.com/privacidade">Política de privacidade</a><a href="https://www.amortizza.com/termos">Termos de uso</a><a href="https://www.amortizza.com">amortizza.com</a></nav><p>AMORTIZZA SOLUCOES TECNOLOGICAS LTDA, CNPJ 68.854.685/0001-77. Av. Rubem Berta, 1455, sala 16, Indianópolis, São Paulo/SP, CEP 04074-010.</p></footer>
+<div id="viaja" aria-hidden="true"></div>
+<script src="lenis.min.js"></script>
+<script>(()=>{
+// Conta simplificada do financiamento: SAC ou Price, juros efetivos ao ano.
+// Não inclui TR, seguros nem tarifas. No site de verdade, quem calcula é o motor da Amortizza.
+const mensal = a => Math.pow(1 + a, 1 / 12) - 1;
+
+function projeta({ valor, meses, taxa, extra = 0, sistema = 'sac' }) {
+  const i = mensal(taxa), am = valor / meses, pmt = valor * i / (1 - Math.pow(1 + i, -meses));
+  let s = valor, juros = 0, m = 0; const linhas = [];
+  while (s > 0.005 && m < meses) {
+    const j = s * i, a = Math.min(s, sistema === 'sac' ? am : pmt - j), e = Math.min(s - a, extra);
+    linhas.push({ parcela: a + j, juros: j, amort: a, extra: e });
+    s -= a + e; juros += j; m++;
+  }
+  return { meses: m, juros, linhas };
+}
+
+// quanto pagar a mais por mês para terminar em `alvo` meses
+function extraPara(f, alvo) {
+  if (alvo >= f.meses) return 0;
+  let a = 0, b = f.valor;
+  for (let k = 0; k < 44; k++) { const c = (a + b) / 2; projeta({ ...f, extra: c }).meses > alvo ? a = c : b = c; }
+  return b;
+}
+
+const reais = n => 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR');
+const mil = n => n < 1000 ? reais(n) : n >= 999500 ? 'R$\u00a0' + (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' mi' : 'R$\u00a0' + Math.round(n / 1000).toLocaleString('pt-BR') + '\u00a0mil';
+// mês e ano do calendário daqui a `m` meses, contando de hoje
+const quando = (m, hoje = new Date()) => { const d = new Date(hoje.getFullYear(), hoje.getMonth() + m, 1); return d.toLocaleDateString('pt-BR', { month: 'long' }) + ' de ' + d.getFullYear(); };
+const tempo = m => { const a = Math.floor(m / 12), r = m % 12, A = a ? a + (a > 1 ? ' anos' : ' ano') : '', M = r ? r + (r > 1 ? ' meses' : ' mês') : ''; return A && M ? A + ' e ' + M : A || M || '0 mês'; };
+
+// A escada de parcelas da vinheta da Amortizza: uma coluna por ano, bolinha laranja, chão com reflexo.
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mola = (o, alvo, dt, k = 120, c = 17) => { o.v += ((alvo - o.p) * k - o.v * c) * dt; o.p += o.v * dt; };
+
+class Escada {
+  constructor(cv, op = {}) {
+    this.cv = cv; this.x = cv.getContext('2d'); this.op = { claro: false, bola: true, piso: .8, ...op };
+    this.cols = Array.from({ length: 35 }, () => ({ h: { p: 0, v: 0 }, c: { p: 0, v: 0 }, l: { p: 0, v: 0 }, g: 0 }));
+    this.n = 30; this.w = { p: 30, v: 0 }; this.dados = []; this.bx = { p: 0, v: 0 }; this.by = { p: 0, v: 0 };
+    this.t = 0; this.fim = 30; this.nasce = 0; this.salto = null; this.preso = false; this.semBola = false; this.visivel = true;
+    new ResizeObserver(() => this.mede()).observe(cv); this.mede();
+    new IntersectionObserver(e => { this.visivel = e[0].isIntersecting; }, { rootMargin: '80px' }).observe(cv);
+  }
+  mede() { const r = { width: this.cv.clientWidth, height: this.cv.clientHeight }, d = Math.min(2, devicePixelRatio || 1); this.W = r.width; this.H = r.height; this.cv.width = r.width * d; this.cv.height = r.height * d; this.x.setTransform(d, 0, 0, d, 0, 0); this.m = this.W < 700 ? 18 : this.op.margem ?? Math.max(32, this.W * .045); }
+  // dados: [{h, c, l}] em 0..1 (altura, tampa laranja, linha de comparação); fim = coluna onde a bolinha para
+  define(dados, n, fim) { this.dados = dados; this.n = n; this.fim = fim; }
+  passo() { return (this.W - this.m * 2) / this.w.p; }
+  ano(px) { return (px - this.m) / this.passo(); }
+  anda(dt) {
+    dt = Math.min(dt, .032); this.t += dt; this.nasce += dt; mola(this.w, this.n, dt, 90, 18);
+    this.cols.forEach((c, i) => {
+      const d = this.dados[i] || { h: 0, c: 0, l: 0 }, on = this.nasce > i * .035;
+      mola(c.h, on ? d.h : 0, dt, d.fantasma ? 260 : 110 - i, d.fantasma ? 32 : 16); mola(c.c, on ? d.c || 0 : 0, dt, 130, 18); mola(c.l, on ? d.l || 0 : 0, dt, 110, 18);
+      c.g += ((d.fantasma ? 1 : 0) - c.g) * Math.min(1, dt * 7);
+    });
+  }
+  topo(i) { const c = this.cols[cl(Math.round(i), 0, 34)]; return this.chao() - Math.max(0, c.h.p + c.c.p) * this.alt(); }
+  chao() { return this.H * this.op.piso; } alt() { return this.H * this.op.piso * (this.op.alt ?? .8); }
+  raio() { return cl(this.passo() * .42, 9, 21); }
+  desenha() {
+    const x = this.x, { W, H } = this, P = this.passo(), L = P * .8, y0 = this.chao(), A = this.alt(), D = Math.min(10, L * .22), r = Math.min(7, L * .24), cla = this.op.claro;
+    x.clearRect(0, 0, W, H);
+    const coluna = (i, c, esp) => {
+      const X = this.m + i * P + (P - L) / 2, h = Math.max(0, c.h.p) * A, k = Math.max(0, c.c.p) * A; if (X > W + 20) return;
+      if (!esp && c.g > .02) { x.globalAlpha = c.g * .5; x.strokeStyle = cla ? '#02716e' : '#bff3ee'; x.lineWidth = 1.2; x.setLineDash([3, 5]); const f = (this.dados[i]?.fantasma || 0) * A; x.beginPath(); x.roundRect(X, y0 - f, L, f, [r, r, 0, 0]); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
+      if (h + k < 1.5) return;
+      const bl = (y, al, cima, f1, f2, lado) => {
+        x.fillStyle = lado; x.beginPath(); x.roundRect(X + D, y - D * .55, L, al + D * .55, [cima ? r : 0, cima ? r : 0, 2, 0]); x.fill();
+        const g = x.createLinearGradient(0, y, 0, y + al); g.addColorStop(0, f1); g.addColorStop(1, f2); x.fillStyle = g; x.beginPath(); x.roundRect(X, y, L, al, [cima ? r : 0, cima ? r : 0, 2, 2]); x.fill();
+        if (cima && al > 6) { x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.roundRect(X + 2, y + 1, L - 4, 2, 1); x.fill(); }
+      };
+      const par = this.op.pares;
+      bl(y0 - h, h, k < 1.5, par ? par[0] : '#ffffff', par ? par[1] : '#d3ecea', par ? par[2] : '#8cc9c6');
+      if (k >= 1.5) bl(y0 - h - k, k, true, '#ff9a3d', '#ff4a0a', '#c93600');
+    };
+    // reflexo
+    x.save(); x.beginPath(); x.rect(0, y0, W, H - y0); x.clip(); x.translate(0, y0 * 2 + 2); x.scale(1, -1); x.globalAlpha = cla ? .16 : .26;
+    this.cols.forEach((c, i) => coluna(i, c, true)); x.restore();
+    x.save(); x.globalCompositeOperation = 'destination-out'; const g = x.createLinearGradient(0, y0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = g; x.fillRect(0, y0, W, H - y0); x.restore();
+    for (let i = this.cols.length - 1; i >= 0; i--) coluna(i, this.cols[i], false);
+    // linha de comparação em degraus
+    if (this.op.eixo) this.eixo(P, y0);
+    if (this.cols[0].l.p > .01) { x.strokeStyle = '#ff6a1a'; x.lineWidth = 3; x.lineJoin = 'round'; x.beginPath(); for (let i = 0; i < this.n; i++) { const y = y0 - this.cols[i].l.p * A, X = this.m + i * P; i ? x.lineTo(X, y) : x.moveTo(X, y); x.lineTo(X + P, y); } x.stroke(); }
+  }
+  eixo(P, y0) { // os anos embaixo das colunas; o ano escolhido fica sempre à vista
+    const x = this.x, n = this.n, perto = (a, b) => Math.abs(a - b) * P < 30, sel = this.op.bola ? this.fim : 0, f = this.W < 700 ? 14 : 16;
+    x.textAlign = 'center'; x.textBaseline = 'top';
+    for (let a = 1; a <= n; a++) {
+      if (a !== sel && (!(a === 1 || a === n || a % 5 === 0) || (a !== 1 && a !== n && (perto(a, n) || (a - 1) * P < 42)) || (sel && (a === 1 ? (sel - 1) * P < 52 : perto(a, sel))))) continue;
+      const X = this.m + (a - .5) * P, on = a === sel; x.font = `${on ? 700 : 500} ${on ? f + 4 : f}px Outfit, sans-serif`; x.fillStyle = on ? '#fff' : '#d5efec';
+      if (a === 1) x.textAlign = 'left'; x.fillText(a === 1 ? 'ano 1' : a, a === 1 ? this.m + P * .1 : X, y0 + (on ? 9 : 11)); x.textAlign = 'center'; }
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  }
+  bola(dt) { // posição da bolinha: pula de ano em ano e fica quicando de leve no último
+    const R = this.raio(), P = this.passo(), ult = Math.max(0, this.fim - 1); let bx, by;
+    if (this.salto !== null) {
+      this.salto += dt * 9.5 * (.55 + .45 * Math.min(1, this.salto / 3)); const k = Math.min(this.salto, ult), a = Math.floor(k), f = k - a;
+      bx = this.m + (k + .5) * P; const ya = this.topo(a), yb = this.topo(Math.min(ult, a + 1)); by = ya + (yb - ya) * f - Math.sin(f * Math.PI) * (26 + P * .5) - R;
+      if (this.salto >= ult) { this.salto = null; this.q = 0; this.chegou?.(); } this.bx.p = bx; this.by.p = by; this.bx.v = this.by.v = 0;
+    } else {
+      this.q = (this.q || 0) + dt; const q = this.preso || this.guia ? 0 : Math.abs(Math.sin(this.q * 2.6)) * 9 * (this.calma ? .5 : 1);
+      if (this.preso || this.guia) { this.bx.p = this.mao; this.bx.v = 0; } else mola(this.bx, this.m + (ult + .5) * P, dt, 320, 30); const col = cl(this.ano(this.bx.p), 0, this.n - 1); mola(this.by, this.topo(Math.min(Math.floor(col), ult)) - R, dt, 420, 34); bx = this.bx.p; by = this.by.p - q - (this.preso ? 7 : 0);
+    }
+    this.pos = { x: bx, y: by, r: R }; if (this.semBola) return;
+    const x = this.x, g = x.createRadialGradient(bx - R * .35, by - R * .4, R * .1, bx, by, R * 1.05); g.addColorStop(0, '#ffc08a'); g.addColorStop(.35, '#ff7a24'); g.addColorStop(1, '#e03400');
+    x.save(); x.shadowColor = 'rgba(0,30,32,.45)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.fillStyle = g; x.beginPath(); x.arc(bx, by, R, 0, 7); x.fill(); x.restore();
+    if (this.preso || this.foco) { x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 2; x.beginPath(); x.arc(bx, by, R + 6, 0, 7); x.stroke(); }
+  }
+  quadro(dt) { if (!this.visivel || this.W < this.m * 2 + 40 || this.H < 40) return; this.anda(dt); this.desenha(); if (this.op.bola) this.bola(dt); }
+}
+
+const $ = s => document.querySelector(s), cl2 = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAXA = .1075, PARA = 19, est = { valor: 400000, anos: 30, alvo: calmo ? PARA : 30, quer: PARA }; // quer = ano que a pessoa escolheu
+const anual = (ls, k) => { const r = []; for (let i = 0; i < ls.length; i += 12) r.push(ls[i][k]); return r; };
+const num = (el, txt) => { if (el.textContent !== txt) el.textContent = txt; };
+
+/* ---------- abertura ---------- */
+const E = new Escada($('#escada'), { piso: .82, alt: .76, eixo: true }), M = new Escada($('#mini'), { piso: .84, alt: .74, margem: 12 }); M.calma = true; M.m = 12; M.mede = (f => function () { f.call(this); this.m = 12; })(M.mede);
+let atual;
+function folga() { // a escada nunca encosta no texto, em qualquer altura de tela
+  const c = $('#escada').getBoundingClientRect(), x = $('.hero .tx').getBoundingClientRect(); E.op.alt = innerWidth > 900 ? cl2((E.chao() - (x.bottom - c.top) - 30 - E.raio() * 2 - 48) / (c.height * E.op.piso), .3, .8) : .68;
+}
+addEventListener('resize', folga); document.fonts.ready.then(folga);
+function conta() {
+  folga(); $('#m1').textContent = `Gostei do apê. Só não sei se aguento essa parcela por ${est.anos} anos.`;
+  const f = { valor: est.valor, meses: est.anos * 12, taxa: TAXA }; est.alvo = cl2(est.alvo, 1, est.anos);
+  const extra = Math.ceil(extraPara(f, est.alvo * 12)), b = projeta(f), c = projeta({ ...f, extra });
+  atual = { f, extra, b, c, poupa: b.juros - c.juros };
+  const pb = anual(b.linhas, 'parcela'), pc = anual(c.linhas, 'parcela'), topo = Math.max(pb[0], pc[0] + extra);
+  const d = pb.map((v, i) => i < est.alvo ? { h: pc[i] / topo, c: extra / topo } : { h: 0, c: 0, fantasma: v / topo });
+  E.define(d, est.anos, est.alvo); M.define(d, est.anos, est.alvo);
+  num($('#r-tempo'), tempo(est.alvo * 12)); num($('#r-data'), est.alvo < est.anos ? `${quando(est.alvo * 12)}, ${tempo((est.anos - est.alvo) * 12)} antes do banco` : `${quando(est.anos * 12)}, no prazo do banco`); num($('#dica'), tempo(est.alvo * 12)); num($('#r-extra'), reais(extra)); num($('#r-juros'), mil(atual.poupa)); num($('#l-valor'), mil(est.valor)); num($('#l-prazo'), est.anos + ' anos');
+  const a = $('#alvo'); a.max = est.anos; a.value = est.alvo; a.setAttribute('aria-valuetext', `${tempo(est.alvo * 12)}, em ${quando(est.alvo * 12)}, pagando ${reais(extra)} a mais por mês`);
+  $('#txt').textContent = mensagem(); pergunta(qual);
+}
+const mensagem = () => est.alvo >= est.anos ? `Oi, Marina! Fiz a conta do seu financiamento de ${mil(est.valor)}: são ${est.anos} anos, e a parcela cai todo mês. Quer ver quanto muda pagando um pouco a mais?`
+  : `Oi, Marina! Fiz a conta dos ${mil(est.valor)}. Pagando ${reais(atual.extra)} a mais por mês, você quita em ${tempo(est.alvo * 12)} (${quando(est.alvo * 12)}), não em ${est.anos} anos. São ${mil(atual.poupa)} de juros a menos.`;
+$('#valor').oninput = e => { para(); est.valor = e.target.value * 1000; conta(); };
+$('#prazo').oninput = e => { para(); est.anos = +e.target.value; est.alvo = Math.min(est.quer, est.anos); conta(); };
+const alvo = $('#alvo'); alvo.oninput = () => { para(); est.alvo = est.quer = +alvo.value; conta(); }; alvo.onfocus = () => E.foco = alvo.matches(':focus-visible'); alvo.onblur = () => E.foco = false;
+
+/* arrastar: bolinha ou qualquer coluna */
+const cv = $('#escada'); let sx, sy, ativo = false;
+const leva = e => { const r = cv.getBoundingClientRect(); E.mao = cl2(e.clientX - r.left, E.m + E.passo() * .3, r.width - E.m - E.passo() * .3); const a = cl2(Math.ceil(E.ano(E.mao)), 1, est.anos); est.quer = a; if (a !== est.alvo) { est.alvo = a; conta(); } };
+cv.onpointerdown = e => { sx = e.clientX; sy = e.clientY; ativo = true; if (e.pointerType === 'mouse') pega(e); };
+function pega(e) { para(); p = 0; E.preso = true; cv.classList.add('g'); try { cv.setPointerCapture(e.pointerId); } catch {} leva(e); }
+cv.onpointermove = e => { if (!ativo) return; if (E.preso) leva(e); else if (Math.abs(e.clientX - sx) > 7 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) pega(e); };
+const solta = e => { if (ativo && !E.preso && e.type === 'pointerup') { pega(e); } ativo = false; E.preso = false; cv.classList.remove('g'); }; cv.onpointerup = solta; cv.onpointercancel = solta;
+/* na abertura a bolinha mostra o gesto: sai do prazo do banco e vai até o ano 19, com a conta junto */
+let demo = calmo ? null : 0;
+function para() { if (demo === null) return; demo = null; E.guia = false; est.alvo = Math.min(est.quer, est.anos); conta(); }
+function mostra(dt) {
+  if (demo === null) return; if (scrollY > innerHeight * .3) return para(); demo += dt;
+  const k = cl2((demo - 1.7) / 2.4), s = k * k * (3 - 2 * k), x = est.anos + (PARA - est.anos) * s - .5; E.guia = true; E.mao = E.m + x * E.passo();
+  const a = cl2(Math.ceil(x), 1, est.anos); if (a !== est.alvo) { est.alvo = a; conta(); } if (k >= 1) para();
+}
+
+/* ---------- a bolinha desce da escada e aperta o botão de enviar ---------- */
+const V = $('#viaja'), msg = $('#msg'), volta = $('#volta'), env = $('#envia'); let p = 0, enviou = false, tv;
+const doc = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY, h: r.height }; };
+function viagem(dt) {
+  const r = cv.getBoundingClientRect(), al = doc(env), fimS = al.y - innerHeight * .9, ini = Math.min(fimS - 200, r.top + scrollY + (E.pos?.y || 0) - innerHeight * .25), alvoP = cl2((scrollY - ini) / Math.max(1, fimS - ini));
+  p += (alvoP - p) * Math.min(1, dt * 7); if (Math.abs(alvoP - p) < .0005) p = alvoP; const fora = p > .002 && !E.preso; E.semBola = fora; V.style.visibility = fora && p < .995 ? 'visible' : 'hidden';
+  if (fora && E.pos) { const x0 = r.left + E.pos.x, y0 = r.top + scrollY + E.pos.y, R0 = E.pos.r, R1 = 15, e = p * p * (3 - 2 * p), q = Math.abs(Math.sin(p * Math.PI * 3)) * (1 - p) * 120, R = R0 + (R1 - R0) * e;
+    V.style.width = V.style.height = R * 2 + 'px'; V.style.transform = `translate3d(${x0 + (al.x - x0) * e + (innerWidth < 900 ? (innerWidth - 20 - (x0 + al.x) / 2) * Math.sin(Math.PI * Math.min(1, p * 1.15)) ** .6 * .9 : 0) - R}px,${y0 + (al.y - y0) * (p * p * .35 + p * .65) - q - R}px,0)`; }
+  const on = p > .985; if (on !== enviou) { enviou = on; clearTimeout(tv); env.style.background = on ? '#ff5a14' : ''; msg.classList.toggle('ok', on); if (on) { M.nasce = 0; M.cols.forEach(c => { c.h.p = c.c.p = 0; }); tv = setTimeout(() => volta.classList.add('ok'), 1500); } else volta.classList.remove('ok'); }
+  const f = $('#fone').getBoundingClientRect(); if (f.top < innerHeight && f.bottom > 0) $('#fone').style.setProperty('--ry', (-9 + cl2((innerHeight - f.top) / (innerHeight + f.height)) * 14).toFixed(2) + 'deg');
+}
+$('#copiar').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(mensagem()); } catch { const t = document.createElement('textarea'); t.value = mensagem(); document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } $('#copiou').textContent = ok ? 'Copiada. Agora é só colar.' : 'O navegador não deixou copiar.'; setTimeout(() => $('#copiou').textContent = '', 3500); };
+
+/* ---------- três perguntas ---------- */
+const G = new Escada($('#graf'), { bola: false, eixo: true, piso: .86, alt: .86, margem: 4, pares: ['#35c2b8', '#04858a', '#015a61'] }); let qual = 0; const abas = [...document.querySelectorAll('.q button')];
+function pergunta(i) {
+  qual = i; const { f, b } = atual, n = est.anos, am = b.linhas[0].amort, pb = anual(b.linhas, 'parcela'), T = pb[0]; let d, h;
+  if (i === 0) { d = pb.map(v => ({ h: am / T, c: (v - am) / T })); h = `Porque quase tudo é juro. Na primeira parcela, de ${reais(T)}, <b>${reais(T - am)} são juros</b> e só ${reais(am)} abatem a dívida.`; }
+  if (i === 1) { const pr = projeta({ ...f, sistema: 'price' }), x = pr.linhas[0].parcela; d = pb.map(v => ({ h: v / T, l: x / T })); h = `Na Price, a linha laranja, a parcela começa ${reais(T - x)} mais baixa. Até o fim, ela custa <b>${mil(pr.juros - b.juros)} a mais de juros</b>.`; }
+  if (i === 2) { const c = projeta({ ...f, extra: 300 }), t = T + 300, pc = anual(c.linhas, 'parcela'); d = pb.map((v, k) => k < Math.ceil(c.meses / 12) ? { h: pc[k] / t, c: 300 / t } : { h: 0, c: 0, fantasma: v / t }); h = `O contrato termina <b>${tempo(b.meses - c.meses)} antes</b>, com ${mil(b.juros - c.juros)} de juros a menos.`; }
+  G.define(d, n, n); $('#resp').innerHTML = h; abas.forEach((a, k) => { a.setAttribute('aria-selected', k === i); a.tabIndex = k === i ? 0 : -1; });
+}
+abas.forEach((a, i) => { a.onclick = () => pergunta(i); a.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const k = (i + d + 3) % 3; pergunta(k); abas[k].focus(); } }; });
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { G.nasce = 0; G.cols.forEach(c => { c.h.p = c.c.p = c.l.p = 0; }); o.disconnect(); } }, { threshold: .3 }).observe($('#graf'));
+
+/* ---------- vídeos ---------- */
+const vs = [...document.querySelectorAll('.v')]; vs.forEach(b => { const v = b.querySelector('video'), s = b.querySelector('span'); b.onclick = () => { if (v.paused) { vs.forEach(o => o !== b && o.querySelector('video').pause()); v.play().catch(() => {}); } else v.pause(); }; v.onplay = () => { b.classList.add('toca'); s.textContent = 'Pausar'; }; v.onpause = () => { b.classList.remove('toca'); s.textContent = v.ended ? 'Ver de novo' : 'Continuar'; }; });
+
+/* ---------- cadastro (prévia: não envia nada) ---------- */
+const zap = $('#zap'); zap.oninput = () => { const d = zap.value.replace(/\D/g, '').slice(0, 11); zap.value = d.length < 3 ? d : d.length < 8 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`; };
+const regras = { nome: v => v.trim().length > 1, zap: v => v.replace(/\D/g, '').length >= 10, creci: v => /\d{3,}/.test(v), cidade: v => v.trim().length > 1 };
+const vale = k => { const ok = regras[k]($('#' + k).value); $('#' + k).closest('.cp').classList.toggle('e', !ok); $('#' + k).setAttribute('aria-invalid', !ok); return ok; };
+Object.keys(regras).forEach(k => $('#' + k).addEventListener('input', () => $('#' + k).closest('.cp').classList.contains('e') && vale(k))); $('#lgpd').onchange = () => $('#lg').classList.remove('e');
+$('#f').onsubmit = e => { e.preventDefault(); const ruins = Object.keys(regras).filter(k => !vale(k)), li = $('#lgpd').checked; $('#lg').classList.toggle('e', !li); if (ruins.length) return $('#' + ruins[0]).focus(); if (!li) return $('#lgpd').focus();
+  const n = $('#nome').value.trim().split(/\s+/)[0]; $('#f-t').textContent = `Pronto, ${n}.`; $('#f-m').textContent = `Oi, ${n}! Aqui é da Amortizza. Seu acesso ao piloto está liberado. Tem algum cliente decidindo agora? Me passa o valor do imóvel e fazemos a primeira simulação juntos.`; $('#f').style.display = 'none'; $('#feito').style.display = 'grid'; $('#feito').focus({ preventScroll: true }); };
+$('#de-novo').onclick = () => { $('#feito').style.display = 'none'; $('#f').style.display = ''; $('#nome').focus(); };
+
+/* ---------- motor ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v1'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }); document.querySelectorAll('[data-s]').forEach(e => io.observe(e));
+const lenis = !calmo && window.Lenis ? new Lenis({ lerp: .09 }) : null;
+document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.getAttribute('href')); lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView(); if (t.id === 'piloto') setTimeout(() => $('#nome').focus({ preventScroll: true }), lenis ? 1700 : 50); });
+conta(); let ant = performance.now();
+(function q(t) { const dt = Math.min(.05, (t - ant) / 1000 || .016); ant = t; lenis?.raf(t); mostra(dt); [E, M, G].forEach(o => o.quadro(dt)); viagem(dt); if (E.pos) { const d = $('#dica'), w = d.offsetWidth; d.style.opacity = E.semBola || E.nasce < 1.2 ? 0 : 1; d.style.transform = `translate(${cl2(cv.offsetLeft + E.pos.x - w / 2, 8, innerWidth - w - 8)}px,${cv.offsetTop + E.pos.y - E.pos.r - 50}px)`; } requestAnimationFrame(q); })(ant);
+window.__am = { est, conta, E, M, G, pergunta };
+
+})();</script>
+</body></html>
