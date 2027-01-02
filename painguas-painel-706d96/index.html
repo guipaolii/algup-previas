@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clientes que sumiram · Painguás</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0f1115;color:#f2f3f5;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:26px 0 10px}
+.sub{color:#9aa1ad;margin:4px 0 16px}
+form,.card,details{background:#181b22;border:1px solid #272c36;border-radius:14px;padding:14px}
+label{display:block;font-size:14px;color:#9aa1ad;margin:0 0 10px}
+input,textarea{display:block;width:100%;margin-top:4px;background:#0f1115;border:1px solid #333a46;border-radius:9px;color:inherit;font:inherit;padding:10px;color-scheme:dark}
+button,.zap{border:0;border-radius:9px;font:600 15px/1 inherit;font-family:inherit;padding:12px 14px;background:#272c36;color:#f2f3f5;cursor:pointer;text-decoration:none;display:inline-block}
+.principal{background:#e8eaed;color:#111}
+.zap{background:#1faf5a;color:#fff}
+.card{margin-bottom:10px}
+.card.atrasado{border-color:#e0533d}
+.topo{display:flex;justify-content:space-between;gap:10px}
+.nome{font-weight:700;overflow-wrap:anywhere}.info{color:#9aa1ad;font-size:14px}
+.dias{white-space:nowrap;font-size:14px;font-weight:700;color:#9aa1ad}.atrasado .dias{color:#ff7a63}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vazio{color:#9aa1ad}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600}details>*:not(summary){margin-top:12px}
+#aviso{position:fixed;left:12px;right:12px;bottom:12px;max-width:596px;margin:auto;background:#e8eaed;color:#111;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#aviso[hidden]{display:none}
+#erro{background:#5a1d14;border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Clientes que sumiram</h1>
+<p class="sub">Painguás Veículos. Passou de 3 dias sem resposta, aparece para chamar.</p>
+<p id="erro" hidden></p>
+
+<form id="form" autocomplete="off">
+  <label>Nome do cliente<input id="nome" required maxlength="60"></label>
+  <label>WhatsApp com DDD<input id="fone" required inputmode="tel" maxlength="20" placeholder="19 99999-9999"></label>
+  <label>Carro que ele quer<input id="carro" maxlength="60"></label>
+  <label>Última mensagem que você mandou<input id="data" type="date" required></label>
+  <button class="principal" id="salvar">Anotar cliente</button>
+  <button type="button" id="cancelar" hidden>Cancelar</button>
+</form>
+
+<h2 id="t-chamar">Chamar hoje</h2><div id="chamar"></div>
+<h2 id="t-esperando">Esperando resposta</h2><div id="esperando"></div>
+
+<details><summary id="t-resolvidos">Responderam ou encerrados</summary><div id="resolvidos"></div></details>
+<details><summary>Mensagem pronta</summary>
+  <label>Use {nome} e {carro}<textarea id="modelo" rows="4" maxlength="400"></textarea></label>
+</details>
+<details><summary>Cópia de segurança</summary>
+  <p class="info">Os clientes ficam guardados só neste aparelho. Baixe uma cópia de vez em quando.</p>
+  <button type="button" id="baixar">Baixar cópia</button>
+  <label>Restaurar uma cópia<input type="file" id="restaurar" accept=".json,application/json"></label>
+</details>
+</main>
+<div id="aviso" hidden><span id="aviso-txt"></span><button type="button" id="desfazer">Desfazer</button></div>
+
+<script>
+const CHAVE='painguas-painel-v1', PRAZO=3;
+const PADRAO='Oi {nome}, tudo bem? Aqui é da Painguás 🚗 Ainda está pensando no {carro}? Se quiser te mando mais fotos ou a gente marca pra você ver de perto';
+const $=id=>document.getElementById(id);
+let editando=null, anterior=null, relogio;
+
+const hoje=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const dias=iso=>Math.round((Date.parse(hoje())-Date.parse(iso))/864e5);
+
+function erro(t){$('erro').textContent=t;$('erro').hidden=!t}
+function ler(){
+  try{const e=JSON.parse(localStorage.getItem(CHAVE)||'null');if(e&&Array.isArray(e.clientes))return e}
+  catch(x){erro('Não consegui ler o que estava salvo neste aparelho. Restaure uma cópia.')}
+  return {clientes:[],modelo:PADRAO};
+}
+function gravar(e){
+  try{localStorage.setItem(CHAVE,JSON.stringify(e));erro('');return true}
+  catch(x){erro('Este navegador não deixou salvar. Saia da aba anônima e tente de novo.');return false}
+}
+
+function telefone(t){
+  let n=t.replace(/\D/g,'').replace(/^0+/,'');
+  if(n.length===10||n.length===11)n='55'+n;
+  return /^55\d{10,11}$/.test(n)?n:null;
+}
+function mensagem(c,modelo){
+  return modelo.replaceAll('{nome}',c.nome.split(' ')[0]).replaceAll('{carro}',c.carro||'carro');
+}
+function avisar(txt,antes){
+  anterior=antes||null;$('aviso-txt').textContent=txt;$('desfazer').hidden=!antes;$('aviso').hidden=false;
+  clearTimeout(relogio);relogio=setTimeout(()=>$('aviso').hidden=true,8000);
+}
+function mudar(fone,fn,txt){
+  const e=ler(), antes=JSON.stringify(e), i=e.clientes.findIndex(c=>c.fone===fone);
+  if(i<0)return desenhar();
+  fn(e.clientes,i);
+  if(gravar(e))avisar(txt,antes);
+  desenhar();
+}
+
+function el(tag,classe,texto){const x=document.createElement(tag);if(classe)x.className=classe;if(texto!=null)x.textContent=texto;return x}
+function botao(texto,fn){const b=el('button','',texto);b.type='button';b.onclick=fn;return b}
+
+function cartao(c,e){
+  const d=dias(c.data), card=el('div','card'+(!c.fim&&d>=PRAZO?' atrasado':''));
+  const topo=el('div','topo'), quem=el('div');
+  quem.append(el('div','nome',c.nome),el('div','info',[c.carro,c.fone.slice(2).replace(/^(\d\d)(\d+)(\d{4})$/,'$1 $2-$3')].filter(Boolean).join(' · ')));
+  topo.append(quem,el('div','dias',c.fim?'':d<=0?'hoje':d===1?'há 1 dia':'há '+d+' dias'));
+  const acoes=el('div','acoes');
+  if(c.fim){
+    acoes.append(botao('Voltar para a lista',()=>mudar(c.fone,(l,i)=>{delete l[i].fim;l[i].data=hoje()},c.nome+' voltou para a lista')),
+      botao('Apagar',()=>mudar(c.fone,(l,i)=>l.splice(i,1),c.nome+' apagado')));
+  }else{
+    const zap=el('a','zap','Chamar no WhatsApp');zap.target='_blank';zap.rel='noopener';
+    zap.href='https://wa.me/'+c.fone+'?text='+encodeURIComponent(mensagem(c,e.modelo));
+    acoes.append(zap);
+    if(d>0)acoes.append(botao('Já enviei',()=>mudar(c.fone,(l,i)=>l[i].data=hoje(),'Contagem de '+c.nome+' zerada')));
+    acoes.append(botao('Respondeu',()=>mudar(c.fone,(l,i)=>l[i].fim=hoje(),c.nome+' saiu da lista')),
+      botao('Editar',()=>editar(c)));
+  }
+  card.append(topo,acoes);return card;
+}
+
+function desenhar(){
+  const e=ler(), ordem=[...e.clientes].sort((a,b)=>a.data.localeCompare(b.data));
+  const grupos={chamar:ordem.filter(c=>!c.fim&&dias(c.data)>=PRAZO),esperando:ordem.filter(c=>!c.fim&&dias(c.data)<PRAZO),resolvidos:ordem.filter(c=>c.fim)};
+  const vazios={chamar:'Ninguém para chamar hoje.',esperando:'Ninguém esperando.',resolvidos:'Nenhum ainda.'};
+  const nomes={chamar:'Chamar hoje',esperando:'Esperando resposta',resolvidos:'Responderam ou encerrados'};
+  for(const k in grupos){
+    $(k).replaceChildren(...(grupos[k].length?grupos[k].map(c=>cartao(c,e)):[el('p','vazio',vazios[k])]));
+    $('t-'+k).textContent=nomes[k]+' ('+grupos[k].length+')';
+  }
+  if(document.activeElement!==$('modelo'))$('modelo').value=e.modelo;
+}
+
+function limpar(){
+  editando=null;$('form').reset();$('data').value=hoje();$('data').max=hoje();
+  $('salvar').textContent='Anotar cliente';$('cancelar').hidden=true;
+}
+function editar(c){
+  editando=c.fone;$('nome').value=c.nome;$('fone').value=c.fone.slice(2);$('carro').value=c.carro;$('data').value=c.data;
+  $('salvar').textContent='Salvar alteração';$('cancelar').hidden=false;$('form').scrollIntoView({behavior:'smooth'});
+}
+
+$('form').onsubmit=ev=>{
+  ev.preventDefault();
+  const nome=$('nome').value.trim(), fone=telefone($('fone').value), data=$('data').value;
+  if(!nome)return avisar('Escreva o nome do cliente');
+  if(!fone)return avisar('Confira o WhatsApp: precisa do DDD');
+  if(!data||data>hoje())return avisar('A data não pode ser no futuro');
+  const e=ler(), antes=JSON.stringify(e);
+  const mesmo=e.clientes.find(c=>c.fone===fone&&c.fone!==editando);
+  if(editando&&mesmo)return avisar('Esse número já é de '+mesmo.nome);
+  const novo={nome,fone,carro:$('carro').value.trim(),data};
+  const i=e.clientes.findIndex(c=>c.fone===(editando||fone));
+  if(i<0)e.clientes.push(novo);else e.clientes[i]=novo;
+  if(gravar(e)){avisar(i<0?nome+' anotado':nome+' atualizado',antes);limpar()}
+  desenhar();
+};
+$('cancelar').onclick=limpar;
+$('desfazer').onclick=()=>{if(anterior&&gravar(JSON.parse(anterior)))desenhar();anterior=null;$('aviso').hidden=true};
+$('modelo').oninput=()=>{const e=ler();e.modelo=$('modelo').value.trim()?$('modelo').value:PADRAO;gravar(e);desenhar()};
+$('baixar').onclick=()=>{
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ler())],{type:'application/json'}));
+  a.download='clientes-painguas-'+hoje()+'.json';a.click();
+};
+$('restaurar').onchange=async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  try{
+    const copia=JSON.parse(await f.text()), e=ler(), antes=JSON.stringify(e);
+    const bons=copia.clientes.filter(c=>c&&typeof c.nome==='string'&&/^55\d{10,11}$/.test(c.fone)&&/^\d{4}-\d\d-\d\d$/.test(c.data));
+    const novos=bons.filter(c=>!e.clientes.some(x=>x.fone===c.fone));
+    e.clientes.push(...novos.map(c=>({...c,carro:String(c.carro||'')})));
+    if(gravar(e))avisar(novos.length+' clientes restaurados',antes);
+  }catch(x){avisar('Esse arquivo não é uma cópia do painel')}
+  ev.target.value='';desenhar();
+};
+addEventListener('storage',desenhar);
+addEventListener('focus',desenhar);
+limpar();desenhar();
+</script>
+</body>
+</html>
